@@ -1,0 +1,1741 @@
+{
+  "upstream_memdyn_parity": {
+    "upstream_memdyn_unit_gain_err_z": 0.0,
+    "upstream_memdyn_unit_gain_err_h": 0.0,
+    "upstream_y_finite": true,
+    "jax_rk4_unit_gain_err_z": 9.769962616701378e-15,
+    "jax_rk4_unit_gain_err_h": 3.574918139293004e-14
+  },
+  "afg16_multi_instrument_annual": {
+    "n_entities": 16,
+    "n_periods": 37,
+    "t_split": 26,
+    "n_train_obs": 800,
+    "n_test_obs": 352,
+    "sources": [
+      "CIT",
+      "Goods/VAT",
+      "Property",
+      "PubInv"
+    ],
+    "null_fe_test_rmse": 1.7215,
+    "best_test_model": "markov_r0",
+    "models": {
+      "markov_r0": {
+        "n_params": 10,
+        "train_rmse": 1.7821,
+        "test_rmse": 1.7219,
+        "test_r2": -0.0004,
+        "per_target_test_rmse": [
+          0.015,
+          2.4351
+        ],
+        "overfit_gap_rmse": -0.0602
+      },
+      "mem1_linear": {
+        "n_params": 22,
+        "train_rmse": 1.7774,
+        "test_rmse": 1.7245,
+        "test_r2": -0.0035,
+        "per_target_test_rmse": [
+          0.0149,
+          2.4388
+        ],
+        "overfit_gap_rmse": -0.0529,
+        "rho": {
+          "CIT": 0.0815,
+          "Goods/VAT": 0.0593,
+          "Property": 0.0574,
+          "PubInv": 0.0626
+        }
+      },
+      "mem2_erlang_sym": {
+        "n_params": 34,
+        "train_rmse": 1.765,
+        "test_rmse": 1.745,
+        "test_r2": -0.0274,
+        "per_target_test_rmse": [
+          0.0148,
+          2.4677
+        ],
+        "overfit_gap_rmse": -0.0201,
+        "lam1": {
+          "CIT": 2.6895,
+          "Goods/VAT": 2.6632,
+          "Property": 2.5271,
+          "PubInv": 2.4155
+        },
+        "lam2": {
+          "CIT": 2.6896,
+          "Goods/VAT": 2.3068,
+          "Property": 2.5308,
+          "PubInv": 2.4781
+        }
+      },
+      "memdyn_asym": {
+        "n_params": 74,
+        "train_rmse": 1.7242,
+        "test_rmse": 1.7295,
+        "test_r2": -0.0092,
+        "per_target_test_rmse": [
+          0.0151,
+          2.4458
+        ],
+        "overfit_gap_rmse": 0.0052,
+        "lam1_up": {
+          "CIT": 2.5186,
+          "Goods/VAT": 2.0608,
+          "Property": 1.2857,
+          "PubInv": 3.4658
+        },
+        "lam1_dn": {
+          "CIT": 2.237,
+          "Goods/VAT": 3.4454,
+          "Property": 3.4073,
+          "PubInv": 2.3127
+        },
+        "lam2_up": {
+          "CIT": 2.7618,
+          "Goods/VAT": 3.4571,
+          "Property": 1.6925,
+          "PubInv": 3.4277
+        },
+        "lam2_dn": {
+          "CIT": 2.4715,
+          "Goods/VAT": 2.067,
+          "Property": 3.0202,
+          "PubInv": 1.4415
+        },
+        "recovery_to_loading_tau_ratio": {
+          "CIT": 1.122,
+          "Goods/VAT": 0.999,
+          "Property": 0.456,
+          "PubInv": 1.941
+        },
+        "pairwise_gamma_target0": [
+          [
+            "CIT",
+            "PubInv",
+            -0.0279
+          ],
+          [
+            "PubInv",
+            "CIT",
+            -0.0279
+          ],
+          [
+            "Goods/VAT",
+            "Property",
+            0.0005
+          ],
+          [
+            "Property",
+            "Goods/VAT",
+            0.0005
+          ],
+          [
+            "Goods/VAT",
+            "PubInv",
+            0.0003
+          ],
+          [
+            "PubInv",
+            "Goods/VAT",
+            0.0003
+          ],
+          [
+            "CIT",
+            "Goods/VAT",
+            0.0001
+          ],
+          [
+            "Goods/VAT",
+            "CIT",
+            0.0001
+          ]
+        ],
+        "pairwise_gamma_target1": [
+          [
+            "Goods/VAT",
+            "PubInv",
+            0.2239
+          ],
+          [
+            "PubInv",
+            "Goods/VAT",
+            0.2239
+          ],
+          [
+            "Property",
+            "PubInv",
+            0.1871
+          ],
+          [
+            "PubInv",
+            "Property",
+            0.1871
+          ],
+          [
+            "CIT",
+            "Goods/VAT",
+            0.098
+          ],
+          [
+            "Goods/VAT",
+            "CIT",
+            0.098
+          ],
+          [
+            "CIT",
+            "PubInv",
+            0.0061
+          ],
+          [
+            "PubInv",
+            "CIT",
+            0.0061
+          ]
+        ],
+        "hysteresis_portrait_src0": {
+          "u_cycle": [
+            0.0,
+            0.167,
+            0.333,
+            0.5,
+            0.667,
+            0.833,
+            1.0,
+            1.167,
+            1.333,
+            1.5,
+            1.5,
+            1.333,
+            1.167,
+            1.0,
+            0.833,
+            0.667,
+            0.5,
+            0.333,
+            0.167,
+            0.0,
+            0.0,
+            -0.167,
+            -0.333,
+            -0.5,
+            -0.667,
+            -0.833,
+            -1.0,
+            -1.167,
+            -1.333,
+            -1.5,
+            -1.5,
+            -1.333,
+            -1.167,
+            -1.0,
+            -0.833,
+            -0.667,
+            -0.5,
+            -0.333,
+            -0.167,
+            0.0
+          ],
+          "z_cycle": [
+            0.0,
+            0.0786,
+            0.1973,
+            0.3358,
+            0.4832,
+            0.633,
+            0.781,
+            0.9249,
+            1.0629,
+            1.1939,
+            1.2642,
+            1.244,
+            1.1728,
+            1.0694,
+            0.9454,
+            0.8076,
+            0.6601,
+            0.5056,
+            0.346,
+            0.1831,
+            0.0987,
+            -0.025,
+            -0.1687,
+            -0.3213,
+            -0.4765,
+            -0.6303,
+            -0.7804,
+            -0.9251,
+            -1.0631,
+            -1.1938,
+            -1.262,
+            -1.2424,
+            -1.1698,
+            -1.0662,
+            -0.9431,
+            -0.8066,
+            -0.6602,
+            -0.5067,
+            -0.3479,
+            -0.1856
+          ],
+          "h_cycle": [
+            0.0,
+            0.5283,
+            1.2418,
+            1.9586,
+            2.6023,
+            3.1445,
+            3.5806,
+            3.917,
+            4.1644,
+            4.3345,
+            4.0565,
+            3.2561,
+            2.3278,
+            1.4236,
+            0.6726,
+            0.0501,
+            -0.5034,
+            -0.9926,
+            -1.4251,
+            -1.8078,
+            -1.7691,
+            -1.9459,
+            -2.2031,
+            -2.4747,
+            -2.7297,
+            -2.9547,
+            -3.1452,
+            -3.3007,
+            -3.4229,
+            -3.5144,
+            -3.3181,
+            -2.7171,
+            -1.9536,
+            -1.1679,
+            -0.303,
+            0.496,
+            1.2083,
+            1.8383,
+            2.3927,
+            2.8781
+          ],
+          "loop_area": 6.9606
+        },
+        "impulse_src0_target0_hike": [
+          -0.0006,
+          0.0389,
+          0.0157,
+          0.0045,
+          -0.0004,
+          -0.0022,
+          -0.0027,
+          -0.0026,
+          -0.0023,
+          -0.0019,
+          -0.0015,
+          -0.0012,
+          -0.0009
+        ],
+        "impulse_src0_target0_cut_signed": [
+          -0.0006,
+          0.0272,
+          0.0065,
+          -0.0035,
+          -0.0073,
+          -0.0079,
+          -0.0072,
+          -0.0061,
+          -0.005,
+          -0.0039,
+          -0.0031,
+          -0.0024,
+          -0.0019
+        ]
+      },
+      "memdyn_neural": {
+        "n_params": 162,
+        "train_rmse": 1.7749,
+        "test_rmse": 1.7268,
+        "test_r2": -0.0061,
+        "per_target_test_rmse": [
+          0.0148,
+          2.442
+        ],
+        "overfit_gap_rmse": -0.0481
+      }
+    },
+    "split_desc": "Train 1978-2003, test 2004-2014 (targets: d_log_gdp_pc, d_log_rev_pc)",
+    "src_cols_used": [
+      "implicit_debt_rate",
+      "afg_tax_goods_imp",
+      "afg_tax_property_imp",
+      "afg_spend_inv_imp"
+    ]
+  },
+  "gunter53_quarterly_vat": {
+    "n_entities": 53,
+    "n_periods": 180,
+    "t_split": 132,
+    "n_train_obs": 6901,
+    "n_test_obs": 4873,
+    "sources": [
+      "VAT_exog",
+      "VAT_other",
+      "VAT_x_init"
+    ],
+    "null_fe_test_rmse": 1.9044,
+    "best_test_model": "mem1_linear",
+    "models": {
+      "markov_r0": {
+        "n_params": 8,
+        "train_rmse": 2.0284,
+        "test_rmse": 1.9023,
+        "test_r2": 0.0023,
+        "per_target_test_rmse": [
+          1.5397,
+          2.2226
+        ],
+        "overfit_gap_rmse": -0.1261
+      },
+      "mem1_linear": {
+        "n_params": 17,
+        "train_rmse": 2.0279,
+        "test_rmse": 1.9014,
+        "test_r2": 0.0032,
+        "per_target_test_rmse": [
+          1.5386,
+          2.2218
+        ],
+        "overfit_gap_rmse": -0.1265,
+        "rho": {
+          "VAT_exog": 0.0577,
+          "VAT_other": 0.0551,
+          "VAT_x_init": 0.0593
+        }
+      },
+      "mem2_erlang_sym": {
+        "n_params": 26,
+        "train_rmse": 2.0282,
+        "test_rmse": 1.9025,
+        "test_r2": 0.002,
+        "per_target_test_rmse": [
+          1.5402,
+          2.2226
+        ],
+        "overfit_gap_rmse": -0.1257,
+        "lam1": {
+          "VAT_exog": 3.4608,
+          "VAT_other": 1.3505,
+          "VAT_x_init": 3.4614
+        },
+        "lam2": {
+          "VAT_exog": 2.6762,
+          "VAT_other": 2.7958,
+          "VAT_x_init": 0.339
+        }
+      },
+      "memdyn_asym": {
+        "n_params": 32,
+        "train_rmse": 2.0274,
+        "test_rmse": 1.9064,
+        "test_r2": -0.0021,
+        "per_target_test_rmse": [
+          1.5458,
+          2.2254
+        ],
+        "overfit_gap_rmse": -0.121,
+        "lam1_up": {
+          "VAT_exog": 3.4783,
+          "VAT_other": 3.4327,
+          "VAT_x_init": 3.4252
+        },
+        "lam1_dn": {
+          "VAT_exog": 0.1063,
+          "VAT_other": 0.2959,
+          "VAT_x_init": 0.221
+        },
+        "lam2_up": {
+          "VAT_exog": 0.3748,
+          "VAT_other": 3.3415,
+          "VAT_x_init": 0.4337
+        },
+        "lam2_dn": {
+          "VAT_exog": 3.183,
+          "VAT_other": 3.2204,
+          "VAT_x_init": 2.0391
+        },
+        "recovery_to_loading_tau_ratio": {
+          "VAT_exog": 3.29,
+          "VAT_other": 6.248,
+          "VAT_x_init": 1.93
+        },
+        "hysteresis_portrait_src0": {
+          "u_cycle": [
+            0.0,
+            0.167,
+            0.333,
+            0.5,
+            0.667,
+            0.833,
+            1.0,
+            1.167,
+            1.333,
+            1.5,
+            1.5,
+            1.333,
+            1.167,
+            1.0,
+            0.833,
+            0.667,
+            0.5,
+            0.333,
+            0.167,
+            0.0,
+            0.0,
+            -0.167,
+            -0.333,
+            -0.5,
+            -0.667,
+            -0.833,
+            -1.0,
+            -1.167,
+            -1.333,
+            -1.5,
+            -1.5,
+            -1.333,
+            -1.167,
+            -1.0,
+            -0.833,
+            -0.667,
+            -0.5,
+            -0.333,
+            -0.167,
+            0.0
+          ],
+          "z_cycle": [
+            0.0,
+            0.0783,
+            0.2061,
+            0.3549,
+            0.5105,
+            0.6668,
+            0.8205,
+            0.9701,
+            1.1144,
+            1.2529,
+            1.3135,
+            1.2948,
+            1.2611,
+            1.2311,
+            1.2075,
+            1.1872,
+            1.1667,
+            1.1438,
+            1.1178,
+            1.0884,
+            1.0597,
+            1.0275,
+            0.9918,
+            0.9528,
+            0.9106,
+            0.8655,
+            0.8175,
+            0.7669,
+            0.714,
+            0.6589,
+            0.6053,
+            0.5566,
+            0.5129,
+            0.4741,
+            0.4403,
+            0.4114,
+            0.3871,
+            0.3662,
+            0.3457,
+            0.3185
+          ],
+          "h_cycle": [
+            0.0,
+            0.0146,
+            0.0483,
+            0.0912,
+            0.1377,
+            0.188,
+            0.2439,
+            0.3061,
+            0.3748,
+            0.4493,
+            0.5252,
+            0.5962,
+            0.6596,
+            0.7163,
+            0.7683,
+            0.817,
+            0.8635,
+            0.9083,
+            0.9506,
+            0.9868,
+            1.0118,
+            1.022,
+            1.0168,
+            0.9986,
+            0.9707,
+            0.9355,
+            0.8949,
+            0.8501,
+            0.8019,
+            0.7508,
+            0.6981,
+            0.6464,
+            0.5975,
+            0.5524,
+            0.5117,
+            0.4755,
+            0.4438,
+            0.4163,
+            0.3918,
+            0.3675
+          ],
+          "loop_area": 1.535
+        },
+        "impulse_src0_target0_hike": [
+          -0.0045,
+          0.022,
+          0.0249,
+          0.0276,
+          0.0301,
+          0.0325,
+          0.0347,
+          0.0365,
+          0.0377,
+          0.0379,
+          0.0372,
+          0.0357,
+          0.0336
+        ],
+        "impulse_src0_target0_cut_signed": [
+          -0.0045,
+          0.0013,
+          0.0013,
+          0.0011,
+          0.0009,
+          0.0007,
+          0.0005,
+          0.0004,
+          0.0003,
+          0.0002,
+          0.0001,
+          0.0001,
+          0.0001
+        ]
+      },
+      "memdyn_neural": {
+        "n_params": 98,
+        "train_rmse": 2.0282,
+        "test_rmse": 1.9025,
+        "test_r2": 0.002,
+        "per_target_test_rmse": [
+          1.5402,
+          2.2226
+        ],
+        "overfit_gap_rmse": -0.1257
+      }
+    },
+    "split_desc": "Train 1970Q1-2002Q4, test 2003Q1-2014Q4 (targets: q-o-q d_log_gdp, d_log_cons)"
+  },
+  "gfa138_global_annual": {
+    "all": {
+      "n_entities": 138,
+      "n_periods": 30,
+      "t_split": 21,
+      "n_train_obs": 4708,
+      "n_test_obs": 2265,
+      "sources": [
+        "Tax_exog",
+        "Spend_exog",
+        "Tax_endog1",
+        "Tax_future"
+      ],
+      "null_fe_test_rmse": 5.9063,
+      "best_test_model": "memdyn_neural",
+      "models": {
+        "markov_r0": {
+          "n_params": 10,
+          "train_rmse": 6.5866,
+          "test_rmse": 5.8532,
+          "test_r2": 0.0179,
+          "per_target_test_rmse": [
+            3.4129,
+            7.8433
+          ],
+          "overfit_gap_rmse": -0.7334
+        },
+        "mem1_linear": {
+          "n_params": 22,
+          "train_rmse": 6.5783,
+          "test_rmse": 5.8543,
+          "test_r2": 0.0175,
+          "per_target_test_rmse": [
+            3.4293,
+            7.8365
+          ],
+          "overfit_gap_rmse": -0.724,
+          "rho": {
+            "Tax_exog": 0.0754,
+            "Spend_exog": 0.7885,
+            "Tax_endog1": 0.8192,
+            "Tax_future": 0.8254
+          }
+        },
+        "mem2_erlang_sym": {
+          "n_params": 34,
+          "train_rmse": 6.5716,
+          "test_rmse": 5.8529,
+          "test_r2": 0.018,
+          "per_target_test_rmse": [
+            3.422,
+            7.838
+          ],
+          "overfit_gap_rmse": -0.7188,
+          "lam1": {
+            "Tax_exog": 2.1478,
+            "Spend_exog": 1.1989,
+            "Tax_endog1": 0.5093,
+            "Tax_future": 0.5581
+          },
+          "lam2": {
+            "Tax_exog": 2.1299,
+            "Spend_exog": 0.4934,
+            "Tax_endog1": 0.4363,
+            "Tax_future": 0.3851
+          }
+        },
+        "memdyn_asym": {
+          "n_params": 74,
+          "train_rmse": 6.5389,
+          "test_rmse": 5.8603,
+          "test_r2": 0.0155,
+          "per_target_test_rmse": [
+            3.4242,
+            7.8491
+          ],
+          "overfit_gap_rmse": -0.6785,
+          "lam1_up": {
+            "Tax_exog": 3.4449,
+            "Spend_exog": 3.347,
+            "Tax_endog1": 3.4403,
+            "Tax_future": 0.4709
+          },
+          "lam1_dn": {
+            "Tax_exog": 1.2425,
+            "Spend_exog": 1.8347,
+            "Tax_endog1": 0.1174,
+            "Tax_future": 0.1105
+          },
+          "lam2_up": {
+            "Tax_exog": 2.9505,
+            "Spend_exog": 3.4101,
+            "Tax_endog1": 3.4352,
+            "Tax_future": 0.0748
+          },
+          "lam2_dn": {
+            "Tax_exog": 0.214,
+            "Spend_exog": 1.3356,
+            "Tax_endog1": 0.0946,
+            "Tax_future": 3.3173
+          },
+          "recovery_to_loading_tau_ratio": {
+            "Tax_exog": 8.707,
+            "Spend_exog": 2.185,
+            "Tax_endog1": 32.816,
+            "Tax_future": 0.603
+          },
+          "pairwise_gamma_target0": [
+            [
+              "Tax_endog1",
+              "Tax_future",
+              -0.0849
+            ],
+            [
+              "Tax_future",
+              "Tax_endog1",
+              -0.0849
+            ],
+            [
+              "Spend_exog",
+              "Tax_future",
+              0.073
+            ],
+            [
+              "Tax_future",
+              "Spend_exog",
+              0.073
+            ],
+            [
+              "Tax_exog",
+              "Tax_future",
+              0.0441
+            ],
+            [
+              "Tax_future",
+              "Tax_exog",
+              0.0441
+            ],
+            [
+              "Tax_exog",
+              "Spend_exog",
+              -0.0076
+            ],
+            [
+              "Spend_exog",
+              "Tax_exog",
+              -0.0076
+            ]
+          ],
+          "pairwise_gamma_target1": [
+            [
+              "Spend_exog",
+              "Tax_future",
+              0.2466
+            ],
+            [
+              "Tax_future",
+              "Spend_exog",
+              0.2466
+            ],
+            [
+              "Tax_endog1",
+              "Tax_future",
+              -0.1136
+            ],
+            [
+              "Tax_future",
+              "Tax_endog1",
+              -0.1136
+            ],
+            [
+              "Tax_exog",
+              "Tax_endog1",
+              -0.0418
+            ],
+            [
+              "Tax_endog1",
+              "Tax_exog",
+              -0.0418
+            ],
+            [
+              "Tax_exog",
+              "Spend_exog",
+              -0.0223
+            ],
+            [
+              "Spend_exog",
+              "Tax_exog",
+              -0.0223
+            ]
+          ],
+          "hysteresis_portrait_src0": {
+            "u_cycle": [
+              0.0,
+              0.167,
+              0.333,
+              0.5,
+              0.667,
+              0.833,
+              1.0,
+              1.167,
+              1.333,
+              1.5,
+              1.5,
+              1.333,
+              1.167,
+              1.0,
+              0.833,
+              0.667,
+              0.5,
+              0.333,
+              0.167,
+              0.0,
+              0.0,
+              -0.167,
+              -0.333,
+              -0.5,
+              -0.667,
+              -0.833,
+              -1.0,
+              -1.167,
+              -1.333,
+              -1.5,
+              -1.5,
+              -1.333,
+              -1.167,
+              -1.0,
+              -0.833,
+              -0.667,
+              -0.5,
+              -0.333,
+              -0.167,
+              0.0
+            ],
+            "z_cycle": [
+              0.0,
+              0.1609,
+              0.3271,
+              0.4901,
+              0.6502,
+              0.8062,
+              0.9575,
+              1.1034,
+              1.2433,
+              1.3767,
+              1.3815,
+              1.3004,
+              1.1692,
+              1.0246,
+              0.8737,
+              0.7178,
+              0.558,
+              0.395,
+              0.2299,
+              0.0636,
+              0.0301,
+              -0.1075,
+              -0.2691,
+              -0.4323,
+              -0.5932,
+              -0.7504,
+              -0.9031,
+              -1.0506,
+              -1.1923,
+              -1.3277,
+              -1.3582,
+              -1.2686,
+              -1.1184,
+              -0.9723,
+              -0.8193,
+              -0.662,
+              -0.501,
+              -0.3372,
+              -0.1714,
+              -0.0048
+            ],
+            "h_cycle": [
+              0.0,
+              0.6253,
+              0.7512,
+              0.8941,
+              1.0428,
+              1.1882,
+              1.3276,
+              1.4601,
+              1.5853,
+              1.703,
+              1.5696,
+              1.4393,
+              1.3143,
+              1.1871,
+              1.0571,
+              0.9251,
+              0.7924,
+              0.6599,
+              0.5281,
+              0.3973,
+              0.2655,
+              0.1327,
+              0.0003,
+              -0.1313,
+              -0.2621,
+              -0.3924,
+              -0.5226,
+              -0.6529,
+              -0.7836,
+              -0.9145,
+              -1.0434,
+              -1.0293,
+              -0.7503,
+              -0.6157,
+              -0.4508,
+              -0.2829,
+              -0.1123,
+              0.0592,
+              0.2304,
+              0.4
+            ],
+            "loop_area": 0.0837
+          },
+          "impulse_src0_target0_hike": [
+            -0.1336,
+            0.2039,
+            0.3013,
+            0.2858,
+            0.2374,
+            0.1942,
+            0.1581,
+            0.1282,
+            0.1038,
+            0.0837,
+            0.0669,
+            0.0522,
+            0.0382
+          ],
+          "impulse_src0_target0_cut_signed": [
+            -0.1336,
+            -0.142,
+            -0.2016,
+            -0.1691,
+            -0.1389,
+            -0.1133,
+            -0.092,
+            -0.0741,
+            -0.0588,
+            -0.0447,
+            -0.0306,
+            -0.0161,
+            -0.0055
+          ]
+        },
+        "memdyn_neural": {
+          "n_params": 162,
+          "train_rmse": 6.5405,
+          "test_rmse": 5.8515,
+          "test_r2": 0.0185,
+          "per_target_test_rmse": [
+            3.4232,
+            7.8351
+          ],
+          "overfit_gap_rmse": -0.689
+        }
+      }
+    },
+    "advanced_ae": {
+      "n_entities": 33,
+      "n_periods": 30,
+      "t_split": 21,
+      "n_train_obs": 1196,
+      "n_test_obs": 566,
+      "sources": [
+        "Tax_exog",
+        "Spend_exog",
+        "Tax_endog1",
+        "Tax_future"
+      ],
+      "null_fe_test_rmse": 2.5682,
+      "best_test_model": "markov_r0",
+      "models": {
+        "markov_r0": {
+          "n_params": 10,
+          "train_rmse": 3.6742,
+          "test_rmse": 2.5486,
+          "test_r2": 0.0152,
+          "per_target_test_rmse": [
+            1.6064,
+            3.2845
+          ],
+          "overfit_gap_rmse": -1.1255
+        },
+        "mem1_linear": {
+          "n_params": 22,
+          "train_rmse": 3.6394,
+          "test_rmse": 2.6001,
+          "test_r2": -0.0249,
+          "per_target_test_rmse": [
+            1.6237,
+            3.3588
+          ],
+          "overfit_gap_rmse": -1.0393,
+          "rho": {
+            "Tax_exog": 0.0679,
+            "Spend_exog": 0.6961,
+            "Tax_endog1": 0.0684,
+            "Tax_future": 0.6996
+          }
+        },
+        "mem2_erlang_sym": {
+          "n_params": 34,
+          "train_rmse": 3.6275,
+          "test_rmse": 2.6198,
+          "test_r2": -0.0405,
+          "per_target_test_rmse": [
+            1.6397,
+            3.3823
+          ],
+          "overfit_gap_rmse": -1.0078,
+          "lam1": {
+            "Tax_exog": 1.9463,
+            "Spend_exog": 0.8945,
+            "Tax_endog1": 2.1072,
+            "Tax_future": 0.8665
+          },
+          "lam2": {
+            "Tax_exog": 1.9353,
+            "Spend_exog": 0.7293,
+            "Tax_endog1": 1.9675,
+            "Tax_future": 0.4288
+          }
+        },
+        "memdyn_asym": {
+          "n_params": 74,
+          "train_rmse": 3.5433,
+          "test_rmse": 2.7735,
+          "test_r2": -0.1663,
+          "per_target_test_rmse": [
+            1.674,
+            3.6129
+          ],
+          "overfit_gap_rmse": -0.7697,
+          "lam1_up": {
+            "Tax_exog": 2.3878,
+            "Spend_exog": 2.2578,
+            "Tax_endog1": 3.3941,
+            "Tax_future": 3.476
+          },
+          "lam1_dn": {
+            "Tax_exog": 1.3316,
+            "Spend_exog": 0.4575,
+            "Tax_endog1": 0.3357,
+            "Tax_future": 0.8529
+          },
+          "lam2_up": {
+            "Tax_exog": 2.7705,
+            "Spend_exog": 0.1055,
+            "Tax_endog1": 3.4391,
+            "Tax_future": 3.4684
+          },
+          "lam2_dn": {
+            "Tax_exog": 0.5176,
+            "Spend_exog": 1.0813,
+            "Tax_endog1": 0.3799,
+            "Tax_future": 1.412
+          },
+          "recovery_to_loading_tau_ratio": {
+            "Tax_exog": 3.441,
+            "Spend_exog": 0.314,
+            "Tax_endog1": 9.586,
+            "Tax_future": 3.265
+          },
+          "pairwise_gamma_target0": [
+            [
+              "Tax_exog",
+              "Spend_exog",
+              -0.2126
+            ],
+            [
+              "Spend_exog",
+              "Tax_exog",
+              -0.2126
+            ],
+            [
+              "Spend_exog",
+              "Tax_endog1",
+              0.1838
+            ],
+            [
+              "Tax_endog1",
+              "Spend_exog",
+              0.1838
+            ],
+            [
+              "Spend_exog",
+              "Tax_future",
+              0.0774
+            ],
+            [
+              "Tax_future",
+              "Spend_exog",
+              0.0774
+            ],
+            [
+              "Tax_endog1",
+              "Tax_future",
+              0.0223
+            ],
+            [
+              "Tax_future",
+              "Tax_endog1",
+              0.0223
+            ]
+          ],
+          "pairwise_gamma_target1": [
+            [
+              "Spend_exog",
+              "Tax_future",
+              0.4396
+            ],
+            [
+              "Tax_future",
+              "Spend_exog",
+              0.4396
+            ],
+            [
+              "Tax_exog",
+              "Spend_exog",
+              -0.345
+            ],
+            [
+              "Spend_exog",
+              "Tax_exog",
+              -0.345
+            ],
+            [
+              "Spend_exog",
+              "Tax_endog1",
+              0.1278
+            ],
+            [
+              "Tax_endog1",
+              "Spend_exog",
+              0.1278
+            ],
+            [
+              "Tax_exog",
+              "Tax_endog1",
+              -0.0585
+            ],
+            [
+              "Tax_endog1",
+              "Tax_exog",
+              -0.0585
+            ]
+          ],
+          "hysteresis_portrait_src0": {
+            "u_cycle": [
+              0.0,
+              0.167,
+              0.333,
+              0.5,
+              0.667,
+              0.833,
+              1.0,
+              1.167,
+              1.333,
+              1.5,
+              1.5,
+              1.333,
+              1.167,
+              1.0,
+              0.833,
+              0.667,
+              0.5,
+              0.333,
+              0.167,
+              0.0,
+              0.0,
+              -0.167,
+              -0.333,
+              -0.5,
+              -0.667,
+              -0.833,
+              -1.0,
+              -1.167,
+              -1.333,
+              -1.5,
+              -1.5,
+              -1.333,
+              -1.167,
+              -1.0,
+              -0.833,
+              -0.667,
+              -0.5,
+              -0.333,
+              -0.167,
+              0.0
+            ],
+            "z_cycle": [
+              0.0,
+              0.1266,
+              0.2864,
+              0.4494,
+              0.6102,
+              0.7674,
+              0.9202,
+              1.0677,
+              1.2094,
+              1.3449,
+              1.3742,
+              1.2861,
+              1.1588,
+              1.017,
+              0.8676,
+              0.7128,
+              0.5538,
+              0.3914,
+              0.2268,
+              0.0607,
+              0.0176,
+              -0.1166,
+              -0.2741,
+              -0.4361,
+              -0.5969,
+              -0.7547,
+              -0.9081,
+              -1.0565,
+              -1.1992,
+              -1.3357,
+              -1.3716,
+              -1.2836,
+              -1.152,
+              -1.0076,
+              -0.8566,
+              -0.7008,
+              -0.5409,
+              -0.378,
+              -0.2129,
+              -0.0466
+            ],
+            "h_cycle": [
+              0.0,
+              0.3436,
+              0.5432,
+              0.704,
+              0.8613,
+              1.0126,
+              1.1582,
+              1.2974,
+              1.4301,
+              1.5557,
+              1.4458,
+              1.3416,
+              1.2366,
+              1.1126,
+              0.976,
+              0.831,
+              0.68,
+              0.5243,
+              0.3649,
+              0.2029,
+              0.0732,
+              -0.0339,
+              -0.1651,
+              -0.3121,
+              -0.4664,
+              -0.6231,
+              -0.7793,
+              -0.933,
+              -1.0828,
+              -1.2274,
+              -1.3341,
+              -1.1425,
+              -0.9341,
+              -0.7799,
+              -0.6188,
+              -0.4558,
+              -0.2899,
+              -0.1223,
+              0.0459,
+              0.2139
+            ],
+            "loop_area": 0.0587
+          },
+          "impulse_src0_target0_hike": [
+            -0.2453,
+            -0.3615,
+            -0.2739,
+            -0.1793,
+            -0.1098,
+            -0.062,
+            -0.0268,
+            -0.0078,
+            -0.0021,
+            -0.0006,
+            -0.0002,
+            -0.0,
+            -0.0
+          ],
+          "impulse_src0_target0_cut_signed": [
+            -0.2453,
+            0.0393,
+            0.1879,
+            0.1034,
+            0.054,
+            0.021,
+            0.0059,
+            0.0016,
+            0.0005,
+            0.0001,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "memdyn_neural": {
+          "n_params": 162,
+          "train_rmse": 3.5384,
+          "test_rmse": 2.7202,
+          "test_r2": -0.1218,
+          "per_target_test_rmse": [
+            1.6543,
+            3.5371
+          ],
+          "overfit_gap_rmse": -0.8182
+        }
+      }
+    },
+    "emerging_em": {
+      "n_entities": 59,
+      "n_periods": 30,
+      "t_split": 21,
+      "n_train_obs": 2052,
+      "n_test_obs": 990,
+      "sources": [
+        "Tax_exog",
+        "Spend_exog",
+        "Tax_endog1",
+        "Tax_future"
+      ],
+      "null_fe_test_rmse": 5.7109,
+      "best_test_model": "mem2_erlang_sym",
+      "models": {
+        "markov_r0": {
+          "n_params": 10,
+          "train_rmse": 6.5534,
+          "test_rmse": 5.6619,
+          "test_r2": 0.0171,
+          "per_target_test_rmse": [
+            3.2883,
+            7.5189
+          ],
+          "overfit_gap_rmse": -0.8915
+        },
+        "mem1_linear": {
+          "n_params": 22,
+          "train_rmse": 6.5449,
+          "test_rmse": 5.6626,
+          "test_r2": 0.0168,
+          "per_target_test_rmse": [
+            3.2816,
+            7.5234
+          ],
+          "overfit_gap_rmse": -0.8823,
+          "rho": {
+            "Tax_exog": 0.119,
+            "Spend_exog": 0.0614,
+            "Tax_endog1": 0.6964,
+            "Tax_future": 0.5562
+          }
+        },
+        "mem2_erlang_sym": {
+          "n_params": 34,
+          "train_rmse": 6.5194,
+          "test_rmse": 5.6327,
+          "test_r2": 0.0272,
+          "per_target_test_rmse": [
+            3.2422,
+            7.4948
+          ],
+          "overfit_gap_rmse": -0.8866,
+          "lam1": {
+            "Tax_exog": 2.601,
+            "Spend_exog": 2.4534,
+            "Tax_endog1": 1.0541,
+            "Tax_future": 1.1367
+          },
+          "lam2": {
+            "Tax_exog": 2.361,
+            "Spend_exog": 2.2523,
+            "Tax_endog1": 0.7977,
+            "Tax_future": 1.0412
+          }
+        },
+        "memdyn_asym": {
+          "n_params": 74,
+          "train_rmse": 6.4612,
+          "test_rmse": 5.6753,
+          "test_r2": 0.0124,
+          "per_target_test_rmse": [
+            3.283,
+            7.5432
+          ],
+          "overfit_gap_rmse": -0.7859,
+          "lam1_up": {
+            "Tax_exog": 3.3757,
+            "Spend_exog": 2.8332,
+            "Tax_endog1": 2.1058,
+            "Tax_future": 3.3953
+          },
+          "lam1_dn": {
+            "Tax_exog": 2.0166,
+            "Spend_exog": 2.018,
+            "Tax_endog1": 1.195,
+            "Tax_future": 1.8397
+          },
+          "lam2_up": {
+            "Tax_exog": 2.262,
+            "Spend_exog": 3.2821,
+            "Tax_endog1": 1.4442,
+            "Tax_future": 2.9644
+          },
+          "lam2_dn": {
+            "Tax_exog": 3.2423,
+            "Spend_exog": 2.1876,
+            "Tax_endog1": 0.722,
+            "Tax_future": 1.8627
+          },
+          "recovery_to_loading_tau_ratio": {
+            "Tax_exog": 1.089,
+            "Spend_exog": 1.449,
+            "Tax_endog1": 1.904,
+            "Tax_future": 1.71
+          },
+          "pairwise_gamma_target0": [
+            [
+              "Tax_endog1",
+              "Tax_future",
+              0.0394
+            ],
+            [
+              "Tax_future",
+              "Tax_endog1",
+              0.0394
+            ],
+            [
+              "Tax_exog",
+              "Tax_endog1",
+              -0.0241
+            ],
+            [
+              "Tax_endog1",
+              "Tax_exog",
+              -0.0241
+            ],
+            [
+              "Spend_exog",
+              "Tax_endog1",
+              -0.009
+            ],
+            [
+              "Tax_endog1",
+              "Spend_exog",
+              -0.009
+            ],
+            [
+              "Tax_exog",
+              "Tax_future",
+              -0.0087
+            ],
+            [
+              "Tax_future",
+              "Tax_exog",
+              -0.0087
+            ]
+          ],
+          "pairwise_gamma_target1": [
+            [
+              "Tax_endog1",
+              "Tax_future",
+              -0.0934
+            ],
+            [
+              "Tax_future",
+              "Tax_endog1",
+              -0.0934
+            ],
+            [
+              "Spend_exog",
+              "Tax_endog1",
+              0.0793
+            ],
+            [
+              "Tax_endog1",
+              "Spend_exog",
+              0.0793
+            ],
+            [
+              "Tax_exog",
+              "Tax_endog1",
+              0.0563
+            ],
+            [
+              "Tax_endog1",
+              "Tax_exog",
+              0.0563
+            ],
+            [
+              "Tax_exog",
+              "Tax_future",
+              -0.0292
+            ],
+            [
+              "Tax_future",
+              "Tax_exog",
+              -0.0292
+            ]
+          ],
+          "hysteresis_portrait_src0": {
+            "u_cycle": [
+              0.0,
+              0.167,
+              0.333,
+              0.5,
+              0.667,
+              0.833,
+              1.0,
+              1.167,
+              1.333,
+              1.5,
+              1.5,
+              1.333,
+              1.167,
+              1.0,
+              0.833,
+              0.667,
+              0.5,
+              0.333,
+              0.167,
+              0.0,
+              0.0,
+              -0.167,
+              -0.333,
+              -0.5,
+              -0.667,
+              -0.833,
+              -1.0,
+              -1.167,
+              -1.333,
+              -1.5,
+              -1.5,
+              -1.333,
+              -1.167,
+              -1.0,
+              -0.833,
+              -0.667,
+              -0.5,
+              -0.333,
+              -0.167,
+              0.0
+            ],
+            "z_cycle": [
+              0.0,
+              0.0643,
+              0.1676,
+              0.2956,
+              0.4374,
+              0.5855,
+              0.7353,
+              0.8838,
+              1.0289,
+              1.1695,
+              1.2529,
+              1.2527,
+              1.2258,
+              1.1428,
+              1.0238,
+              0.8855,
+              0.7358,
+              0.5793,
+              0.4183,
+              0.2545,
+              0.175,
+              0.0502,
+              -0.0954,
+              -0.2501,
+              -0.4076,
+              -0.5647,
+              -0.7193,
+              -0.8698,
+              -1.0154,
+              -1.1553,
+              -1.2229,
+              -1.2255,
+              -1.1821,
+              -1.0984,
+              -0.9878,
+              -0.8581,
+              -0.7153,
+              -0.5636,
+              -0.406,
+              -0.2445
+            ],
+            "h_cycle": [
+              0.0,
+              0.6023,
+              1.488,
+              2.4512,
+              3.368,
+              4.1816,
+              4.8717,
+              5.4373,
+              5.8861,
+              6.2297,
+              5.9719,
+              4.9879,
+              3.9031,
+              2.8488,
+              1.8939,
+              1.0685,
+              -0.0619,
+              -1.1408,
+              -2.0532,
+              -2.8252,
+              -3.0361,
+              -3.4491,
+              -3.9107,
+              -4.3545,
+              -4.7541,
+              -5.1008,
+              -5.3944,
+              -5.638,
+              -5.8359,
+              -5.993,
+              -5.777,
+              -4.961,
+              -3.5095,
+              -1.6724,
+              -0.314,
+              0.7989,
+              1.8286,
+              2.7543,
+              3.5727,
+              4.2879
+            ],
+            "loop_area": 9.8478
+          },
+          "impulse_src0_target0_hike": [
+            -0.0679,
+            0.3047,
+            0.1896,
+            0.1106,
+            0.055,
+            0.0166,
+            -0.0119,
+            -0.0483,
+            -0.0724,
+            -0.0873,
+            -0.0961,
+            -0.1005,
+            -0.1019
+          ],
+          "impulse_src0_target0_cut_signed": [
+            -0.0679,
+            0.2203,
+            -0.0442,
+            -0.1155,
+            -0.1383,
+            -0.1364,
+            -0.1249,
+            -0.1107,
+            -0.0967,
+            -0.0838,
+            -0.0723,
+            -0.0623,
+            -0.0538
+          ]
+        },
+        "memdyn_neural": {
+          "n_params": 162,
+          "train_rmse": 6.4304,
+          "test_rmse": 5.7072,
+          "test_r2": 0.0013,
+          "per_target_test_rmse": [
+            3.2351,
+            7.6186
+          ],
+          "overfit_gap_rmse": -0.7231
+        }
+      }
+    }
+  }
+}
