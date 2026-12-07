@@ -1,4 +1,6 @@
-"""Unit and schema verification tests for ``fiscal_nonmarkov``."""
+"""Unit, mathematical-identity, bug-regression, and schema verification tests
+for all seven pillars of ``fiscal_nonmarkov``.
+"""
 
 from __future__ import annotations
 
@@ -11,7 +13,12 @@ import pytest
 
 from fiscal_nonmarkov.joint_ucd import certify_root_actions, solve_socp_dual_challenger
 from fiscal_nonmarkov.memdyn_fiscal import _two_stage_step, verify_upstream_memdyn_parity
-from fiscal_nonmarkov.micro_renewal import _firm_network_talbot, _stationary_dist
+from fiscal_nonmarkov.micro_renewal import (
+    _firm_network_talbot,
+    _firm_network_talbot_general,
+    _stationary_dist,
+    build_electoral_ambiguity_witness,
+)
 from fiscal_nonmarkov.paths import RESULTS_DIR, register_companion_paths
 from fiscal_nonmarkov.ppi_design import ppi_pp_regression_slope
 
@@ -33,7 +40,7 @@ def test_ppi_pp_unbiased_and_dominates_classical() -> None:
     n_l, n_u = 400, 4000
     s_l = rng.normal(0.0, 1.0, n_l)
     y_l = -1.2 * s_l + rng.normal(0.0, 1.8, n_l)
-    sh_l = 0.5 * (s_l + rng.normal(0.0, 0.35, n_l))  # strong + rescaled proxy
+    sh_l = 0.5 * (s_l + rng.normal(0.0, 0.35, n_l))
     s_u = rng.normal(0.0, 1.0, n_u)
     y_u = -1.2 * s_u + rng.normal(0.0, 1.8, n_u)
     sh_u = 0.5 * (s_u + rng.normal(0.0, 0.35, n_u))
@@ -47,7 +54,7 @@ def test_ppi_pp_unbiased_and_dominates_classical() -> None:
 
 
 def test_ppi_pp_pure_noise_shrinks_to_classical() -> None:
-    """Under an uncorrelated proxy, PPI++ automatically shrinks gamma* near 0 with no SE inflation."""
+    """Under an uncorrelated proxy, PPI++ automatically shrinks gamma* near 0."""
     rng = np.random.default_rng(19)
     n_l, n_u = 300, 2000
     s_l = rng.normal(0.0, 1.0, n_l)
@@ -61,8 +68,24 @@ def test_ppi_pp_pure_noise_shrinks_to_classical() -> None:
     assert out["gamma_star"] < 0.25
 
 
+def test_ppi_transport_robust_weight_shrinks_under_shift() -> None:
+    """Under strong cross-domain slope shift beta_U != beta_L, gamma_rob shrinks sharply below gamma_star."""
+    rng = np.random.default_rng(101)
+    n_l, n_u = 400, 3000
+    s_l = rng.normal(0.0, 1.0, n_l)
+    y_l = -1.2 * s_l + rng.normal(0.0, 1.5, n_l)
+    sh_l = s_l + rng.normal(0.0, 0.5, n_l)
+    s_u = rng.normal(0.0, 1.0, n_u)
+    y_u = +0.8 * s_u + rng.normal(0.0, 1.5, n_u)  # huge Delta = +2.0 shift!
+    sh_u = s_u + rng.normal(0.0, 0.5, n_u)
+    out = ppi_pp_regression_slope(s_l, sh_l, y_l, np.arange(n_l) % 20, sh_u, y_u, 20 + np.arange(n_u) % 100)
+    assert out["transport_p_val"] < 1e-4
+    assert out["gamma_rob"] < 0.20 * max(out["gamma_star"], 1e-6)
+    assert abs(out["beta_ppi_rob"] - (-1.2)) < abs(out["beta_ppi_pp"] - (-1.2))
+
+
 def test_frailty_weibull_density_integrates_to_one() -> None:
-    """Exact normalization check for marginal Gamma-frailty (Lomax) and Frailty-Weibull densities."""
+    """Exact normalization check for continuous & discrete interval Frailty-Weibull laws."""
     from scipy import integrate
 
     for alpha, k, lam in [(1.0611, 1.5324, 0.22714), (6.019, 1.0, 0.15599), (0.8, 2.2, 0.4)]:
@@ -77,6 +100,12 @@ def test_frailty_weibull_density_integrates_to_one() -> None:
 
         area, _ = integrate.quad(_pdf, 0.0, np.inf, limit=200)
         assert area == pytest.approx(1.0, abs=1e-5)
+
+        # Discrete interval probabilities sum to 1 - S(T_max)
+        ts = np.arange(1, 2001, dtype=float)
+        surv = lambda x: np.power(alpha / (alpha + (lam * x) ** k), alpha)
+        pmf_sum = float(np.sum(surv(ts - 1.0) - surv(ts)))
+        assert pmf_sum + float(surv(ts[-1])) == pytest.approx(1.0, abs=1e-10)
 
 
 def test_elfving_two_probe_critical_budget_switch() -> None:
@@ -100,8 +129,8 @@ def test_elfving_two_probe_critical_budget_switch() -> None:
     assert sol_hi["n"][0] > 0.0 and sol_hi["n"][1] == pytest.approx(0.0, abs=1e-6)
 
 
-def test_upstream_memdyn_unit_gain_and_causality() -> None:
-    """Upstream MemDyn rollout and JAX two-stage RK4 both have exact unit steady-state gain."""
+def test_upstream_memdyn_unit_gain_causality_and_stability() -> None:
+    """Upstream MemDyn parity, unit steady-state gain, causality, and unconditional stability at huge lam*dt."""
     import jax.numpy as jnp
 
     parity = verify_upstream_memdyn_parity()
@@ -111,24 +140,49 @@ def test_upstream_memdyn_unit_gain_and_causality() -> None:
     assert parity["jax_rk4_unit_gain_err_z"] < 1e-6
     assert parity["jax_rk4_unit_gain_err_h"] < 1e-6
 
-    # Strict causality: zero past input keeps (z, h) identically zero
-    z0 = jnp.zeros((3,))
-    h0 = jnp.zeros((3,))
+    # Strict causality
+    z0, h0 = jnp.zeros((3,)), jnp.zeros((3,))
     l = jnp.array([0.8, 1.0, 1.2])
     z1, h1 = _two_stage_step(z0, h0, jnp.zeros((3,)), l, l, l, l, dt=0.5)
     np.testing.assert_allclose(np.asarray(z1), 0.0, atol=1e-12)
     np.testing.assert_allclose(np.asarray(h1), 0.0, atol=1e-12)
 
+    # Unconditional boundedness even at extreme stiff rate lam * dt = 50 (where RK4 explodes!)
+    l_huge = jnp.array([50.0, 100.0, 200.0])
+    a_ext = jnp.array([1.0, -1.0, 0.7])
+    zs, hs = _two_stage_step(jnp.array([-0.9, 0.8, -0.5]), jnp.array([0.9, -0.8, 0.4]), a_ext, l_huge, l_huge * 0.2, l_huge, l_huge * 0.2, dt=1.0)
+    assert np.all(np.abs(np.asarray(zs)) <= 1.0 + 1e-12)
+    assert np.all(np.abs(np.asarray(hs)) <= 1.0 + 1e-12)
 
-def test_talbot_drn_stationary_invariance_across_cv() -> None:
-    """Renewal-theorem invariance: limiting occupancy pi(tau) is identical across k=1,2,4,8 and hyper."""
+
+def test_equilibrium_renewal_zero_transient_and_stationary_invariance() -> None:
+    """Bug-fix regression: equilibrium residual-life initialization has ZERO transient at tau = tau0,
+    and limiting occupancy pi(tau) is identical across all CV regimes.
+    """
+    tau0 = 0.36
+    pi0 = _stationary_dist(tau0)
+    h_short = np.array([1.0, 2.0, 5.0, 10.0])
+    for k_sh, is_hyp in [(1, False), (2, False), (4, False), (8, False), (1, True)]:
+        P_eq = _firm_network_talbot_general(tau0, k_shape=k_sh, horizons=h_short, hyper_burst=is_hyp, init_mode="equilibrium", n_talbot=36)
+        occ = np.einsum("u,tuv->tv", pi0, P_eq)
+        np.testing.assert_allclose(occ, np.broadcast_to(pi0, occ.shape), atol=1e-6)
+
     tau = 0.48
     pi_exact = _stationary_dist(tau)
     h_long = np.array([160.0])
     for k_sh, is_hyp in [(1, False), (2, False), (4, False), (8, False), (1, True)]:
-        P = _firm_network_talbot(tau, k_shape=k_sh, horizons=h_long, hyper_burst=is_hyp, n_talbot=22)
+        P = _firm_network_talbot(tau, k_shape=k_sh, horizons=h_long, hyper_burst=is_hyp, n_talbot=28)
         np.testing.assert_allclose(P[0, 0, :], pi_exact, atol=2e-3)
         np.testing.assert_allclose(P[0].sum(axis=-1), 1.0, atol=1e-5)
+
+
+def test_electoral_ambiguity_witness_flips_optimal_action() -> None:
+    """Laws F1 and F2 match identically on t = 0..4 and share E[W] = 9 yr yet flip sign(SFR_T)."""
+    w = build_electoral_ambiguity_witness()
+    assert w["max_cdf_diff_t0_4"] == pytest.approx(0.0, abs=1e-12)
+    assert w["mean_lag_A_yr"] == pytest.approx(w["mean_lag_B_yr"], abs=1e-6)
+    assert any(row["optimal_action_flips"] for row in w["by_horizon"].values())
+    assert any(row["bayes_minimax_regret_floor"] > 0.01 for row in w["by_horizon"].values())
 
 
 def test_socp_dual_strong_duality_ordering_and_convex_hull() -> None:
@@ -136,7 +190,6 @@ def test_socp_dual_strong_duality_ordering_and_convex_hull() -> None:
     rng = np.random.default_rng(101)
     d, M = 3, 12
     U = rng.normal(0.0, 1.0, (M, d))
-    # Append interior convex combination of first 4 rows (exact zero-regret challenger!)
     w_true = np.array([0.25, 0.25, 0.30, 0.20])
     U = np.vstack([U, w_true @ U[:4]])
     theta = np.array([0.8, -0.4, 1.1])
@@ -147,13 +200,11 @@ def test_socp_dual_strong_duality_ordering_and_convex_hull() -> None:
     keep = evals > 1e-10
     L = evecs[:, keep] * np.sqrt(evals[keep])
 
-    # Interior convex hull point z=M has EXACT zero regret even at r = 10!
     d_hull = solve_socp_dual_challenger(mu, L, z_idx=M, S_idx=[0, 1, 2, 3], radius=10.0)
     assert abs(d_hull["D_socp"]) < 1e-7
     assert d_hull["duality_gap"] < 1e-7
     assert d_hull["supp_size"] <= d + 1
 
-    # General overlapping supports obey exact ordering + robust +2*xi shift
     cert = certify_root_actions(mu, Sigma, {"A": [0, 1, 2, 3, 4], "B": [3, 4, 5, 6, 7]}, radius=2.2, xi_misspec=0.15)
     for row in cert.values():
         assert row["regret_socp"] <= row["regret_pairwise"] + 1e-7
@@ -164,6 +215,34 @@ def test_socp_dual_strong_duality_ordering_and_convex_hull() -> None:
         assert row["regret_socp_robust"] == pytest.approx(row["regret_socp"] + 0.30, abs=1e-4)
 
 
+def test_afg16_pillar2_columns_and_scale_bugfix() -> None:
+    """Regression test: AFG-16 must include true PIT & CIT columns (never implicit_debt_rate as CIT)
+    and scale both GDP and revenue targets in comparable percentage-point units.
+    """
+    p = Path(RESULTS_DIR) / "pillar2_memdyn_fiscal.json"
+    if not p.exists():
+        pytest.skip("pillar2_memdyn_fiscal.json not generated yet")
+    data = json.loads(p.read_text())
+    afg = data["afg16_multi_instrument_annual"]
+    assert "afg_tax_personal_imp" in afg["src_cols_used"]
+    assert "afg_tax_corporate_imp" in afg["src_cols_used"]
+    assert "implicit_debt_rate" not in afg["src_cols_used"]
+    sds = afg["train_target_sds"]
+    assert 0.2 < (sds[0] / sds[1]) < 5.0  # comparable pp units (was 0.006 before fix!)
+
+
+def test_pillar5_boros_prekopa_sandwich_valid() -> None:
+    """Every empirical 17-OECD sovereign selling-wave probability must lie inside [LB, UB]."""
+    p = Path(RESULTS_DIR) / "pillar5_sovereign_meanfield.json"
+    if not p.exists():
+        pytest.skip("pillar5_sovereign_meanfield.json not generated yet")
+    data = json.loads(p.read_text())
+    for row in data["oecd17_sovereign_bond_waves"]["boros_prekopa_sandwich"]:
+        assert row["inside_sandwich"] is True
+        assert row["bp_lower_bound"] <= row["empirical_wave_prob"] + 1e-6
+        assert row["empirical_wave_prob"] <= row["bp_upper_bound"] + 1e-6
+
+
 @pytest.mark.parametrize(
     "fname",
     [
@@ -171,6 +250,9 @@ def test_socp_dual_strong_duality_ordering_and_convex_hull() -> None:
         "pillar2_memdyn_fiscal.json",
         "pillar3_micro_renewal.json",
         "pillar4_joint_ucd.json",
+        "pillar5_sovereign_meanfield.json",
+        "pillar6_political_economy.json",
+        "pillar7_welfare_and_monetary.json",
     ],
 )
 def test_saved_result_jsons_finite_and_nonempty(fname: str) -> None:

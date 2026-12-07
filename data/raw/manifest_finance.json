@@ -1,0 +1,467 @@
+{
+  "fetched_at_utc": "2026-12-07T18:49:45Z",
+  "source": "FRED (Federal Reserve Bank of St. Louis) \u2014 OECD MEI & BIS public series",
+  "n_series": 46,
+  "series": {
+    "yield10y_AUS": {
+      "series_id": "IRLTLT01AUM156N",
+      "file": "fred_IRLTLT01AUM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01AUM156N",
+      "bytes": 19477,
+      "n_rows": 688,
+      "first_date": "1969-07-01",
+      "last_date": "2026-10-01",
+      "sha256": "3f3ca480af655f794f4b5f407ea919aaead9b9a44ee5eedbe6e42894097d1918"
+    },
+    "yield10y_AUT": {
+      "series_id": "IRLTLT01ATM156N",
+      "file": "fred_IRLTLT01ATM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01ATM156N",
+      "bytes": 8015,
+      "n_rows": 442,
+      "first_date": "1990-01-01",
+      "last_date": "2026-10-01",
+      "sha256": "c38902065beb24ff26d1ce6acf47a6822066e8660a6991bcdefebb15e6b63016"
+    },
+    "yield10y_BEL": {
+      "series_id": "IRLTLT01BEM156N",
+      "file": "fred_IRLTLT01BEM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01BEM156N",
+      "bytes": 14787,
+      "n_rows": 862,
+      "first_date": "1955-01-01",
+      "last_date": "2026-10-01",
+      "sha256": "3ed7e741ccc4e67bd04a03e7bf13b91bf72ec44923a2d8efd8d0ba6d6e250773"
+    },
+    "yield10y_CAN": {
+      "series_id": "IRLTLT01CAM156N",
+      "file": "fred_IRLTLT01CAM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01CAM156N",
+      "bytes": 25132,
+      "n_rows": 862,
+      "first_date": "1955-01-01",
+      "last_date": "2026-10-01",
+      "sha256": "816e939b631f2f7101072f04f50697f095e02ae25369de42700abcb98c1a62b6"
+    },
+    "yield10y_DEU": {
+      "series_id": "IRLTLT01DEM156N",
+      "file": "fred_IRLTLT01DEM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01DEM156N",
+      "bytes": 24622,
+      "n_rows": 846,
+      "first_date": "1956-05-01",
+      "last_date": "2026-10-01",
+      "sha256": "74b34521250634c654deb04257d031760b45331f4d4bf2d4f83276ba478408f9"
+    },
+    "yield10y_DNK": {
+      "series_id": "IRLTLT01DKM156N",
+      "file": "fred_IRLTLT01DKM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01DKM156N",
+      "bytes": 8217,
+      "n_rows": 478,
+      "first_date": "1987-01-01",
+      "last_date": "2026-10-01",
+      "sha256": "0bbda93e34a409f98209f7c5024f267330a60b8db1fb69eff1d0e48e2765b970"
+    },
+    "yield10y_ESP": {
+      "series_id": "IRLTLT01ESM156N",
+      "file": "fred_IRLTLT01ESM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01ESM156N",
+      "bytes": 17074,
+      "n_rows": 562,
+      "first_date": "1980-01-01",
+      "last_date": "2026-10-01",
+      "sha256": "b36a3eab5af23827c773c1893d8f9a08f860fc5f2ed88035467fa6131a57b50c"
+    },
+    "yield10y_FIN": {
+      "series_id": "IRLTLT01FIM156N",
+      "file": "fred_IRLTLT01FIM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01FIM156N",
+      "bytes": 10833,
+      "n_rows": 466,
+      "first_date": "1988-01-01",
+      "last_date": "2026-10-01",
+      "sha256": "e1f63c5935847d195df2756c1a4f59888f2fe2a404f63bbb46ad44c66e0710b1"
+    },
+    "yield10y_FRA": {
+      "series_id": "IRLTLT01FRM156N",
+      "file": "fred_IRLTLT01FRM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01FRM156N",
+      "bytes": 13033,
+      "n_rows": 802,
+      "first_date": "1960-01-01",
+      "last_date": "2026-10-01",
+      "sha256": "9b8676f7f6b6a06710335a9596ab3a812856519dbbce8563213e66413b4b9f2f"
+    },
+    "yield10y_GBR": {
+      "series_id": "IRLTLT01GBM156N",
+      "file": "fred_IRLTLT01GBM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01GBM156N",
+      "bytes": 14659,
+      "n_rows": 802,
+      "first_date": "1960-01-01",
+      "last_date": "2026-10-01",
+      "sha256": "70077b19812d71264ef3208d89a7e9689fb311ff53d91486e9a21ed4aabd655e"
+    },
+    "yield10y_IRL": {
+      "series_id": "IRLTLT01IEM156N",
+      "file": "fred_IRLTLT01IEM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01IEM156N",
+      "bytes": 19029,
+      "n_rows": 671,
+      "first_date": "1970-12-01",
+      "last_date": "2026-10-01",
+      "sha256": "4b6f868618476e2e6175568ace5ba98bee5e377fe0a051dff42e55e234598948"
+    },
+    "yield10y_ITA": {
+      "series_id": "IRLTLT01ITM156N",
+      "file": "fred_IRLTLT01ITM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01ITM156N",
+      "bytes": 7361,
+      "n_rows": 428,
+      "first_date": "1991-03-01",
+      "last_date": "2026-10-01",
+      "sha256": "42d4b31d10e20757d626dec8e2a3bf521728fad082181b5ee80ad61ca4694376"
+    },
+    "yield10y_JPN": {
+      "series_id": "IRLTLT01JPM156N",
+      "file": "fred_IRLTLT01JPM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01JPM156N",
+      "bytes": 7775,
+      "n_rows": 454,
+      "first_date": "1989-01-01",
+      "last_date": "2026-10-01",
+      "sha256": "0b2c83838a66d486aff176b452d2a7a0fd8cc02fc05dc4ffd3eb3bb217f00876"
+    },
+    "yield10y_NLD": {
+      "series_id": "IRLTLT01NLM156N",
+      "file": "fred_IRLTLT01NLM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01NLM156N",
+      "bytes": 13937,
+      "n_rows": 814,
+      "first_date": "1959-01-01",
+      "last_date": "2026-10-01",
+      "sha256": "3147621aa7fd5ac7b57e026e47f33bb65d0d507743dea646da8e37109b7fea27"
+    },
+    "yield10y_PRT": {
+      "series_id": "IRLTLT01PTM156N",
+      "file": "fred_IRLTLT01PTM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01PTM156N",
+      "bytes": 6468,
+      "n_rows": 400,
+      "first_date": "1993-07-01",
+      "last_date": "2026-10-01",
+      "sha256": "d3e6bf227a3c2cc3ce40ce3fdb02de7836275b1c7d5ab209b137fb6db4f111d7"
+    },
+    "yield10y_SWE": {
+      "series_id": "IRLTLT01SEM156N",
+      "file": "fred_IRLTLT01SEM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01SEM156N",
+      "bytes": 10184,
+      "n_rows": 479,
+      "first_date": "1986-12-01",
+      "last_date": "2026-10-01",
+      "sha256": "7d702fac55126e553969f8b0034a80a760c52ab0c26013ed9784640d34e74b6b"
+    },
+    "yield10y_USA": {
+      "series_id": "IRLTLT01USM156N",
+      "file": "fred_IRLTLT01USM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01USM156N",
+      "bytes": 14233,
+      "n_rows": 883,
+      "first_date": "1953-04-01",
+      "last_date": "2026-10-01",
+      "sha256": "9fdcb7afd821669b48fec45d843170ef7c0fdb2f3732ed0fd41c87422bd42292"
+    },
+    "rate_3m_USA": {
+      "series_id": "IR3TIB01USM156N",
+      "file": "fred_IR3TIB01USM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01USM156N",
+      "bytes": 12072,
+      "n_rows": 749,
+      "first_date": "1964-06-01",
+      "last_date": "2026-10-01",
+      "sha256": "241a25b49d8d2d3e14624bcf73a2b3ac7882397c1f49b35ceca467375a000e37"
+    },
+    "rate_3m_EZ": {
+      "series_id": "IR3TIB01EZM156N",
+      "file": "fred_IR3TIB01EZM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01EZM156N",
+      "bytes": 11669,
+      "n_rows": 385,
+      "first_date": "1994-01-01",
+      "last_date": "2026-01-01",
+      "sha256": "bda18d6a61bc490560965e6acd9fc21e213f026ca68ac4670d3c9ec835043ce5"
+    },
+    "rate_3m_GBR": {
+      "series_id": "IR3TIB01GBM156N",
+      "file": "fred_IR3TIB01GBM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01GBM156N",
+      "bytes": 15956,
+      "n_rows": 829,
+      "first_date": "1957-01-01",
+      "last_date": "2026-01-01",
+      "sha256": "40c23cc654a1380ed278a2b0be691f368d5cc1648493cadbbf1a2a2f654d33d4"
+    },
+    "rate_3m_CAN": {
+      "series_id": "IR3TIB01CAM156N",
+      "file": "fred_IR3TIB01CAM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01CAM156N",
+      "bytes": 19687,
+      "n_rows": 850,
+      "first_date": "1956-01-01",
+      "last_date": "2026-10-01",
+      "sha256": "fcbb70c4153d87812a3f00768ac8757c931fb38328211858e94a12f457a28949"
+    },
+    "rate_3m_SWE": {
+      "series_id": "IR3TIB01SEM156N",
+      "file": "fred_IR3TIB01SEM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01SEM156N",
+      "bytes": 10991,
+      "n_rows": 538,
+      "first_date": "1982-01-01",
+      "last_date": "2026-10-01",
+      "sha256": "7228c686abf256350b9121bb735a4a3f3b317a23a51f4d4504aaceb9a660f1b1"
+    },
+    "rate_3m_AUS": {
+      "series_id": "IR3TIB01AUM156N",
+      "file": "fred_IR3TIB01AUM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01AUM156N",
+      "bytes": 19968,
+      "n_rows": 706,
+      "first_date": "1968-01-01",
+      "last_date": "2026-10-01",
+      "sha256": "c67e677317baf5944ef0d4ad26ef2116520c1b06e6fa0df5776057b6981d4218"
+    },
+    "rate_3m_JPN": {
+      "series_id": "IR3TIB01JPM156N",
+      "file": "fred_IR3TIB01JPM156N.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01JPM156N",
+      "bytes": 5659,
+      "n_rows": 294,
+      "first_date": "2002-04-01",
+      "last_date": "2026-09-01",
+      "sha256": "687106db0889512117a2c9431beb42f4e15e7538405b3c27e99d03aa7f96b5ee"
+    },
+    "fedfunds_USA": {
+      "series_id": "FEDFUNDS",
+      "file": "fred_FEDFUNDS.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS",
+      "bytes": 13991,
+      "n_rows": 869,
+      "first_date": "1954-07-01",
+      "last_date": "2026-11-01",
+      "sha256": "7e5e2231b51b81124cf04ec3b8bb9c0fa789fa61a18d0de72560683ab8c02849"
+    },
+    "mortgage30_USA": {
+      "series_id": "MORTGAGE30US",
+      "file": "fred_MORTGAGE30US.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US",
+      "bytes": 47091,
+      "n_rows": 2906,
+      "first_date": "1971-04-02",
+      "last_date": "2026-12-03",
+      "sha256": "47ebd368f86154c1a1c96d65bc38435e6370735117d930bd81ce46d9aea5af34"
+    },
+    "cpi_USA": {
+      "series_id": "CPIAUCSL",
+      "file": "fred_CPIAUCSL.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+      "bytes": 17782,
+      "n_rows": 958,
+      "first_date": "1947-01-01",
+      "last_date": "2026-10-01",
+      "sha256": "c9be2d4909ffd28d91f07df5d113151b0fe7ba602144ee6fd453d3bc8426efde"
+    },
+    "cpi_EZ": {
+      "series_id": "CP0000EZ19M086NEST",
+      "file": "fred_CP0000EZ19M086NEST.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CP0000EZ19M086NEST",
+      "bytes": 6157,
+      "n_rows": 359,
+      "first_date": "1996-12-01",
+      "last_date": "2026-10-01",
+      "sha256": "ef877ac610b3aadb7c96f9855d9c0450338fb16378116bff9d8839137296226f"
+    },
+    "cpi_GBR": {
+      "series_id": "GBRCPIALLMINMEI",
+      "file": "fred_GBRCPIALLMINMEI.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GBRCPIALLMINMEI",
+      "bytes": 26073,
+      "n_rows": 843,
+      "first_date": "1955-01-01",
+      "last_date": "2025-03-01",
+      "sha256": "85264051dbf9bff3bd7ef0d16d6af4ab149210e1327456ffba1458f942e3cfaf"
+    },
+    "cpi_CAN": {
+      "series_id": "CANCPIALLMINMEI",
+      "file": "fred_CANCPIALLMINMEI.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANCPIALLMINMEI",
+      "bytes": 41096,
+      "n_rows": 1335,
+      "first_date": "1914-01-01",
+      "last_date": "2025-03-01",
+      "sha256": "e1b335f40b26951c317d71c5cdcbf4d45b3fd25dca96504d3b5e1c6f489440af"
+    },
+    "cpi_SWE": {
+      "series_id": "SWECPIALLMINMEI",
+      "file": "fred_SWECPIALLMINMEI.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SWECPIALLMINMEI",
+      "bytes": 26206,
+      "n_rows": 843,
+      "first_date": "1955-01-01",
+      "last_date": "2025-03-01",
+      "sha256": "b4a65650352024b0b66aa40806d5c704be0018937d4304ddabaea779f17a770a"
+    },
+    "indpro_USA": {
+      "series_id": "INDPRO",
+      "file": "fred_INDPRO.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDPRO",
+      "bytes": 24442,
+      "n_rows": 1294,
+      "first_date": "1919-01-01",
+      "last_date": "2026-10-01",
+      "sha256": "a21151ab655b27472b4f1d0a0ff5d6f72d85f99334ca2b9527cc4d6629465554"
+    },
+    "indpro_EZ": {
+      "series_id": "EA19PRINTO01IXOBSAM",
+      "file": "fred_EA19PRINTO01IXOBSAM.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EA19PRINTO01IXOBSAM",
+      "bytes": 16411,
+      "n_rows": 580,
+      "first_date": "1975-07-01",
+      "last_date": "2023-10-01",
+      "sha256": "3a1970b41c2e3d2ae6ce6ec54b2f52bc32714bfc6fb265f375c644502b0efd61"
+    },
+    "unemp_USA": {
+      "series_id": "UNRATE",
+      "file": "fred_UNRATE.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+      "bytes": 14241,
+      "n_rows": 947,
+      "first_date": "1948-01-01",
+      "last_date": "2026-11-01",
+      "sha256": "2e01edb288c3e74a52da35706133d763ec6b488b56d5edb51a0ef57fa01e7754"
+    },
+    "unemp_EZ": {
+      "series_id": "LRHUTTTTEZM156S",
+      "file": "fred_LRHUTTTTEZM156S.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRHUTTTTEZM156S",
+      "bytes": 11135,
+      "n_rows": 391,
+      "first_date": "1990-07-01",
+      "last_date": "2023-01-01",
+      "sha256": "5a64c00a355fe2fe11410a3b20f670a3a5b563b85784617c98bef0bb060b2a5b"
+    },
+    "unemp_GBR": {
+      "series_id": "LRHUTTTTGBM156S",
+      "file": "fred_LRHUTTTTGBM156S.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRHUTTTTGBM156S",
+      "bytes": 7952,
+      "n_rows": 523,
+      "first_date": "1983-01-01",
+      "last_date": "2026-07-01",
+      "sha256": "715ac7fdabde3933f1b865f0836eb062223bb4aac0451101899c04906c6a628c"
+    },
+    "unemp_CAN": {
+      "series_id": "LRHUTTTTCAM156S",
+      "file": "fred_LRHUTTTTCAM156S.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRHUTTTTCAM156S",
+      "bytes": 13057,
+      "n_rows": 862,
+      "first_date": "1955-01-01",
+      "last_date": "2026-10-01",
+      "sha256": "31efbe13927a0e9515e4c00fa1d36e727880ca03486681390ecf93232583fe38"
+    },
+    "unemp_SWE": {
+      "series_id": "LRHUTTTTSEM156S",
+      "file": "fred_LRHUTTTTSEM156S.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRHUTTTTSEM156S",
+      "bytes": 7916,
+      "n_rows": 525,
+      "first_date": "1983-01-01",
+      "last_date": "2026-09-01",
+      "sha256": "a8d192b69b907a0dafe6ee4453ca11d03120381201c9796fd4500da7b8126ff0"
+    },
+    "unemp_AUS": {
+      "series_id": "LRHUTTTTAUM156S",
+      "file": "fred_LRHUTTTTAUM156S.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRHUTTTTAUM156S",
+      "bytes": 11751,
+      "n_rows": 584,
+      "first_date": "1978-02-01",
+      "last_date": "2026-09-01",
+      "sha256": "3c52887d07614ae9a9444d7ab33fbef1ecee85b7a85c31551463c3bb672b23d3"
+    },
+    "hpi_USA": {
+      "series_id": "QUSR628BIS",
+      "file": "fred_QUSR628BIS.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QUSR628BIS",
+      "bytes": 4414,
+      "n_rows": 226,
+      "first_date": "1970-01-01",
+      "last_date": "2026-04-01",
+      "sha256": "10f27372357dba66f06d829931525a6626d1efd8c80a9a1204c3afbb81bca0de"
+    },
+    "hpi_EZ": {
+      "series_id": "QDER628BIS",
+      "file": "fred_QDER628BIS.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QDER628BIS",
+      "bytes": 4544,
+      "n_rows": 226,
+      "first_date": "1970-01-01",
+      "last_date": "2026-04-01",
+      "sha256": "323797d07199be6017e92920bd98b7b25efe023107331b84a98e26ae1d753799"
+    },
+    "hpi_GBR": {
+      "series_id": "QGBR628BIS",
+      "file": "fred_QGBR628BIS.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QGBR628BIS",
+      "bytes": 4525,
+      "n_rows": 233,
+      "first_date": "1968-04-01",
+      "last_date": "2026-04-01",
+      "sha256": "f114442c592e3460b0ea5a6f4fe5ae65087e4bcd7d20cf8f6b801a8f59f380d1"
+    },
+    "hpi_CAN": {
+      "series_id": "QCAR628BIS",
+      "file": "fred_QCAR628BIS.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QCAR628BIS",
+      "bytes": 4386,
+      "n_rows": 226,
+      "first_date": "1970-01-01",
+      "last_date": "2026-04-01",
+      "sha256": "bb1ffff91c8ccc4631d7f94b32149deab7cc5ef48ed217908921f54e22cfb63b"
+    },
+    "hpi_SWE": {
+      "series_id": "QSER628BIS",
+      "file": "fred_QSER628BIS.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QSER628BIS",
+      "bytes": 4382,
+      "n_rows": 226,
+      "first_date": "1970-01-01",
+      "last_date": "2026-04-01",
+      "sha256": "9d0865273ceec18aabfa5550156e29afab872c8483ed0381ab58437f1fe3b8c6"
+    },
+    "hpi_ESP": {
+      "series_id": "QESR628BIS",
+      "file": "fred_QESR628BIS.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QESR628BIS",
+      "bytes": 4272,
+      "n_rows": 222,
+      "first_date": "1971-01-01",
+      "last_date": "2026-04-01",
+      "sha256": "84f415ade3a9a1c6084f2168e60970ba46d26dfae5ee748002192ffb29886986"
+    },
+    "hpi_AUS": {
+      "series_id": "QAUR628BIS",
+      "file": "fred_QAUR628BIS.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QAUR628BIS",
+      "bytes": 4373,
+      "n_rows": 226,
+      "first_date": "1970-01-01",
+      "last_date": "2026-04-01",
+      "sha256": "dfb70a6e2e31dea962a442edb333a1f5f51cbc886000771127ac87ea57ecd3da"
+    }
+  }
+}

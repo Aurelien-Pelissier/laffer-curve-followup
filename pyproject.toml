@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fiscal-nonmarkov"
-version = "0.1.0"
-description = "Decision-directed calibration (PPI++), adaptive non-Markovian memory (MemDyn), micro-founded renewal dynamics (NoMaSS/DRN), and correlation-aware certification for long-run fiscal capacity."
+version = "0.2.0"
+description = "Non-Markovian and decision-directed dynamics for macroeconomic and financial policy: PPI++, adaptive memory (MemDyn), equilibrium renewal & MeanFieldDRN networks, competing-risks political economy, chromatic scheduling, Pareto-safe welfare, and SOCP/dagcert certification."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}

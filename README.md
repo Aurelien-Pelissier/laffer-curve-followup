@@ -1,39 +1,47 @@
-# Non-Markovian and Decision-Directed Identification of Fiscal Capacity (`fiscal_nonmarkov`)
+# Non-Markovian and Decision-Directed Dynamics for Macroeconomic and Financial Policy (`fiscal_nonmarkov`)
 
-Reproducible Python package, experimental pipeline, unit tests, and verified JSON result archives accompanying the manuscript:
+Reproducible Python package, public FRED/OECD/BIS data fetcher, seven-pillar experimental pipeline, unit/regression test suite, and SHA-256-locked JSON result archives accompanying the manuscript:
 
-> **Non-Markovian and Decision-Directed Identification of Fiscal Capacity**  
+> **Non-Markovian and Decision-Directed Dynamics for Macroeconomic and Financial Policy**  
 > Aurélien Pélissier (2026)
 
-Companion LaTeX manuscript repository: [Aurelien-Pelissier/laffer-curve-followup-latex](https://github.com/Aurelien-Pelissier/laffer-curve-followup-latex)
+Companion LaTeX manuscript repository: [Aurelien-Pelissier/laffer-curve-followup-latex](https://github.com/Aurelien-Pelissier/laffer-curve-followup-latex)  
+Full claim-to-script-to-archive map: [REPRODUCIBILITY.md](REPRODUCIBILITY.md)
 
-## Four Methodological Pillars
+## Seven Methodological Pillars
 
-1. **Prediction-Powered Causal Fiscal Identification & Archival Design** (`src/fiscal_nonmarkov/ppi_design.py`):
-   - 5-fold country-grouped cross-fitted bridge mapping 49-field LLM-extracted IMF Global Fiscal Actions (`60,504` raw rows, `142` countries) onto human-coded gold-standard narrative tax reforms (`AFG-16` and `Adler-31`).
-   - Exact cluster-robust **PPI++** local projections (Angelopoulos, Duchi & Zrnic, 2026) with adaptive influence-function tuning, 400-replication semi-synthetic LLM-fidelity/shift sweep with small-cluster Student-$t$ calibration, anytime-valid betting e-processes (`PP-EB` and Csillag active e-values), and **bias-extended Elfving LP** archival coding allocation (via `bayesiancalib`).
-2. **Source-Isolated Adaptive Fiscal Memory** (`src/fiscal_nonmarkov/memdyn_fiscal.py`):
-   - Evaluates five nested dynamical architectures (`markov_r0`, `mem1_linear`, `mem2_erlang_sym`, `memdyn_asym`, and unconditionally stable exponential-Euler `memdyn_neural`) strictly out of sample on sparse annual `AFG-16`, quarterly `Gunter-53` VAT (`9,540` country-quarters), and global annual `IMF GFA-138` (`All`, `AE`, `EM`), with upstream `memdyn` unit-gain parity checks and sparse pairwise cross-instrument interactions $\Gamma_{ikj}$.
-3. **Micro-Founded Renewal Economies, Differentiable Calibration & Discrete Spell Hazards** (`src/fiscal_nonmarkov/micro_renewal.py`):
-   - Verifies exact stochastic `NoMaSS` (`DelaySSA` and `MOSAIC`) Monte Carlo against `Talbot-DRN` analytical Laplace-resolvent transitions (`12,000` firm realizations per regime).
-   - Derives micro-founded dynamic Laffer curves $\tau^*_T(\mathrm{CV})$ across five waiting-time dispersion regimes ($\mathrm{CV} \in [0.35, 1.45]$) sharing the exact same stationary distribution, and illustrates predictive-minimality failure under a short-run Markov surrogate.
-   - Fits JAX-differentiable `Talbot-DRN` and `Frailty-DRN` models to empirical OECD-16 four-factor causal IRFs $(K, A, H, L)$ and decomposes `142`-country quarterly IMF GFA tax-hike spells (`1990Q1–2019Q4`) into persistent country frailty versus within-country duration dependence, feeding held-out `2011–2019` IPWRA propensity models.
-4. **Correlation-Aware Simultaneous Certification over Overlapping Fiscal Supports** (`src/fiscal_nonmarkov/joint_ucd.py`):
-   - Exact second-order cone dual solver ($D(z, S) = \min_{p\in\Delta(S)} [g_z(p)^\top\mu + r\|L^\top g_z(p)\|_2]$) with LP pre-check for interior convex-hull dominance, Carathéodory witness sparsity verification ($|\mathrm{supp}(p^*)| \le d+1$), primal boundary strong-duality witness, and exact $+2\xi$ bounded-misspecification shift.
-   - Applied to the empirical $108\times 108$ AFG cross-instrument simultaneous covariance portfolio DAG (`33` no-CIT terminals, `5` overlapping root commitments), simultaneous multi-country OECD-16 certification across $\mathcal{M}_{\mathrm{core}} \times \mathcal{K}$ (with exact Dinkelbach continuation bounds), overlapping regional coalition supports, and a `2,000`-replication misspecification calibration audit.
+1. **Prediction-Powered Causal Identification, Transport Shift & Closed-Loop Archival Design** (`src/fiscal_nonmarkov/ppi_design.py`):
+   - Full 49-field + regex quote-mined (`2,350` country-years with extracted `% GDP` fiscal action size) + strictly inside-fold TF-IDF text bridge (`r = 0.365` text-only on `AFG-16`) mapping IMF Global Fiscal Actions (`60,504` rows, `142` countries) onto gold-standard narrative archives (`AFG-16`, `Adler-31`).
+   - Exact cluster-robust **PPI++** local projections (cutting GDP SE by up to `10.3%` on `Adler-31` $h=3$ and `8.2%` on `AFG-16` $h=1$), plus an empirical **cross-domain transport-shift Wald diagnostic** and positive-part **transport-robust shrunk PPI++** (`88.3%–92.7%` 90% coverage under severe $\Delta \in [0.5, 1.5]$ slope shift vs. `3.7%–40.0%` for standard PPI++).
+   - **TWFE+control-residualized** anytime-valid betting e-processes (`PP-EB`, Csillag active e-values, and `AsymptoticMixturePPICertificate` via `bayesiancalib`), explicitly contrasting residualized causal scores (`0%` false certification at $T=5, 10$) against un-residualized secular trend growth (`100%`).
+   - Bias-extended **Elfving LP**, Fenchel-dual robust information-theoretic lower bound (`12.54` cost units), multi-contrast design, and sequential **`RobustTrackAndStopPolicy` + `ObservableMeanGLRTCertificate`** closed-loop archival coding fed by Pillar 4's SOCP contrasts (`0%` error, `-11.2%` cost vs. uniform unbiased).
 
-## Companion Dependencies & Environment Variables
+2. **Source-Isolated Adaptive Fiscal Memory & Closed-Loop Reactions** (`src/fiscal_nonmarkov/memdyn_fiscal.py`):
+   - Evaluates five nested dynamical architectures (`markov_r0`, `mem1_linear`, `mem2_erlang_sym`, `memdyn_asym`, `memdyn_neural`) with **unconditionally stable 2-substep exponential-Euler integration** on both 1-step and **multi-step cumulative GDP horizons** across clean 5-instrument `AFG-16` (`PIT, CIT, Goods/VAT, Property, PubInv`, consistent percentage-point scaling), 6-source `AFG-16 + DebtRate`, quarterly `Gunter-53` VAT (`9,540` obs.), and global `IMF GFA-138` (`All`, `AE`, `EM`).
+   - Integrates upstream **`MemDynOrtho`** (`0.0%` exact Stage-1 attribution drift under partial observability) and **`ClosedLoopMemDyn`** autonomous macro-fiscal reaction dynamics.
 
-External companion packages are resolved cleanly via `src/fiscal_nonmarkov/paths.py` using environment variables (defaults point to sibling repositories under `$HOME`):
+3. **Equilibrium Renewal Economies, Cohort-Age Echoes, Electoral Ambiguity & Discrete Spell Hazards** (`src/fiscal_nonmarkov/micro_renewal.py`):
+   - Exact Weideman (2006) Laplace–Schur–Talbot **equilibrium residual-life** solver verifying zero-shock stationarity to `< 2e-15` across all $\CV \in [0.354, 1.45]$, uncovering the **macroeconomic inspection paradox** (in steady state, bursty $\CV=1.45$ has longer residual life $\E[R] = \frac{\E[W]}{2}(1+\CV^2)$ and slower initial erosion than Erlang-8!).
+   - Analytical **cohort-age echo multipliers** via `diff_renewal.neural_clock.survivor_phases`: fresh post-boom cohort ($a=0$: $K(2)=0.63\%$, $\tau^*_{10}=76\%$) vs. late-cycle aged cohort ($a=8$ yr: $K(2)=2.31\%$, **3.7× larger**, $\tau^*_{10}=33\%$).
+   - Exact **electoral-horizon renewal ambiguity witness** (linked to `renewal_qec.exact`): two renewal laws with identical $t=0\dots 4$ CDF and identical mean lag `9.0 yr` ($\tau^*_{\mathrm{ann},\infty}=29.41\%$) that **flip $\mathrm{sign}(\SFR_{20})$** (`-0.048` vs. `+0.045`, Laffer peak gap `+11.2 pp`).
+   - **Exact discrete interval-censored spell hazards** on 142-country quarterly GFA (`1,580` completed spells) + $t=1$ hurdle ablation + **2-state Markov-modulated crisis-clustering HMM** ($\Delta\ell = +88.0$ nats; calm `3.4%/q` vs. crisis `22.0%/q`, 6.5× jump), propagating learned renewal clocks directly into **doubly robust IPWRA local projections**.
 
-- `LAFFER_CURVE_REPO` / `LAFFER_CURVE_SRC`: clone (and `src/` root) of [Aurelien-Pelissier/laffer-curve](https://github.com/Aurelien-Pelissier/laffer-curve) (provides raw/processed fiscal archives and econometric helpers).
-- `LAFFER_NUTS_DRAWS_DIR`: optional path containing cached NUTS posterior draw `.npz` files (`causal_adler_exact.npz`, `causal_aug_markov.npz`, `causal_base_afg.npz`, `causal_unantic.npz`).
-- `BAYESIANCALIB_SRC`: clone of [AI-MathPhys/bayesian-calibration](https://github.com/AI-MathPhys/bayesian-calibration).
-- `MEMDYN_SRC`: clone of [AI-MathPhys/MemDyn](https://github.com/AI-MathPhys/MemDyn) (DOI `10.5281/zenodo.24874726`).
-- `DIFF_RENEWAL_SRC`: clone of [Aurelien-Pelissier/diff-renewal-network](https://github.com/Aurelien-Pelissier/diff-renewal-network).
-- `NOMASS_SRC`: clone of [AI-SysBio/NoMaSS](https://github.com/AI-SysBio/NoMaSS).
+4. **Correlation-Aware Simultaneous, Multi-Objective & Sequential DAG Certification** (`src/fiscal_nonmarkov/joint_ucd.py`):
+   - Exact second-order cone dual solver + upstream **`dagcert`** integration (`CD-Joint` witness-mixture sequential acquisition saving **`82.5%` of queries vs. uniform** and `12.7%` vs. max-variance at `100%` certification, `0%` error).
+   - Full `108×108` AFG simultaneous covariance DAG: explicit challenger-switching audit, **multi-objective SOCP** over `(Revenue, GDP, 3rd macro outcome)` tightening regret by **`2.56×–11.89×`** over box bounds, simultaneous OECD-16 certification across $\mathcal{M}_{\mathrm{core}}\times\mathcal{K}$ (rank-consistent regional-bloc radii), and 2,000-rep FWER calibration audit.
 
-Raw third-party macro/fiscal data archives (`.csv`, `.dta`, `.xlsx`, `.zip`) are intentionally excluded from version control; verified JSON outputs live under `results/`.
+5. **Endogenous `MeanFieldDRN` Sovereign Debt Tipping & 17-OECD Bond Selling Waves** (`src/fiscal_nonmarkov/sovereign_meanfield.py`):
+   - Nonlinear McKean–Vlasov `MeanFieldDRN` (`diff_renewal.mean_field.solve_mean_field_renewal`) coupling firm renewal dynamics to endogenous sovereign yield spreads: reveals a **`20.05` pp-of-GDP safe-debt-limit gap** driven purely by $\CV$ (at identical stationary fixed points!) and **subcritical bistable hysteresis** across $\tau \in [36\%, 48\%]$.
+   - Real **17-OECD monthly 10-year sovereign bond yields** (FRED, `1993–2026`, `397` months): `7/7` empirical wave probabilities fall inside the compiled $O(m)$ **Boros–Prékopa primal–dual sandwich** (`decentralized-market-waves`; e.g., $k\ge 8$ observed `10.83%` vs. independent `0.04%`, **270× underestimate!**), paired with **Barber et al. (2023) `NEX-CP`** ($\rho=0.96$) recovering `87.5%` coverage in the 2022–2023 global rate shock (vs. `62.5%` independent, `66.7%` exchangeable CP).
+
+6. **Political Economy: 142-Country Legislative Competing Risks & Chromatic Austerity** (`src/fiscal_nonmarkov/political_economy.py`):
+   - Real 142-country GFA legislative pipeline (`34,787` status-coded records): announcement-to-enactment lags (`38.0%` implemented, `16.9%` halted, median `5q` AE/EM vs. `7q` LIC, $\hat{k}=0.473$, **$\Delta\ell = +296.2$ nats** vs. exponential), 3-way post-hike competing risks (`1,709` spells: `45.3%` repeat hike, `25.8%` tax-cut reversal [`30.9%` in AE], `26.9%` spending handoff), compiled with `diff_renewal.race.mixed_erlang_race` (`6.4×` state reduction: `64 → 10`).
+   - **Chromatic / weighted Max-$K$-Cut staggered austerity** (inspired by `clock-cert`) on Euro Area-10 and OECD-17 sovereign correlation networks: beats the i.i.d. random $1/K$ collision floor at every $K \in \{2,3,4\}$ and cuts peak Eurozone GDP contraction by **`25.2%–33.4%`** at identical cumulative fiscal effort.
+
+7. **Pareto-Safe Distributional Protection & Cross-Domain Monetary / Rollover Validation** (`src/fiscal_nonmarkov/welfare_and_monetary.py`):
+   - Exact primal–dual coupling LP + upstream **`collective_bounds.extremizers_two_moment`** on real OECD-16 distributional incidence (`prosperity_welfare.json`): a **prefix-preserving Q1–Q2 targeted rebate** eliminates coupling-certified severe VAT harm (`0.340 → 0.000`), cuts rebate cost by **`50.7%`** vs. uniform lump-sum, preserves positive net revenue (`+0.139%` GDP), and drops two-moment backlash probability from `[0.735, 0.759]` to `[0.414, 0.442]`.
+   - Real **FRED/BIS quarterly monetary transmission** (`1975–2025`, 7 economies): `Talbot-DRN` cuts pooled weighted $\chi^2$ by **`27.1%`** (`-54.0%` USA, `-45.6%` GBR, `-26.1%` AUS) and recovers exact mortgage-fixation lag ordering (**USA 30y fixed: `7.09q`, `CV=0.67` vs. AUS `3.21q`, ESP floating `2.60q`, `CV=1.22`**).
+   - **Sovereign bond maturity-wall rollover echoes** (`+300 bp` shock, fixed `6.0 yr` mean maturity): synchronized crisis wall (`k=12`) spikes rollover to **`23.9%` GDP/yr** (`+46%` above exponential `16.3%`).
 
 ## Quickstart
 
@@ -41,13 +49,18 @@ Raw third-party macro/fiscal data archives (`.csv`, `.dta`, `.xlsx`, `.zip`) are
 pip install -r requirements.txt
 pip install -e . --no-build-isolation
 
-# Run all four pillars (or pass subset indices, e.g. `1 3`)
+# Fetch 46 official FRED/OECD/BIS series (SHA-256 logged to data/raw/manifest_finance.json)
+python scripts/fetch_macro_finance_data.py
+
+# Run all seven pillars (or pass subset indices, e.g. `1 3 5`)
 python scripts/run_all.py
 
-# Run unit and schema verification tests
+# Run unit, bug-regression, and schema verification tests
 pytest -q
 ```
 
-## License
+## Companion Repositories & License
 
-MIT License (see [LICENSE](LICENSE)).
+Resolved via environment variables in `src/fiscal_nonmarkov/paths.py` (defaulting to sibling clones under `$HOME`): `laffer-curve`, `bayesian-calibration` (`bayesiancalib`), `MemDyn` (`memdyn`, DOI `10.5281/zenodo.24874726`), `diff-renewal-network` (`diff_renewal`, DOI `10.5281/zenodo.24872996`), `dag-cert` (`dagcert`, DOI `10.5281/zenodo.24672265`), `renewal-qec`, `decentralized-market-waves`, `collective-rollout-bounds`, `clock-cert`, `temporal-matching-protection`, and `NoMaSS` (optional; exact Gamma-SSA fallback included).
+
+MIT License (see [LICENSE](LICENSE)). Raw third-party data archives remain excluded from version control.

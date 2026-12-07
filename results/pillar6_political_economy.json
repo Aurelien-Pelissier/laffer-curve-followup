@@ -1,0 +1,811 @@
+{
+  "gfa142_legislative_competing_risks": {
+    "n_records_1990_2019": 50259,
+    "status_counts_all": {
+      "Announced": 17975,
+      "Implemented": 9140,
+      "Parliament_Passed": 3774,
+      "Signed": 2175,
+      "Cabinet_Approved": 1217,
+      "Suspended": 285,
+      "Withdrawn": 187,
+      "Expired": 34
+    },
+    "status_by_income_group": {
+      "All": {
+        "n_status_rows": 34787,
+        "counts": {
+          "Announced": 17975,
+          "Cabinet_Approved": 1217,
+          "Parliament_Passed": 3774,
+          "Signed": 2175,
+          "Implemented": 9140,
+          "Suspended": 285,
+          "Withdrawn": 187,
+          "Expired": 34
+        },
+        "enacted_or_passed_pct": 43.38,
+        "implemented_pct": 26.27,
+        "announced_only_pct": 51.67,
+        "halted_pct": 1.45
+      },
+      "AE": {
+        "n_status_rows": 8335,
+        "counts": {
+          "Announced": 4552,
+          "Cabinet_Approved": 430,
+          "Parliament_Passed": 1094,
+          "Signed": 259,
+          "Implemented": 1904,
+          "Suspended": 41,
+          "Withdrawn": 45,
+          "Expired": 10
+        },
+        "enacted_or_passed_pct": 39.08,
+        "implemented_pct": 22.84,
+        "announced_only_pct": 54.61,
+        "halted_pct": 1.15
+      },
+      "EM": {
+        "n_status_rows": 15054,
+        "counts": {
+          "Announced": 7574,
+          "Cabinet_Approved": 507,
+          "Parliament_Passed": 1659,
+          "Signed": 994,
+          "Implemented": 4078,
+          "Suspended": 131,
+          "Withdrawn": 93,
+          "Expired": 18
+        },
+        "enacted_or_passed_pct": 44.71,
+        "implemented_pct": 27.09,
+        "announced_only_pct": 50.31,
+        "halted_pct": 1.61
+      },
+      "LIC": {
+        "n_status_rows": 11398,
+        "counts": {
+          "Announced": 5849,
+          "Cabinet_Approved": 280,
+          "Parliament_Passed": 1021,
+          "Signed": 922,
+          "Implemented": 3158,
+          "Suspended": 113,
+          "Withdrawn": 49,
+          "Expired": 6
+        },
+        "enacted_or_passed_pct": 44.75,
+        "implemented_pct": 27.71,
+        "announced_only_pct": 51.32,
+        "halted_pct": 1.47
+      }
+    },
+    "announcement_to_implementation": {
+      "All": {
+        "n_episodes": 1610,
+        "n_implemented": 612,
+        "n_halted": 272,
+        "n_censored": 726,
+        "impl_rate_pct": 38.01,
+        "halt_rate_pct": 16.89,
+        "median_impl_lag_q": 5.0,
+        "mean_impl_lag_q": 7.87,
+        "cv_impl_lag": 0.866,
+        "cause_specific_impl_weibull": {
+          "n_events": 612,
+          "weibull_k": 0.4726,
+          "lam_q": 0.00792,
+          "implied_mean_q": 99.0,
+          "implied_cv": 2.424,
+          "delta_ll_vs_exp": 296.15
+        },
+        "cause_specific_halt_weibull": {
+          "n_events": 272,
+          "weibull_k": 0.567,
+          "lam_q": 0.00239,
+          "implied_mean_q": 99.0,
+          "implied_cv": 1.889,
+          "delta_ll_vs_exp": 80.32
+        }
+      },
+      "AE": {
+        "n_episodes": 405,
+        "n_implemented": 151,
+        "n_halted": 58,
+        "n_censored": 196,
+        "impl_rate_pct": 37.28,
+        "halt_rate_pct": 14.32,
+        "median_impl_lag_q": 5.0,
+        "mean_impl_lag_q": 7.2,
+        "cv_impl_lag": 0.948,
+        "cause_specific_impl_weibull": {
+          "n_events": 151,
+          "weibull_k": 0.4,
+          "lam_q": 0.00502,
+          "implied_mean_q": 99.0,
+          "implied_cv": 3.141,
+          "delta_ll_vs_exp": 102.31
+        },
+        "cause_specific_halt_weibull": {
+          "n_events": 58,
+          "weibull_k": 0.6348,
+          "lam_q": 0.00216,
+          "implied_mean_q": 99.0,
+          "implied_cv": 1.641,
+          "delta_ll_vs_exp": 11.12
+        }
+      },
+      "EM": {
+        "n_episodes": 680,
+        "n_implemented": 265,
+        "n_halted": 124,
+        "n_censored": 291,
+        "impl_rate_pct": 38.97,
+        "halt_rate_pct": 18.24,
+        "median_impl_lag_q": 5.0,
+        "mean_impl_lag_q": 7.05,
+        "cv_impl_lag": 0.9,
+        "cause_specific_impl_weibull": {
+          "n_events": 265,
+          "weibull_k": 0.4666,
+          "lam_q": 0.00971,
+          "implied_mean_q": 99.0,
+          "implied_cv": 2.469,
+          "delta_ll_vs_exp": 134.31
+        },
+        "cause_specific_halt_weibull": {
+          "n_events": 124,
+          "weibull_k": 0.5194,
+          "lam_q": 0.00255,
+          "implied_mean_q": 99.0,
+          "implied_cv": 2.122,
+          "delta_ll_vs_exp": 48.51
+        }
+      },
+      "LIC": {
+        "n_episodes": 525,
+        "n_implemented": 196,
+        "n_halted": 90,
+        "n_censored": 239,
+        "impl_rate_pct": 37.33,
+        "halt_rate_pct": 17.14,
+        "median_impl_lag_q": 7.0,
+        "mean_impl_lag_q": 9.49,
+        "cv_impl_lag": 0.753,
+        "cause_specific_impl_weibull": {
+          "n_events": 196,
+          "weibull_k": 0.5512,
+          "lam_q": 0.00853,
+          "implied_mean_q": 99.0,
+          "implied_cv": 1.959,
+          "delta_ll_vs_exp": 61.63
+        },
+        "cause_specific_halt_weibull": {
+          "n_events": 90,
+          "weibull_k": 0.6073,
+          "lam_q": 0.00264,
+          "implied_mean_q": 99.0,
+          "implied_cv": 1.732,
+          "delta_ll_vs_exp": 20.43
+        }
+      }
+    },
+    "post_hike_competing_risks": {
+      "All": {
+        "n_post_hike_spells": 1709,
+        "share_repeat_hike_pct": 45.29,
+        "share_tax_cut_reversal_pct": 25.8,
+        "share_spend_handoff_pct": 26.92,
+        "share_censored_pct": 1.99,
+        "median_time_to_reversal_q": 2.0,
+        "median_time_to_repeat_q": 2.0,
+        "weibull_repeat_hike": {
+          "n_events": 774,
+          "weibull_k": 0.7058,
+          "lam_q": 0.12992,
+          "implied_mean_q": 9.67,
+          "implied_cv": 1.449,
+          "delta_ll_vs_exp": 55.37
+        },
+        "weibull_tax_cut_reversal": {
+          "n_events": 441,
+          "weibull_k": 0.8915,
+          "lam_q": 0.0753,
+          "implied_mean_q": 14.05,
+          "implied_cv": 1.124,
+          "delta_ll_vs_exp": 4.11
+        },
+        "weibull_spend_handoff": {
+          "n_events": 460,
+          "weibull_k": 0.8797,
+          "lam_q": 0.078,
+          "implied_mean_q": 13.66,
+          "implied_cv": 1.14,
+          "delta_ll_vs_exp": 5.29
+        }
+      },
+      "AE": {
+        "n_post_hike_spells": 424,
+        "share_repeat_hike_pct": 46.23,
+        "share_tax_cut_reversal_pct": 30.9,
+        "share_spend_handoff_pct": 21.7,
+        "share_censored_pct": 1.18,
+        "median_time_to_reversal_q": 2.0,
+        "median_time_to_repeat_q": 1.0,
+        "weibull_repeat_hike": {
+          "n_events": 196,
+          "weibull_k": 0.6321,
+          "lam_q": 0.16383,
+          "implied_mean_q": 8.61,
+          "implied_cv": 1.649,
+          "delta_ll_vs_exp": 19.34
+        },
+        "weibull_tax_cut_reversal": {
+          "n_events": 131,
+          "weibull_k": 1.0731,
+          "lam_q": 0.14161,
+          "implied_mean_q": 6.87,
+          "implied_cv": 0.932,
+          "delta_ll_vs_exp": 0.45
+        },
+        "weibull_spend_handoff": {
+          "n_events": 92,
+          "weibull_k": 0.8873,
+          "lam_q": 0.07961,
+          "implied_mean_q": 13.32,
+          "implied_cv": 1.13,
+          "delta_ll_vs_exp": 0.79
+        }
+      },
+      "EM": {
+        "n_post_hike_spells": 711,
+        "share_repeat_hike_pct": 42.33,
+        "share_tax_cut_reversal_pct": 26.16,
+        "share_spend_handoff_pct": 29.82,
+        "share_censored_pct": 1.69,
+        "median_time_to_reversal_q": 2.0,
+        "median_time_to_repeat_q": 2.0,
+        "weibull_repeat_hike": {
+          "n_events": 301,
+          "weibull_k": 0.7076,
+          "lam_q": 0.12025,
+          "implied_mean_q": 10.42,
+          "implied_cv": 1.444,
+          "delta_ll_vs_exp": 20.41
+        },
+        "weibull_tax_cut_reversal": {
+          "n_events": 186,
+          "weibull_k": 0.9129,
+          "lam_q": 0.08058,
+          "implied_mean_q": 12.96,
+          "implied_cv": 1.097,
+          "delta_ll_vs_exp": 1.06
+        },
+        "weibull_spend_handoff": {
+          "n_events": 212,
+          "weibull_k": 0.8565,
+          "lam_q": 0.08811,
+          "implied_mean_q": 12.29,
+          "implied_cv": 1.172,
+          "delta_ll_vs_exp": 3.33
+        }
+      },
+      "LIC": {
+        "n_post_hike_spells": 574,
+        "share_repeat_hike_pct": 48.26,
+        "share_tax_cut_reversal_pct": 21.6,
+        "share_spend_handoff_pct": 27.18,
+        "share_censored_pct": 2.96,
+        "median_time_to_reversal_q": 2.5,
+        "median_time_to_repeat_q": 2.0,
+        "weibull_repeat_hike": {
+          "n_events": 277,
+          "weibull_k": 0.7726,
+          "lam_q": 0.123,
+          "implied_mean_q": 9.45,
+          "implied_cv": 1.309,
+          "delta_ll_vs_exp": 12.28
+        },
+        "weibull_tax_cut_reversal": {
+          "n_events": 124,
+          "weibull_k": 0.8321,
+          "lam_q": 0.04611,
+          "implied_mean_q": 23.92,
+          "implied_cv": 1.209,
+          "delta_ll_vs_exp": 2.98
+        },
+        "weibull_spend_handoff": {
+          "n_events": 156,
+          "weibull_k": 0.9277,
+          "lam_q": 0.06884,
+          "implied_mean_q": 15.04,
+          "implied_cv": 1.079,
+          "delta_ll_vs_exp": 0.68
+        }
+      }
+    },
+    "post_hike_cif_16q": {
+      "quarters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "repeat_hike": [
+        0.2089,
+        0.2946,
+        0.3457,
+        0.3817,
+        0.4011,
+        0.4165,
+        0.4244,
+        0.433,
+        0.4374,
+        0.4399,
+        0.4431,
+        0.4464,
+        0.4477,
+        0.4511,
+        0.4524,
+        0.4545
+      ],
+      "tax_cut_reversal": [
+        0.0901,
+        0.1445,
+        0.1801,
+        0.1987,
+        0.2145,
+        0.2329,
+        0.2372,
+        0.2415,
+        0.2459,
+        0.2503,
+        0.2541,
+        0.2548,
+        0.2554,
+        0.2568,
+        0.2588,
+        0.2601
+      ],
+      "spend_handoff": [
+        0.0954,
+        0.1521,
+        0.1883,
+        0.2112,
+        0.2282,
+        0.2392,
+        0.2465,
+        0.2527,
+        0.2583,
+        0.2621,
+        0.2647,
+        0.2673,
+        0.268,
+        0.27,
+        0.27,
+        0.2727
+      ]
+    },
+    "diff_renewal_race_verification": {
+      "compiled_via_diff_renewal_race": true,
+      "n_competing_clocks": 3,
+      "stages_K": 4,
+      "common_rate_q": 0.5028,
+      "compact_state_dim": 10,
+      "naive_tensor_dim_K_pow_d": 64,
+      "state_reduction_factor": 6.4
+    }
+  },
+  "chromatic_austerity_scheduling": {
+    "oecd17_network": {
+      "name": "OECD-17 Sovereign Network",
+      "n_countries": 17,
+      "countries": [
+        "AUS",
+        "AUT",
+        "BEL",
+        "CAN",
+        "DEU",
+        "DNK",
+        "ESP",
+        "FIN",
+        "FRA",
+        "GBR",
+        "IRL",
+        "ITA",
+        "JPN",
+        "NLD",
+        "PRT",
+        "SWE",
+        "USA"
+      ],
+      "total_edge_weight": 88.083,
+      "mean_pair_corr": 0.6477,
+      "n_strong_edges_r_ge_070": 71,
+      "by_K_waves": {
+        "1": {
+          "within_bucket_weight": 88.0831,
+          "collision_fraction_vs_sync": 1.0,
+          "strong_edge_collisions": 71,
+          "peak_union_gdp_loss_pct": 1.2474,
+          "cumulative_spillover_loss_pp": 0.9765,
+          "cumulative_total_loss_pp": 3.9565,
+          "agg_gdp_loss_path": [
+            0.5614,
+            1.2474,
+            1.0051,
+            0.6067,
+            0.3231,
+            0.1508,
+            0.062,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "iid_random_1_over_K_floor": 1.0,
+          "peak_loss_reduction_vs_sync_pct": 0.0,
+          "spillover_reduction_vs_sync_pct": 0.0,
+          "buckets": {
+            "wave_1": [
+              "AUS",
+              "AUT",
+              "BEL",
+              "CAN",
+              "DEU",
+              "DNK",
+              "ESP",
+              "FIN",
+              "FRA",
+              "GBR",
+              "IRL",
+              "ITA",
+              "JPN",
+              "NLD",
+              "PRT",
+              "SWE",
+              "USA"
+            ]
+          }
+        },
+        "2": {
+          "within_bucket_weight": 40.44,
+          "collision_fraction_vs_sync": 0.4591,
+          "strong_edge_collisions": 32,
+          "peak_union_gdp_loss_pct": 1.1285,
+          "cumulative_spillover_loss_pp": 0.9011,
+          "cumulative_total_loss_pp": 3.8811,
+          "agg_gdp_loss_path": [
+            0.2364,
+            0.8665,
+            1.1285,
+            0.8057,
+            0.4655,
+            0.2384,
+            0.1079,
+            0.0322,
+            0.0,
+            0.0
+          ],
+          "iid_random_1_over_K_floor": 0.5,
+          "peak_loss_reduction_vs_sync_pct": 9.53,
+          "spillover_reduction_vs_sync_pct": 7.72,
+          "buckets": {
+            "wave_1": [
+              "AUS",
+              "AUT",
+              "DEU",
+              "FIN",
+              "IRL",
+              "ITA",
+              "NLD",
+              "USA"
+            ],
+            "wave_2": [
+              "BEL",
+              "CAN",
+              "DNK",
+              "ESP",
+              "FRA",
+              "GBR",
+              "JPN",
+              "PRT",
+              "SWE"
+            ]
+          }
+        },
+        "3": {
+          "within_bucket_weight": 24.7901,
+          "collision_fraction_vs_sync": 0.2814,
+          "strong_edge_collisions": 18,
+          "peak_union_gdp_loss_pct": 0.9332,
+          "cumulative_spillover_loss_pp": 0.8078,
+          "cumulative_total_loss_pp": 3.7878,
+          "agg_gdp_loss_path": [
+            0.1705,
+            0.5352,
+            0.9115,
+            0.9332,
+            0.6238,
+            0.3486,
+            0.1745,
+            0.0692,
+            0.0214,
+            0.0
+          ],
+          "iid_random_1_over_K_floor": 0.3333,
+          "peak_loss_reduction_vs_sync_pct": 25.19,
+          "spillover_reduction_vs_sync_pct": 17.28,
+          "buckets": {
+            "wave_1": [
+              "GBR",
+              "IRL",
+              "ITA",
+              "NLD",
+              "SWE",
+              "USA"
+            ],
+            "wave_2": [
+              "AUS",
+              "AUT",
+              "DEU",
+              "ESP",
+              "FIN"
+            ],
+            "wave_3": [
+              "BEL",
+              "CAN",
+              "DNK",
+              "FRA",
+              "JPN",
+              "PRT"
+            ]
+          }
+        },
+        "4": {
+          "within_bucket_weight": 16.9716,
+          "collision_fraction_vs_sync": 0.1927,
+          "strong_edge_collisions": 12,
+          "peak_union_gdp_loss_pct": 0.8276,
+          "cumulative_spillover_loss_pp": 0.7186,
+          "cumulative_total_loss_pp": 3.6986,
+          "agg_gdp_loss_path": [
+            0.1108,
+            0.3543,
+            0.6041,
+            0.8276,
+            0.7881,
+            0.5155,
+            0.2864,
+            0.1374,
+            0.0567,
+            0.0178
+          ],
+          "iid_random_1_over_K_floor": 0.25,
+          "peak_loss_reduction_vs_sync_pct": 33.65,
+          "spillover_reduction_vs_sync_pct": 26.41,
+          "buckets": {
+            "wave_1": [
+              "BEL",
+              "CAN",
+              "IRL",
+              "NLD"
+            ],
+            "wave_2": [
+              "AUS",
+              "FIN",
+              "GBR",
+              "ITA"
+            ],
+            "wave_3": [
+              "AUT",
+              "DEU",
+              "ESP",
+              "USA"
+            ],
+            "wave_4": [
+              "DNK",
+              "FRA",
+              "JPN",
+              "PRT",
+              "SWE"
+            ]
+          }
+        }
+      }
+    },
+    "eurozone10_network": {
+      "name": "Euro Area-10 Monetary Union",
+      "n_countries": 10,
+      "countries": [
+        "AUT",
+        "BEL",
+        "DEU",
+        "ESP",
+        "FIN",
+        "FRA",
+        "IRL",
+        "ITA",
+        "NLD",
+        "PRT"
+      ],
+      "total_edge_weight": 32.347,
+      "mean_pair_corr": 0.7188,
+      "n_strong_edges_r_ge_070": 23,
+      "by_K_waves": {
+        "1": {
+          "within_bucket_weight": 32.3469,
+          "collision_fraction_vs_sync": 1.0,
+          "strong_edge_collisions": 23,
+          "peak_union_gdp_loss_pct": 1.2474,
+          "cumulative_spillover_loss_pp": 0.9765,
+          "cumulative_total_loss_pp": 3.9565,
+          "agg_gdp_loss_path": [
+            0.5614,
+            1.2474,
+            1.0051,
+            0.6067,
+            0.3231,
+            0.1508,
+            0.062,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "iid_random_1_over_K_floor": 1.0,
+          "peak_loss_reduction_vs_sync_pct": 0.0,
+          "spillover_reduction_vs_sync_pct": 0.0,
+          "buckets": {
+            "wave_1": [
+              "AUT",
+              "BEL",
+              "DEU",
+              "ESP",
+              "FIN",
+              "FRA",
+              "IRL",
+              "ITA",
+              "NLD",
+              "PRT"
+            ]
+          }
+        },
+        "2": {
+          "within_bucket_weight": 13.9317,
+          "collision_fraction_vs_sync": 0.4307,
+          "strong_edge_collisions": 10,
+          "peak_union_gdp_loss_pct": 1.1238,
+          "cumulative_spillover_loss_pp": 0.8972,
+          "cumulative_total_loss_pp": 3.8772,
+          "agg_gdp_loss_path": [
+            0.2488,
+            0.8788,
+            1.1238,
+            0.7972,
+            0.4588,
+            0.2339,
+            0.1054,
+            0.0304,
+            0.0,
+            0.0
+          ],
+          "iid_random_1_over_K_floor": 0.5,
+          "peak_loss_reduction_vs_sync_pct": 9.91,
+          "spillover_reduction_vs_sync_pct": 8.12,
+          "buckets": {
+            "wave_1": [
+              "BEL",
+              "ESP",
+              "FIN",
+              "NLD",
+              "PRT"
+            ],
+            "wave_2": [
+              "AUT",
+              "DEU",
+              "FRA",
+              "IRL",
+              "ITA"
+            ]
+          }
+        },
+        "3": {
+          "within_bucket_weight": 8.0797,
+          "collision_fraction_vs_sync": 0.2498,
+          "strong_edge_collisions": 5,
+          "peak_union_gdp_loss_pct": 0.9329,
+          "cumulative_spillover_loss_pp": 0.8002,
+          "cumulative_total_loss_pp": 3.7802,
+          "agg_gdp_loss_path": [
+            0.1933,
+            0.5902,
+            0.9329,
+            0.9037,
+            0.5919,
+            0.3267,
+            0.1617,
+            0.0617,
+            0.0181,
+            0.0
+          ],
+          "iid_random_1_over_K_floor": 0.3333,
+          "peak_loss_reduction_vs_sync_pct": 25.21,
+          "spillover_reduction_vs_sync_pct": 18.05,
+          "buckets": {
+            "wave_1": [
+              "AUT",
+              "DEU",
+              "IRL",
+              "ITA"
+            ],
+            "wave_2": [
+              "ESP",
+              "FIN",
+              "FRA"
+            ],
+            "wave_3": [
+              "BEL",
+              "NLD",
+              "PRT"
+            ]
+          }
+        },
+        "4": {
+          "within_bucket_weight": 5.1523,
+          "collision_fraction_vs_sync": 0.1593,
+          "strong_edge_collisions": 3,
+          "peak_union_gdp_loss_pct": 0.8307,
+          "cumulative_spillover_loss_pp": 0.7116,
+          "cumulative_total_loss_pp": 3.6916,
+          "agg_gdp_loss_path": [
+            0.1414,
+            0.4573,
+            0.717,
+            0.8307,
+            0.7071,
+            0.4409,
+            0.2369,
+            0.1076,
+            0.0408,
+            0.012
+          ],
+          "iid_random_1_over_K_floor": 0.25,
+          "peak_loss_reduction_vs_sync_pct": 33.41,
+          "spillover_reduction_vs_sync_pct": 27.13,
+          "buckets": {
+            "wave_1": [
+              "FIN",
+              "FRA",
+              "PRT"
+            ],
+            "wave_2": [
+              "DEU",
+              "IRL",
+              "ITA"
+            ],
+            "wave_3": [
+              "BEL",
+              "NLD"
+            ],
+            "wave_4": [
+              "AUT",
+              "ESP"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

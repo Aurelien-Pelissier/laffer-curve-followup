@@ -1,18 +1,38 @@
 {
-  "generated_at_utc": "2026-12-07T17:27:33Z",
+  "generated_at_utc": "2026-12-07T19:17:18Z",
+  "last_run_seconds": 11.32,
+  "last_run_timings_seconds": {
+    "pillar5_sovereign_meanfield.json": 11.32
+  },
+  "status": "all_finite_verified",
   "files": {
     "pillar1_ppi_design.json": {
-      "bytes": 60677
+      "bytes": 144677,
+      "sha256": "bcaae5a49dc0996cb6b1c47fc7935129d5dc08c8081eb5843e11a977756534a8"
     },
     "pillar2_memdyn_fiscal.json": {
-      "bytes": 38851
+      "bytes": 70590,
+      "sha256": "2945db7ceb6a29a5983db5d1eafee966b52520a6af8e4165d2182ae1353f964a"
     },
     "pillar3_micro_renewal.json": {
-      "bytes": 23408
+      "bytes": 40840,
+      "sha256": "55b5c3755792d1011d88656932c8e1f3d3417ae289f7eb9d71a57cc0eb2a4550"
     },
     "pillar4_joint_ucd.json": {
-      "bytes": 48427
+      "bytes": 87050,
+      "sha256": "904818c97bcc11e618cb8e0d7f5b0061af8e09c28757406854f03df7b10b8877"
+    },
+    "pillar5_sovereign_meanfield.json": {
+      "bytes": 30547,
+      "sha256": "9ed75a18e0c572b6e9885dec61f3b9b4b99bce269394c81b4de2c41ec3812157"
+    },
+    "pillar6_political_economy.json": {
+      "bytes": 20480,
+      "sha256": "3931e879c28e7668d6cca8e65afbc924611eaa852f8b376a4a865c29a8116099"
+    },
+    "pillar7_welfare_and_monetary.json": {
+      "bytes": 34883,
+      "sha256": "a03150ae35ba44ea1c97ec31af1d93b67b63d24896f6cf949f026e424be2e0ba"
     }
-  },
-  "status": "all_finite_verified"
+  }
 }

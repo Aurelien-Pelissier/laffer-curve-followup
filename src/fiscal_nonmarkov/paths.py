@@ -9,6 +9,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 RESULTS_DIR = REPO_ROOT / "results"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+FINANCE_DATA_DIR = REPO_ROOT / "data" / "raw"
 
 _DEFAULT_HOME = REPO_ROOT.parent
 LAFFER_REPO = Path(os.environ.get("LAFFER_CURVE_REPO", str(_DEFAULT_HOME / "laffer-curve")))
@@ -20,6 +21,12 @@ COMPANION_SRC_DIRS = [
     Path(os.environ.get("BAYESIANCALIB_SRC", str(_DEFAULT_HOME / "bayesian-calibration" / "src"))),
     Path(os.environ.get("MEMDYN_SRC", str(_DEFAULT_HOME / "ai-mathphys-memdyn" / "src"))),
     Path(os.environ.get("DIFF_RENEWAL_SRC", str(_DEFAULT_HOME / "diff-renewal-network" / "src"))),
+    Path(os.environ.get("DAGCERT_SRC", str(_DEFAULT_HOME / "joint-root-cert"))),
+    Path(os.environ.get("MARKET_WAVES_SRC", str(_DEFAULT_HOME / "decentralized-market-waves"))),
+    Path(os.environ.get("COLLECTIVE_BOUNDS_SRC", str(_DEFAULT_HOME / "collective-rollout-bounds"))),
+    Path(os.environ.get("CLOCKCERT_SRC", str(_DEFAULT_HOME / "clock-cert" / "src"))),
+    Path(os.environ.get("RENEWAL_QEC_SRC", str(_DEFAULT_HOME / "renewal-quantum-error" / "src"))),
+    Path(os.environ.get("MATCHING_PROT_SRC", str(_DEFAULT_HOME / "temporal-matching-protection" / "src"))),
     Path(os.environ.get("LAFFER_CURVE_SRC", str(LAFFER_REPO / "src"))),
     Path(os.environ.get("NOMASS_SRC", str(_DEFAULT_HOME / "NoMaSS"))),
 ]
