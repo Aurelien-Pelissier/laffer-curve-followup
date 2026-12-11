@@ -1,10 +1,7 @@
 {
-  "generated_at_utc": "2026-12-07T19:17:18Z",
-  "last_run_seconds": 11.32,
-  "last_run_timings_seconds": {
-    "pillar5_sovereign_meanfield.json": 11.32
-  },
-  "status": "all_finite_verified",
+  "generated_at_utc": "2026-12-11T07:49:26Z",
+  "n_archives_locked": 12,
+  "status": "all_12_archives_finite_and_verified",
   "files": {
     "pillar1_ppi_design.json": {
       "bytes": 144677,
@@ -19,8 +16,8 @@
       "sha256": "55b5c3755792d1011d88656932c8e1f3d3417ae289f7eb9d71a57cc0eb2a4550"
     },
     "pillar4_joint_ucd.json": {
-      "bytes": 87050,
-      "sha256": "904818c97bcc11e618cb8e0d7f5b0061af8e09c28757406854f03df7b10b8877"
+      "bytes": 99963,
+      "sha256": "6a6354afb3893c17d407db6527bae1dfc1714c4ea3f9bfc0f05b99cbd3f8b735"
     },
     "pillar5_sovereign_meanfield.json": {
       "bytes": 30547,
@@ -33,6 +30,26 @@
     "pillar7_welfare_and_monetary.json": {
       "bytes": 34883,
       "sha256": "a03150ae35ba44ea1c97ec31af1d93b67b63d24896f6cf949f026e424be2e0ba"
+    },
+    "theory_multi_witness.json": {
+      "bytes": 3193,
+      "sha256": "5d4381311e4382f3136272ded4dbf6167038920346d9f7220e170afb822af546"
+    },
+    "renewal_acquisition.json": {
+      "bytes": 4814,
+      "sha256": "77b0a51a0eaf892ceff76bb119071a48da1cbc6f1a50a2c205dc52268f6865fa"
+    },
+    "archival_replay.json": {
+      "bytes": 5706,
+      "sha256": "26a9e101d789d649d79460827ac58e29aa0899724ed38f91220b2d893a91a00a"
+    },
+    "closed_loop_benchmark.json": {
+      "bytes": 217462,
+      "sha256": "84c4652b0a9b5a779ea1c6c1c7231bb58132f662300a41fe047299ad47ce8b43"
+    },
+    "scalability_benchmark.json": {
+      "bytes": 9364,
+      "sha256": "a2b09306432f3e3a369ad17237e91a7f88026ba6fb77a76ed5e9777dcaa41ba9"
     }
   }
 }

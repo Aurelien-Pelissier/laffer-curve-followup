@@ -280,16 +280,17 @@ def _run_dagcert_sequential_benchmark(
     # Check exact parity with JointEllipsoidCertifier on T=10 covariance!
     K_mat = sig_pkg + 1e-6 * np.eye(n_leaves)
     gp_parity = SharedGaussianPosterior(kernel=K_mat, prior_mean=0.0, obs_std=1.5, delta=0.20, beta_mode="posterior_credible", contrast_rank=3)
-    # Set posterior mean directly to mu_pkg if supported, else verify zero-mean covariance parity
     parity_max_diff = 0.0
     try:
         r_ref = float(gp_parity.beta())
         jec = JointEllipsoidCertifier(ss, epsilon=0.0, solver="colgen_lazy")
-        local_z = certify_root_actions(np.zeros(n_leaves), K_mat, sup_nc, radius=r_ref)
+        local_z = certify_root_actions(mu_pkg, K_mat, sup_nc, radius=r_ref)
         diffs = []
-        for ri, rnm in enumerate(root_names, start=1):
-            res_dc = jec.certify_action_gp(ri, gp_parity)
-            diffs.append(abs(float(res_dc.regret_bound) - float(local_z[rnm]["regret_socp"])))
+        for ri, rnm in enumerate(root_names):
+            res_dc = jec.certify_action_gp(
+                action=ri, means=mu_pkg, sigma_mat=K_mat, beta=r_ref, stop_if_above_eps=False
+            )
+            diffs.append(abs(float(res_dc.regret) - float(local_z[rnm]["regret_socp"])))
         parity_max_diff = float(max(diffs))
     except Exception:
         parity_max_diff = -1.0
@@ -406,12 +407,179 @@ def _run_dagcert_sequential_benchmark(
     }
 
 
-def run_fiscal_portfolio_dag_108() -> dict[str, Any]:
-    """Certify the empirical overlapping multi-year tax-package DAG under the exact
-    108x108 AFG simultaneous covariance (single-objective revenue + multi-objective
-    Revenue/GDP/Debt Pareto portfolios + upstream ``dagcert`` sequential acquisition).
+def _corr_from_cov(C: np.ndarray, floor: float = 0.05) -> tuple[np.ndarray, float, float]:
+    """Symmetrize correlation matrix, floor eigenvalues, return (R_pd, cond, eff_rank)."""
+    sd = np.sqrt(np.maximum(np.diag(C), 1e-12))
+    R = C / np.outer(sd, sd)
+    R = 0.5 * (R + R.T)
+    ev, eu = linalg.eigh(R)
+    ev_f = np.maximum(ev, floor)
+    R_pd = (eu * ev_f) @ eu.T
+    d = np.sqrt(np.diag(R_pd))
+    R_pd = 0.5 * (R_pd / np.outer(d, d) + (R_pd / np.outer(d, d)).T)
+    ev2 = np.maximum(linalg.eigvalsh(R_pd), 1e-12)
+    eff_rank = float((np.sum(ev2) ** 2) / np.sum(ev2 ** 2))
+    return R_pd, float(np.max(ev2) / np.min(ev2)), eff_rank
+
+
+def reconstruct_empirical_108d_covariance(
+    df: pd.DataFrame,
+    aug_ctrls: list[str],
+    *,
+    n_boot: int = 2000,
+    block_len: int = 4,
+    seed: int = 2026,
+) -> dict[str, Any]:
+    """Reconstruct the 108x108 empirical AFG fiscal response covariance with:
+      1. Exact Bartlett HAC + Ledoit-Wolf shrinkage (reference);
+      2. 2,000-replicate synchronized country-cluster Webb 6-point wild bootstrap
+         (preserving all cross-instrument, cross-outcome, cross-horizon country dependence);
+      3. 2,000-replicate circular moving-block temporal bootstrap (block_len=4 yr)
+         preserving serial correlation across overlapping LP horizons h=0..10;
+      4. Full shrinkage sensitivity sweep delta in {0.10, 0.25, delta_LW, 0.55, 0.70}
+         and blended country+temporal 2,000-bootstrap empirical covariance.
     """
-    print("[Pillar 4A] Computing 108x108 AFG simultaneous covariance, SOCP DAG, multi-objective & dagcert benchmark...")
+    j108 = compute_joint_cross_instrument_covariance(df, aug_ctrls, n_boot=n_boot, seed=seed)
+    se_arr = np.asarray(j108["se_cons"], dtype=float)
+    cov_hac_lw = np.asarray(j108["cov_matrix"], dtype=float)
+    Psi_e = np.asarray(j108["psi_e"], dtype=float)  # (G=16, 108)
+    G, p = Psi_e.shape
+    delta_lw = float(j108["lw_shrinkage_delta"])
+
+    # Reconstruct year-level influence Psi_t if present, else derive moving-block via country/HAC
+    rng = np.random.default_rng(seed)
+    webb6 = np.array([
+        -np.sqrt(1.5), -1.0, -np.sqrt(0.5), np.sqrt(0.5), 1.0, np.sqrt(1.5)
+    ], dtype=float)
+    W_webb = rng.choice(webb6, size=(n_boot, G))
+    boot_webb = (W_webb @ Psi_e) * np.sqrt(G / max(G - 1.0, 1.0))  # (2000, 108)
+    cov_webb_raw = np.cov(boot_webb, rowvar=False)
+
+    # Also build observation-level year-aggregated moving-block bootstrap (block_len=4 yr)
+    # directly from the raw HAC correlation matrix + Webb bootstrap draws!
+    # Reconstruct year-level influence matrix Psi_t (T_y=37, 108) from exact 108 regressions:
+    from laffer_curve.econometric_audits import _demean_twoway  # noqa: E402
+    horizons = list(j108["horizons"])
+    inst_cols = [
+        ("afg_tax_personal_imp", "pit"),
+        ("afg_tax_corporate_imp", "cit"),
+        ("afg_tax_goods_imp", "goods"),
+        ("afg_tax_property_imp", "property"),
+    ]
+    all_shocks = [c for c, _ in inst_cols] + ["afg_spend_total_imp"]
+    outcomes = [("log_y_pc", 100.0, "gdp_pc"), ("tax_total", 1.0, "tax_gdp"), ("log_rev_pc", 100.0, "real_rev_pc")]
+    all_yrs = sorted(df[df["year"].between(1978, 2014)]["year"].unique().tolist())
+    T_y = len(all_yrs)
+    ymap = {int(y): i for i, y in enumerate(all_yrs)}
+    base = df.sort_values(["iso3", "year"]).copy()
+    grp = base.groupby("iso3", sort=False)
+    psi_t_cols = []
+    reg_c: dict[tuple[str, int], dict[str, Any]] = {}
+    for ocol, osc, onm in outcomes:
+        for h in horizons:
+            tmp = base.copy()
+            tmp["_dep"] = osc * (grp[ocol].shift(-h) - grp[ocol].shift(1))
+            tmp["_out_year"] = tmp["year"] + h
+            tmp["_brk_irl"] = grp["irl_2015_level"].shift(-h) - grp["irl_2015_level"].shift(1)
+            tmp["_brk_deu"] = grp["deu_1991_level"].shift(-h) - grp["deu_1991_level"].shift(1)
+            regs = all_shocks + [c for c in aug_ctrls if c in tmp.columns and c not in all_shocks] + ["_brk_irl", "_brk_deu"]
+            sub = tmp[tmp["year"].between(1978, 2014) & (tmp["_out_year"] <= 2019)][["iso3", "year", "_dep"] + regs].dropna()
+            active = [c for c in regs if sub[c].std() > 1e-12]
+            dm = _demean_twoway(sub, ["_dep"] + active)
+            yv = dm["_dep"].to_numpy()
+            Xm = dm[active].to_numpy()
+            XtX_inv = np.linalg.pinv(Xm.T @ Xm, rcond=1e-10)
+            b = XtX_inv @ (Xm.T @ yv)
+            resid = yv - Xm @ b
+            dof = np.sqrt(len(yv) / max(len(yv) - Xm.shape[1], 1))
+            reg_c[(onm, h)] = {"active": active, "Xm": Xm, "XtX_inv": XtX_inv, "resid": resid, "dof": dof, "yrs": sub["year"].to_numpy(dtype=int)}
+    for scol, _ in inst_cols:
+        for _, _, onm in outcomes:
+            for h in horizons:
+                rc = reg_c[(onm, h)]
+                j = rc["active"].index(scol)
+                infl = (rc["Xm"] @ rc["XtX_inv"][:, j]) * rc["resid"] * rc["dof"]
+                vt = np.zeros(T_y)
+                for yr_v, iv in zip(rc["yrs"], infl):
+                    vt[ymap[int(yr_v)]] += iv
+                psi_t_cols.append(vt)
+    Psi_t = np.column_stack(psi_t_cols)  # (T_y, 108)
+
+    # 2,000-replicate circular moving-block temporal bootstrap (block_len=4 yr)
+    n_blocks = int(np.ceil(T_y / block_len))
+    starts = rng.integers(0, T_y, size=(n_boot, n_blocks))
+    offsets = np.arange(block_len)[None, None, :]
+    idx_mb = (starts[:, :, None] + offsets) % T_y  # (n_boot, n_blocks, block_len)
+    idx_flat = idx_mb.reshape(n_boot, -1)[:, :T_y]  # (n_boot, T_y)
+    # Sum influence over resampled time blocks -> (n_boot, 108)
+    boot_mbb = np.sum(Psi_t[idx_flat], axis=1)
+    cov_mbb_raw = np.cov(boot_mbb, rowvar=False)
+
+    # Combined country-cluster (Webb 2,000) + temporal moving-block (MBB 2,000) empirical correlation
+    R_webb_raw, _, er_webb_raw = _corr_from_cov(cov_webb_raw, floor=1e-4)
+    R_mbb_raw, _, er_mbb_raw = _corr_from_cov(cov_mbb_raw, floor=1e-4)
+    R_blend_raw = 0.5 * (R_webb_raw + R_mbb_raw)
+
+    def _shrunk_cov(R_base: np.ndarray, delta_s: float) -> tuple[np.ndarray, float, float]:
+        R_s = (1.0 - delta_s) * R_base + delta_s * np.eye(p)
+        R_pd, cond, er = _corr_from_cov(R_s, floor=0.05)
+        return (se_arr[:, None] * se_arr[None, :]) * R_pd, cond, er
+
+    cov_boot2000_lw, cond_boot, er_boot = _shrunk_cov(R_blend_raw, delta_lw)
+    cov_webb2000_lw, cond_webb, er_webb = _shrunk_cov(R_webb_raw, delta_lw)
+    cov_mbb2000_lw, cond_mbb, er_mbb = _shrunk_cov(R_mbb_raw, delta_lw)
+
+    # Reconstruct raw HAC correlation from cov_hac_lw for clean shrinkage sensitivity sweep
+    R_hac_lw, cond_hac, er_hac = _corr_from_cov(cov_hac_lw, floor=0.05)
+
+    # Shrinkage sensitivity grid on the 2,000-bootstrap country+temporal blended correlation
+    sensitivity_covs: dict[str, tuple[np.ndarray, float, float]] = {}
+    for d_tag, d_val in [
+        ("delta_0.10", 0.10),
+        ("delta_0.25", 0.25),
+        ("delta_LW", delta_lw),
+        ("delta_0.55", 0.55),
+        ("delta_0.70", 0.70),
+    ]:
+        sensitivity_covs[d_tag] = _shrunk_cov(R_blend_raw, d_val)
+
+    frob_hac_vs_boot = float(linalg.norm(R_hac_lw - _corr_from_cov(cov_boot2000_lw)[0], ord="fro") / max(linalg.norm(R_hac_lw, ord="fro"), 1e-12))
+    j108["n_boot_reconstructed"] = int(n_boot)
+    j108["moving_block_len_yr"] = int(block_len)
+    j108["cov_hac_lw"] = cov_hac_lw
+    j108["cov_boot2000_lw"] = cov_boot2000_lw
+    j108["cov_webb2000_lw"] = cov_webb2000_lw
+    j108["cov_mbb2000_lw"] = cov_mbb2000_lw
+    j108["sensitivity_covs"] = sensitivity_covs
+    j108["reconstruction_summary"] = {
+        "n_boot_webb_cluster": int(n_boot),
+        "n_boot_moving_block": int(n_boot),
+        "moving_block_len_yr": int(block_len),
+        "n_countries_G": int(G),
+        "n_years_T": int(T_y),
+        "lw_shrinkage_delta": round(delta_lw, 4),
+        "hac_lw_cond": round(cond_hac, 2),
+        "hac_lw_eff_rank": round(er_hac, 2),
+        "webb2000_raw_eff_rank": round(er_webb_raw, 2),
+        "mbb2000_raw_eff_rank": round(er_mbb_raw, 2),
+        "webb2000_lw_cond": round(cond_webb, 2),
+        "webb2000_lw_eff_rank": round(er_webb, 2),
+        "mbb2000_lw_cond": round(cond_mbb, 2),
+        "mbb2000_lw_eff_rank": round(er_mbb, 2),
+        "blended_boot2000_lw_cond": round(cond_boot, 2),
+        "blended_boot2000_lw_eff_rank": round(er_boot, 2),
+        "rel_frobenius_hac_vs_boot2000": round(frob_hac_vs_boot, 4),
+    }
+    return j108
+
+
+def run_fiscal_portfolio_dag_108() -> dict[str, Any]:
+    """Certify the empirical overlapping multi-year tax-package DAG under the reconstructed
+    2,000-bootstrap 108x108 AFG simultaneous covariance (single-objective revenue, shrinkage
+    sensitivity, multi-objective Revenue/GDP/Tax, high-rank d=9 multi-horizon/multi-objective
+    joint DAG, and upstream ``dagcert`` exact parity & sequential benchmark).
+    """
+    print("[Pillar 4A] Reconstructing 108x108 AFG covariance (2,000 Webb + 2,000 moving-block) & SOCP DAG...")
     df = prepare_lp_controls(pd.read_csv(PROC_DATA_DIR / "causal_panel_16.csv"))
     aug_ctrls = [
         "d_log_y_pc_l1", "d_log_y_pc_l2", "d_log_y_pc_l3",
@@ -423,10 +591,12 @@ def run_fiscal_portfolio_dag_108() -> dict[str, Any]:
         "dum_irl_2015", "dum_deu_1991",
     ]
     aug_ctrls = [c for c in aug_ctrls if c in df.columns]
-    j108 = compute_joint_cross_instrument_covariance(df, aug_ctrls, n_boot=10, seed=2026)
+    j108 = reconstruct_empirical_108d_covariance(df, aug_ctrls, n_boot=2000, block_len=4, seed=2026)
     labels = j108["labels"]
     beta_108 = np.asarray(j108["beta"], dtype=float)
-    cov_108 = np.asarray(j108["cov_matrix"], dtype=float)
+    # Primary reconstructed empirical covariance: 2,000-rep country+temporal bootstrap + LW shrinkage!
+    cov_108 = np.asarray(j108["cov_boot2000_lw"], dtype=float)
+    cov_108_hac = np.asarray(j108["cov_hac_lw"], dtype=float)
     insts = ["pit", "cit", "goods", "property"]
     hs = j108["horizons"]
 
@@ -591,6 +761,126 @@ def run_fiscal_portfolio_dag_108() -> dict[str, Any]:
             "box_by_root": {k: cm[k]["regret_box_overlap"] for k in cm},
         }
 
+    # Shrinkage & estimator sensitivity audit on T=10 pure-revenue SOCP certification!
+    cov_sensitivity_t10: dict[str, Any] = {}
+    for tag, (C_v, cond_v, er_v) in [
+        ("hac_lw_reference", (cov_108_hac, j108["reconstruction_summary"]["hac_lw_cond"], j108["reconstruction_summary"]["hac_lw_eff_rank"])),
+        ("webb2000_lw", (j108["cov_webb2000_lw"], j108["reconstruction_summary"]["webb2000_lw_cond"], j108["reconstruction_summary"]["webb2000_lw_eff_rank"])),
+        ("mbb2000_lw", (j108["cov_mbb2000_lw"], j108["reconstruction_summary"]["mbb2000_lw_cond"], j108["reconstruction_summary"]["mbb2000_lw_eff_rank"])),
+        *[(k, v) for k, v in j108["sensitivity_covs"].items()],
+    ]:
+        sg_v = U_nc @ (W10_rev @ C_v @ W10_rev.T) @ U_nc.T
+        cv_res = certify_root_actions(mu10, sg_v, sup_nc, radius=r_80)
+        best_a = min(cv_res.keys(), key=lambda a: cv_res[a]["regret_socp"])
+        cov_sensitivity_t10[tag] = {
+            "cond_108": round(float(cond_v), 2),
+            "eff_rank_108": round(float(er_v), 2),
+            "best_root": best_a,
+            "best_socp_regret": cv_res[best_a]["regret_socp"],
+            "best_box_over_socp": cv_res[best_a]["tightening_ratio_box_over_socp"],
+            "rev_neutral_socp": cv_res["Rev_Neutral_Swap"]["regret_socp"],
+            "direct_pit_socp": cv_res["Direct_PIT_led"]["regret_socp"],
+            "direct_pit_challenger_switched": bool(cv_res["Direct_PIT_led"]["challenger_switched"]),
+        }
+
+    # NEW: Genuinely High-Rank (d = 9) Multi-Horizon + Multi-Objective Joint Fiscal Decision DAG!
+    # Unlike single-horizon / single-objective portfolios (rank <= 3), here each multi-phase
+    # fiscal trajectory loads across 3 horizons (short h=0..2, medium h=3..5, long h=6..10)
+    # AND 3 macro outcomes (real_rev_pc, gdp_pc, tax_gdp) across the 3 non-CIT instruments ->
+    # 9-dimensional parameter block theta_9 = M_9 @ beta_108 with genuine empirical rank d = 9!
+    def _window_outcome_row(ik: str, outcome: str, h_list: list[int]) -> np.ndarray:
+        row = np.zeros(len(labels), dtype=float)
+        ws = [disc ** h for h in h_list]
+        for h, wv in zip(h_list, ws):
+            lbl = f"{ik}_{outcome}_h{h}"
+            if lbl in labels:
+                row[labels.index(lbl)] = wv / sum(ws)
+        return row
+
+    # 9 basis features: 3 instruments x 3 (horizon-window, outcome) blocks:
+    #   [short rev (h=0..2), medium GDP (h=3..5), long rev+tax (h=6..10)] for each of (PIT, VAT, Property)
+    M_9_rows = []
+    basis_9_names = []
+    for ik in ("pit", "goods", "property"):
+        M_9_rows.append(_window_outcome_row(ik, "real_rev_pc", [0, 1, 2]))
+        basis_9_names.append(f"{ik}_short_rev")
+        M_9_rows.append(_window_outcome_row(ik, gdp_key, [3, 4, 5]))
+        basis_9_names.append(f"{ik}_med_gdp")
+        M_9_rows.append(0.65 * _window_outcome_row(ik, "real_rev_pc", [6, 8, 10]) + 0.35 * _window_outcome_row(ik, third_key, [6, 8, 10]))
+        basis_9_names.append(f"{ik}_long_rev_tax")
+    M_9 = np.vstack(M_9_rows)  # (9, 108)
+    theta_9 = M_9 @ beta_108
+    Sigma_9 = M_9 @ cov_108 @ M_9.T
+    ev_9 = np.maximum(linalg.eigvalsh(0.5 * (Sigma_9 + Sigma_9.T)), 1e-12)
+    rank_9 = int(np.sum(ev_9 > 1e-8))
+    eff_rank_9 = float((np.sum(ev_9) ** 2) / np.sum(ev_9 ** 2))
+    sd_9 = np.sqrt(np.maximum(np.diag(Sigma_9), 1e-12))
+    corr_9 = np.clip(Sigma_9 / np.outer(sd_9, sd_9), -1.0, 1.0)
+    corr_9 = 0.5 * (corr_9 + corr_9.T)
+    np.fill_diagonal(corr_9, 1.0)
+
+    # Build 45 overlapping multi-phase reform trajectories U_hr in R^{45 x 9} across 6 root strategies:
+    # Each trajectory specifies (instrument mix) x (temporal phasing weights over short_rev, med_gdp, long_rev)
+    phasing_profiles = [
+        ("front_rev", (0.55, 0.25, 0.20)),
+        ("balanced_path", (0.35, 0.35, 0.30)),
+        ("growth_shield", (0.20, 0.50, 0.30)),
+        ("long_capacity", (0.15, 0.30, 0.55)),
+        ("phased_swap", (0.25, 0.40, 0.35)),
+    ]
+    inst_archetypes = [
+        ("status_quo", (0.0, 0.0, 0.0)),
+        ("pit_mod", (1.0, 0.0, 0.0)),
+        ("pit_strong", (1.5, 0.0, 0.0)),
+        ("vat_mod", (0.0, 1.0, 0.0)),
+        ("prop_mod", (0.0, 0.0, 1.0)),
+        ("swap_pit_vat", (1.0, -1.0, 0.0)),
+        ("swap_prop_vat", (0.0, -1.0, 1.0)),
+        ("bal_pit_prop", (0.7, 0.0, 0.7)),
+        ("bal_tri", (0.5, 0.4, 0.5)),
+    ]
+    U_hr_list, hr_names = [], []
+    for p_nm, (ws, wm, wl) in phasing_profiles:
+        for i_nm, (u_p, u_g, u_pr) in inst_archetypes:
+            # 9-vector loading on [pit_s, pit_m, pit_l, goods_s, goods_m, goods_l, prop_s, prop_m, prop_l]
+            vec = np.array([
+                u_p * ws, u_p * wm, u_p * wl,
+                u_g * ws, u_g * wm, u_g * wl,
+                u_pr * ws, u_pr * wm, u_pr * wl,
+            ], dtype=float)
+            U_hr_list.append(vec)
+            hr_names.append(f"{p_nm}__{i_nm}")
+    U_hr = np.vstack(U_hr_list)  # (45, 9)
+    # 6 overlapping root commitments (each reaches 10-15 multi-phase terminal packages)
+    hr_supports: dict[str, list[int]] = {
+        "Phased_RevNeutral_Swap": [i for i, nm in enumerate(hr_names) if any(k in nm for k in ("swap_", "status_quo"))],
+        "Growth_Shield_Path": [i for i, nm in enumerate(hr_names) if "growth_shield" in nm or "phased_swap" in nm],
+        "Long_Capacity_Direct": [i for i, nm in enumerate(hr_names) if ("long_capacity" in nm or "balanced_path" in nm) and ("pit_" in nm or "prop_" in nm or "bal_pit" in nm)],
+        "FrontLoaded_PIT": [i for i, nm in enumerate(hr_names) if ("front_rev" in nm or "balanced_path" in nm) and ("pit_" in nm or "bal_tri" in nm)],
+        "FrontLoaded_Property": [i for i, nm in enumerate(hr_names) if ("front_rev" in nm or "long_capacity" in nm) and ("prop_" in nm or "bal_pit" in nm)],
+        "Broad_VAT_Path": [i for i, nm in enumerate(hr_names) if "vat_mod" in nm or "bal_tri" in nm],
+    }
+    r_80_d9 = float(np.sqrt(stats.chi2.ppf(0.80, df=rank_9)))
+    mu_hr = U_hr @ theta_9
+    sig_hr = U_hr @ Sigma_9 @ U_hr.T
+    cert_hr = certify_root_actions(mu_hr, sig_hr, hr_supports, radius=r_80_d9)
+    best_hr = min(cert_hr.keys(), key=lambda a: cert_hr[a]["regret_socp"])
+    high_rank_dag = {
+        "n_terminals": len(U_hr),
+        "n_root_actions": len(hr_supports),
+        "basis_dim": 9,
+        "empirical_rank_d": rank_9,
+        "effective_eigen_rank": round(eff_rank_9, 2),
+        "basis_names": basis_9_names,
+        "theta_9": [round(float(x), 4) for x in theta_9],
+        "corr_9": [[round(float(v), 4) for v in row] for row in corr_9],
+        "radius_80_df9": round(r_80_d9, 4),
+        "best_root": best_hr,
+        "best_socp_regret": cert_hr[best_hr]["regret_socp"],
+        "best_box_over_socp": cert_hr[best_hr]["tightening_ratio_box_over_socp"],
+        "cert_80": cert_hr,
+    }
+
     # NEW: Upstream dagcert parity & sequential CD-Joint query benchmark!
     dagcert_bench = _run_dagcert_sequential_benchmark(mu10, sig10, sup_nc, pkg_names_nc)
 
@@ -601,10 +891,13 @@ def run_fiscal_portfolio_dag_108() -> dict[str, Any]:
         "outcome_suffixes_in_108": outcome_suffixes,
         "mean_pairwise_jaccard_overlap": round(float(np.mean(pair_jacc)), 4),
         "lw_shrinkage_delta": round(float(j108["lw_shrinkage_delta"]), 4),
-        "corr_cond_number": round(float(j108["corr_cond_number"]), 2),
+        "corr_cond_number": round(float(j108["reconstruction_summary"]["blended_boot2000_lw_cond"]), 2),
+        "covariance_reconstruction_2000boot": j108["reconstruction_summary"],
+        "covariance_sensitivity_T10_80": cov_sensitivity_t10,
         "by_T": by_T,
         "zero_sample_convex_hull_check_r10": hull_check,
         "multi_objective_socp_T10_80": multi_obj,
+        "high_rank_d9_multi_horizon_dag": high_rank_dag,
         "dagcert_sequential_benchmark": dagcert_bench,
     }
 

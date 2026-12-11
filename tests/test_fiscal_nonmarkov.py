@@ -243,6 +243,85 @@ def test_pillar5_boros_prekopa_sandwich_valid() -> None:
         assert row["empirical_wave_prob"] <= row["bp_upper_bound"] + 1e-6
 
 
+def test_multi_witness_quasiconvexity_and_hadamard_theorem() -> None:
+    """Verify Propositions A, B, and C:
+      - Quasiconvexity of exact bias-aware radius R_j(n)
+      - Exact Hadamard single-witness inefficiency ratio (100% shared for joint vs 0% for single)
+      - Lossless pairwise-upper-bound screening on overlapping DAGs
+    """
+    from fiscal_nonmarkov.multi_witness_acquisition import (
+        _hadamard_matrix,
+        evaluate_fixed_n_contrast_radius,
+        extract_active_witnesses_screened,
+        solve_joint_multi_witness_design,
+    )
+
+    rng = np.random.default_rng(123)
+    p, E = 4, 8
+    Phi = rng.normal(size=(E, p))
+    g = rng.normal(size=p)
+    sig = rng.uniform(0.5, 1.5, size=E)
+    zeta = np.concatenate([np.zeros(p), rng.uniform(0.1, 0.5, size=E - p)])
+    n1 = rng.uniform(0.3, 4.0, size=E)
+    n2 = rng.uniform(0.3, 4.0, size=E)
+    r1 = evaluate_fixed_n_contrast_radius(Phi, g, sig, zeta, n1)["radius"]
+    r2 = evaluate_fixed_n_contrast_radius(Phi, g, sig, zeta, n2)["radius"]
+    rm = evaluate_fixed_n_contrast_radius(Phi, g, sig, zeta, 0.5 * (n1 + n2))["radius"]
+    assert rm <= max(r1, r2) + 1e-6
+
+    # Proposition B exact Hadamard check at k = 4
+    k = 4
+    c_s = 1.15 / k
+    Phi_h = np.vstack([np.eye(k), _hadamard_matrix(k)])
+    costs_h = np.concatenate([np.ones(k), np.full(k, c_s)])
+    sol_s = solve_joint_multi_witness_design(
+        Phi_h, np.eye(k)[:1], np.ones(2 * k), costs_h, np.zeros(2 * k),
+        budget_increment=25.0, n_existing=np.zeros(2 * k), beta=2.0, method="conic_mm",
+    )
+    sol_j = solve_joint_multi_witness_design(
+        Phi_h, np.eye(k), np.ones(2 * k), costs_h, np.zeros(2 * k),
+        budget_increment=100.0, n_existing=np.zeros(2 * k), beta=2.0, method="conic_mm",
+    )
+    assert float(np.sum(sol_s["budget_shares"][k:])) < 0.01  # single-witness rejects Hadamard
+    assert float(np.sum(sol_j["budget_shares"][k:])) > 0.99  # joint puts 100% on Hadamard
+    assert ((2.0 / np.sqrt(25.0)) / sol_j["worst_weighted_radius"]) ** 2 == pytest.approx(1.0 / c_s, rel=1e-3)
+
+    # Lossless exact pairwise screening check
+    U = rng.normal(size=(40, 6))
+    Sig = np.eye(6) * 0.5 + 0.1
+    mu = rng.normal(size=6)
+    sups = {f"R{i}": list(range(i * 4, i * 4 + 10)) for i in range(5)}
+    c_scr = extract_active_witnesses_screened(mu, Sig, U, sups, radius=2.5, top_k=4, use_screening=True)
+    c_all = extract_active_witnesses_screened(mu, Sig, U, sups, radius=2.5, top_k=4, use_screening=False)
+    for rnm in sups:
+        assert abs(c_scr["regrets"][rnm] - c_all["regrets"][rnm]) < 1e-6
+
+
+def test_pillar4_2000_bootstrap_covariance_and_dagcert_parity() -> None:
+    """Verify 108D covariance uses >= 2,000 bootstraps, rank-9 DAG exists, and dagcert parity < 1e-4."""
+    p = Path(RESULTS_DIR) / "pillar4_joint_ucd.json"
+    if not p.exists():
+        pytest.skip("pillar4_joint_ucd.json not generated yet")
+    d = json.loads(p.read_text())["portfolio_dag_108x108"]
+    rec = d["covariance_reconstruction_2000boot"]
+    assert rec["n_boot_webb_cluster"] >= 2000
+    assert rec["n_boot_moving_block"] >= 2000
+    assert d["high_rank_d9_multi_horizon_dag"]["empirical_rank_d"] == 9
+    parity = d["dagcert_sequential_benchmark"]["dagcert_parity_max_abs_diff"]
+    assert 0.0 <= parity < 1e-4
+
+
+def test_archival_replay_finite_population_identity() -> None:
+    """Verify hidden-label archival replay preserves exact finite-population decomposition."""
+    p = Path(RESULTS_DIR) / "archival_replay.json"
+    if not p.exists():
+        pytest.skip("archival_replay.json not generated yet")
+    d = json.loads(p.read_text())
+    afg = d["afg16_portfolio_archival_replay"]
+    assert afg["finite_population_identity_err"] < 1e-4
+    assert afg["by_strategy"]["joint_multi_witness"]["false_cert_rate"] == 0.0
+
+
 @pytest.mark.parametrize(
     "fname",
     [
@@ -253,6 +332,11 @@ def test_pillar5_boros_prekopa_sandwich_valid() -> None:
         "pillar5_sovereign_meanfield.json",
         "pillar6_political_economy.json",
         "pillar7_welfare_and_monetary.json",
+        "theory_multi_witness.json",
+        "renewal_acquisition.json",
+        "archival_replay.json",
+        "closed_loop_benchmark.json",
+        "scalability_benchmark.json",
     ],
 )
 def test_saved_result_jsons_finite_and_nonempty(fname: str) -> None:

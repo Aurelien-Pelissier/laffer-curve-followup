@@ -1,0 +1,264 @@
+{
+  "afg16_portfolio_archival_replay": {
+    "n_country_years": 394,
+    "n_dossiers": 24,
+    "total_full_coding_cost": 339.86,
+    "finite_population_identity_err": 8.490707933850317e-06,
+    "oof_bridge_pearson_r": {
+      "PIT": 0.2491,
+      "Goods/VAT": 0.3664,
+      "Property": 0.0913
+    },
+    "chronological_1990_2001_to_2002_2014_r": {
+      "PIT": 0.3731,
+      "Goods/VAT": 0.3631,
+      "Property": 0.0749
+    },
+    "full_archive_reference": {
+      "best_root": "Rev_Neutral_Swap",
+      "best_socp_regret_80": 2.3403,
+      "beta_full_pv5_util": [
+        -0.9886,
+        -2.4007,
+        1.991
+      ],
+      "beta_proxy_pv5_util": [
+        1.4463,
+        -1.4132,
+        2.2507
+      ],
+      "eps_cert_replay": 2.6903
+    },
+    "budget_grid_fracs": [
+      0.15,
+      0.25,
+      0.35,
+      0.5,
+      0.65,
+      0.8,
+      1.0
+    ],
+    "by_strategy": {
+      "equal": {
+        "cert_rate": 0.975,
+        "agreement_with_full_archive_ref": 0.975,
+        "false_cert_rate": 0.0,
+        "mean_cert_cost": 237.01,
+        "se_cert_cost": 7.08,
+        "coding_budget_saved_vs_full_pct": 30.26,
+        "mean_regret_curve": [
+          6.3117,
+          5.2478,
+          5.2248,
+          4.6979,
+          2.7967,
+          2.595,
+          2.3403
+        ],
+        "cert_prob_curve": [
+          0.025,
+          0.025,
+          0.025,
+          0.075,
+          0.175,
+          0.725,
+          1.0
+        ]
+      },
+      "max_var": {
+        "cert_rate": 1.0,
+        "agreement_with_full_archive_ref": 0.9,
+        "false_cert_rate": 0.0,
+        "mean_cert_cost": 250.87,
+        "se_cert_cost": 8.93,
+        "coding_budget_saved_vs_full_pct": 26.19,
+        "mean_regret_curve": [
+          5.6606,
+          5.393,
+          4.855,
+          4.2551,
+          3.2957,
+          2.2984,
+          2.3403
+        ],
+        "cert_prob_curve": [
+          0.05,
+          0.025,
+          0.05,
+          0.075,
+          0.075,
+          0.95,
+          1.0
+        ]
+      },
+      "outcome_directed": {
+        "cert_rate": 1.0,
+        "agreement_with_full_archive_ref": 1.0,
+        "false_cert_rate": 0.0,
+        "mean_cert_cost": 207.61,
+        "se_cert_cost": 6.25,
+        "coding_budget_saved_vs_full_pct": 38.91,
+        "mean_regret_curve": [
+          6.0183,
+          5.782,
+          4.7076,
+          3.7788,
+          1.7969,
+          1.5566,
+          2.3403
+        ],
+        "cert_prob_curve": [
+          0.025,
+          0.025,
+          0.075,
+          0.1,
+          0.875,
+          1.0,
+          1.0
+        ]
+      },
+      "single_witness": {
+        "cert_rate": 1.0,
+        "agreement_with_full_archive_ref": 0.975,
+        "false_cert_rate": 0.0,
+        "mean_cert_cost": 204.61,
+        "se_cert_cost": 6.21,
+        "coding_budget_saved_vs_full_pct": 39.8,
+        "mean_regret_curve": [
+          6.0183,
+          5.1924,
+          4.4512,
+          3.0287,
+          1.7532,
+          1.7024,
+          2.3403
+        ],
+        "cert_prob_curve": [
+          0.025,
+          0.025,
+          0.075,
+          0.125,
+          0.925,
+          0.975,
+          1.0
+        ]
+      },
+      "topk_witness": {
+        "cert_rate": 1.0,
+        "agreement_with_full_archive_ref": 1.0,
+        "false_cert_rate": 0.0,
+        "mean_cert_cost": 207.15,
+        "se_cert_cost": 6.02,
+        "coding_budget_saved_vs_full_pct": 39.05,
+        "mean_regret_curve": [
+          6.2012,
+          5.028,
+          4.5345,
+          3.1464,
+          1.7444,
+          1.7127,
+          2.3403
+        ],
+        "cert_prob_curve": [
+          0.025,
+          0.025,
+          0.075,
+          0.075,
+          0.925,
+          1.0,
+          1.0
+        ]
+      },
+      "joint_multi_witness": {
+        "cert_rate": 1.0,
+        "agreement_with_full_archive_ref": 0.975,
+        "false_cert_rate": 0.0,
+        "mean_cert_cost": 206.81,
+        "se_cert_cost": 5.59,
+        "coding_budget_saved_vs_full_pct": 39.15,
+        "mean_regret_curve": [
+          6.0381,
+          5.8619,
+          4.3125,
+          3.1923,
+          1.7711,
+          1.6716,
+          2.3403
+        ],
+        "cert_prob_curve": [
+          0.025,
+          0.025,
+          0.025,
+          0.1,
+          0.925,
+          0.975,
+          1.0
+        ]
+      }
+    },
+    "paired_cost_savings_joint_mw": {
+      "vs_equal": {
+        "cost_saving_pct": 12.74,
+        "ci95_lo_pct": 8.8,
+        "ci95_hi_pct": 15.99
+      },
+      "vs_max_var": {
+        "cost_saving_pct": 17.56,
+        "ci95_lo_pct": 11.24,
+        "ci95_hi_pct": 22.47
+      },
+      "vs_outcome_directed": {
+        "cost_saving_pct": 0.39,
+        "ci95_lo_pct": -1.74,
+        "ci95_hi_pct": 2.72
+      },
+      "vs_single_witness": {
+        "cost_saving_pct": -1.07,
+        "ci95_lo_pct": -3.72,
+        "ci95_hi_pct": 1.39
+      },
+      "vs_topk_witness": {
+        "cost_saving_pct": 0.16,
+        "ci95_lo_pct": -2.03,
+        "ci95_hi_pct": 2.33
+      }
+    }
+  },
+  "adler31_oecd_to_lac_transfer_replay": {
+    "n_oecd_train_obs": 436,
+    "n_lac_hidden_obs": 364,
+    "n_lac_countries": 14,
+    "oecd_to_lac_bridge_pearson_r": 0.2868,
+    "beta_lac_full_narrative_h1_h3": [
+      -0.4675,
+      -0.1437
+    ],
+    "beta_lac_oecd_proxy_h1_h3": [
+      -1.9881,
+      -1.5022
+    ],
+    "real_cross_region_shift_h1_h3": [
+      1.5205,
+      1.3585
+    ],
+    "total_lac_coding_cost": 183.82,
+    "coded_country_fracs": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "l2_error_equal_coding": [
+      0.9145,
+      1.092,
+      1.8567,
+      0.0
+    ],
+    "l2_error_active_coding": [
+      1.0905,
+      1.1195,
+      1.2763,
+      0.0
+    ]
+  }
+}

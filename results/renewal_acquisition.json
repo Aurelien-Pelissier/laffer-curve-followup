@@ -1,0 +1,183 @@
+{
+  "electoral_ambiguity_F1_vs_F2": {
+    "n_worlds_total": 80,
+    "basis_exact_witness": {
+      "early_max_abs_diff_0_4": 0.0,
+      "early_mean_K_0_4": 0.8422000000000001,
+      "late_mean_K_A_10_20": 2.7344000000000004,
+      "late_mean_K_B_10_20": 3.1785454545454543,
+      "sfr20_A": -0.0484,
+      "sfr20_B": 0.045,
+      "cv_A": 0.9781,
+      "cv_B": 0.4137
+    },
+    "probe_names": [
+      "early_macro_gdp_h1_4",
+      "early_macro_rev_h1_4",
+      "long_archive_h12_20",
+      "cohort_age_micro_echo",
+      "investment_dur_micro",
+      "combined_macro_panel"
+    ],
+    "probe_costs": [
+      1.0,
+      1.2,
+      6.0,
+      3.5,
+      2.2,
+      4.5
+    ],
+    "probe_zetas": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.07,
+      0.04
+    ],
+    "max_budget": 95.0,
+    "eps_cert": 0.05,
+    "instance_lower_bounds": {
+      "Law_F1": {
+        "certifiable": true,
+        "nu_dec_star": 0.0,
+        "rho_bias_star": 0.0,
+        "min_true_gap": 0.7828,
+        "t_star_mw": 0.187258,
+        "kl_threshold_delta": 1.4271,
+        "lower_bound_cost": 7.621,
+        "optimal_cost_shares": [
+          0.0227,
+          0.0184,
+          0.8065,
+          0.0018,
+          0.1451,
+          0.0056
+        ]
+      },
+      "Law_F2": {
+        "certifiable": true,
+        "nu_dec_star": 0.0,
+        "rho_bias_star": 0.0,
+        "min_true_gap": 0.633,
+        "t_star_mw": 0.149723,
+        "kl_threshold_delta": 1.4271,
+        "lower_bound_cost": 9.532,
+        "optimal_cost_shares": [
+          0.0286,
+          0.0174,
+          0.7818,
+          0.0297,
+          0.1051,
+          0.0373
+        ]
+      }
+    },
+    "by_strategy": {
+      "markov_misspecified": {
+        "cert_rate": 1.0,
+        "false_cert_rate": 0.5,
+        "false_cert_rate_on_F1": 1.0,
+        "mean_cost": 2.65,
+        "se_cost": 0.11,
+        "mean_true_regret": 0.3664,
+        "early_uninformative_spend_pct": 100.0,
+        "cohort_and_duration_spend_pct": 0.0,
+        "long_archive_spend_pct": 0.0
+      },
+      "equal": {
+        "cert_rate": 0.9625,
+        "false_cert_rate": 0.0,
+        "false_cert_rate_on_F1": 0.0,
+        "mean_cost": 30.57,
+        "se_cost": 2.66,
+        "mean_true_regret": 0.0,
+        "early_uninformative_spend_pct": 22.8,
+        "cohort_and_duration_spend_pct": 28.77,
+        "long_archive_spend_pct": 36.33
+      },
+      "max_var": {
+        "cert_rate": 0.9875,
+        "false_cert_rate": 0.0,
+        "false_cert_rate_on_F1": 0.0,
+        "mean_cost": 25.43,
+        "se_cost": 1.88,
+        "mean_true_regret": 0.0,
+        "early_uninformative_spend_pct": 24.36,
+        "cohort_and_duration_spend_pct": 24.65,
+        "long_archive_spend_pct": 51.0
+      },
+      "outcome_directed": {
+        "cert_rate": 1.0,
+        "false_cert_rate": 0.0,
+        "false_cert_rate_on_F1": 0.0,
+        "mean_cost": 17.01,
+        "se_cost": 1.06,
+        "mean_true_regret": 0.0,
+        "early_uninformative_spend_pct": 4.63,
+        "cohort_and_duration_spend_pct": 18.7,
+        "long_archive_spend_pct": 76.67
+      },
+      "single_witness": {
+        "cert_rate": 1.0,
+        "false_cert_rate": 0.0,
+        "false_cert_rate_on_F1": 0.0,
+        "mean_cost": 17.27,
+        "se_cost": 1.11,
+        "mean_true_regret": 0.0,
+        "early_uninformative_spend_pct": 4.58,
+        "cohort_and_duration_spend_pct": 21.29,
+        "long_archive_spend_pct": 74.12
+      },
+      "topk_witness": {
+        "cert_rate": 1.0,
+        "false_cert_rate": 0.0,
+        "false_cert_rate_on_F1": 0.0,
+        "mean_cost": 17.38,
+        "se_cost": 1.15,
+        "mean_true_regret": 0.0,
+        "early_uninformative_spend_pct": 4.57,
+        "cohort_and_duration_spend_pct": 21.53,
+        "long_archive_spend_pct": 73.9
+      },
+      "joint_multi_witness": {
+        "cert_rate": 1.0,
+        "false_cert_rate": 0.0,
+        "false_cert_rate_on_F1": 0.0,
+        "mean_cost": 17.38,
+        "se_cost": 1.15,
+        "mean_true_regret": 0.0,
+        "early_uninformative_spend_pct": 4.57,
+        "cohort_and_duration_spend_pct": 21.53,
+        "long_archive_spend_pct": 73.9
+      }
+    },
+    "paired_cost_savings_joint_mw": {
+      "vs_equal": {
+        "cost_saving_pct": 43.15,
+        "ci95_lo_pct": 30.2,
+        "ci95_hi_pct": 52.41
+      },
+      "vs_max_var": {
+        "cost_saving_pct": 31.67,
+        "ci95_lo_pct": 20.6,
+        "ci95_hi_pct": 41.49
+      },
+      "vs_outcome_directed": {
+        "cost_saving_pct": -2.16,
+        "ci95_lo_pct": -8.4,
+        "ci95_hi_pct": 3.31
+      },
+      "vs_single_witness": {
+        "cost_saving_pct": -0.64,
+        "ci95_lo_pct": -2.55,
+        "ci95_hi_pct": 0.84
+      },
+      "vs_topk_witness": {
+        "cost_saving_pct": 0.0,
+        "ci95_lo_pct": 0.0,
+        "ci95_hi_pct": 0.0
+      }
+    }
+  }
+}

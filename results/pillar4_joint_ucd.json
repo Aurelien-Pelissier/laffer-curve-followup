@@ -44,7 +44,108 @@
     ],
     "mean_pairwise_jaccard_overlap": 0.1081,
     "lw_shrinkage_delta": 0.4432,
-    "corr_cond_number": 47.12,
+    "corr_cond_number": 39.6,
+    "covariance_reconstruction_2000boot": {
+      "n_boot_webb_cluster": 2000,
+      "n_boot_moving_block": 2000,
+      "moving_block_len_yr": 4,
+      "n_countries_G": 16,
+      "n_years_T": 37,
+      "lw_shrinkage_delta": 0.4432,
+      "hac_lw_cond": 47.12,
+      "hac_lw_eff_rank": 15.61,
+      "webb2000_raw_eff_rank": 5.91,
+      "mbb2000_raw_eff_rank": 6.13,
+      "webb2000_lw_cond": 41.64,
+      "webb2000_lw_eff_rank": 16.98,
+      "mbb2000_lw_cond": 42.38,
+      "mbb2000_lw_eff_rank": 17.55,
+      "blended_boot2000_lw_cond": 39.6,
+      "blended_boot2000_lw_eff_rank": 20.07,
+      "rel_frobenius_hac_vs_boot2000": 0.4087
+    },
+    "covariance_sensitivity_T10_80": {
+      "hac_lw_reference": {
+        "cond_108": 47.12,
+        "eff_rank_108": 15.61,
+        "best_root": "Rev_Neutral_Swap",
+        "best_socp_regret": 2.70285,
+        "best_box_over_socp": 2.563,
+        "rev_neutral_socp": 2.70285,
+        "direct_pit_socp": 4.32148,
+        "direct_pit_challenger_switched": true
+      },
+      "webb2000_lw": {
+        "cond_108": 41.64,
+        "eff_rank_108": 16.98,
+        "best_root": "Rev_Neutral_Swap",
+        "best_socp_regret": 2.5598,
+        "best_box_over_socp": 2.585,
+        "rev_neutral_socp": 2.5598,
+        "direct_pit_socp": 3.60611,
+        "direct_pit_challenger_switched": true
+      },
+      "mbb2000_lw": {
+        "cond_108": 42.38,
+        "eff_rank_108": 17.55,
+        "best_root": "Rev_Neutral_Swap",
+        "best_socp_regret": 2.67676,
+        "best_box_over_socp": 2.496,
+        "rev_neutral_socp": 2.67676,
+        "direct_pit_socp": 4.53223,
+        "direct_pit_challenger_switched": false
+      },
+      "delta_0.10": {
+        "cond_108": 277.33,
+        "eff_rank_108": 8.68,
+        "best_root": "Rev_Neutral_Swap",
+        "best_socp_regret": 3.468,
+        "best_box_over_socp": 2.135,
+        "rev_neutral_socp": 3.468,
+        "direct_pit_socp": 4.86383,
+        "direct_pit_challenger_switched": false
+      },
+      "delta_0.25": {
+        "cond_108": 93.16,
+        "eff_rank_108": 12.07,
+        "best_root": "Rev_Neutral_Swap",
+        "best_socp_regret": 3.13222,
+        "best_box_over_socp": 2.264,
+        "rev_neutral_socp": 3.13222,
+        "direct_pit_socp": 4.55287,
+        "direct_pit_challenger_switched": false
+      },
+      "delta_LW": {
+        "cond_108": 39.6,
+        "eff_rank_108": 20.07,
+        "best_root": "Rev_Neutral_Swap",
+        "best_socp_regret": 2.62408,
+        "best_box_over_socp": 2.534,
+        "rev_neutral_socp": 2.62408,
+        "direct_pit_socp": 4.10274,
+        "direct_pit_challenger_switched": false
+      },
+      "delta_0.55": {
+        "cond_108": 26.14,
+        "eff_rank_108": 27.96,
+        "best_root": "Rev_Neutral_Swap",
+        "best_socp_regret": 2.28575,
+        "best_box_over_socp": 2.793,
+        "rev_neutral_socp": 2.28575,
+        "direct_pit_socp": 3.81929,
+        "direct_pit_challenger_switched": false
+      },
+      "delta_0.70": {
+        "cond_108": 14.17,
+        "eff_rank_108": 47.53,
+        "best_root": "Rev_Neutral_Swap",
+        "best_socp_regret": 1.70982,
+        "best_box_over_socp": 3.493,
+        "rev_neutral_socp": 1.70982,
+        "direct_pit_socp": 3.3524,
+        "direct_pit_challenger_switched": false
+      }
+    },
     "by_T": {
       "T1": {
         "inst_mean_avg_pv_rev_pct": {
@@ -54,10 +155,10 @@
           "property": 2.436
         },
         "inst_se_avg_pv_rev_pct": {
-          "pit": 0.5097,
-          "cit": 1.4209,
-          "goods": 0.7853,
-          "property": 1.12
+          "pit": 0.499,
+          "cit": 1.3971,
+          "goods": 0.7804,
+          "property": 1.1583
         },
         "radius_80_df3": 2.1544,
         "radius_90_df3": 2.5003,
@@ -67,44 +168,48 @@
             "support_size": 11,
             "n_rivals": 22,
             "eff_rank_d": 3,
-            "regret_socp": 4.43672,
-            "regret_pairwise": 4.43672,
-            "regret_box_overlap": 6.95511,
-            "regret_box_no_overlap": 6.95511,
-            "regret_socp_robust": 4.46567,
-            "tightening_ratio_box_over_socp": 1.568,
-            "tightening_ratio_no_ov_over_socp": 1.568,
-            "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 2.51839,
+            "regret_socp": 4.69768,
+            "regret_pairwise": 4.7038,
+            "regret_box_overlap": 6.94241,
+            "regret_box_no_overlap": 6.94241,
+            "regret_socp_robust": 4.72663,
+            "tightening_ratio_box_over_socp": 1.478,
+            "tightening_ratio_no_ov_over_socp": 1.478,
+            "multi_witness_gain": 0.00612,
+            "cov_cancellation_gain": 2.23861,
             "worst_challenger": 21,
-            "witness_supp_size": 1,
+            "witness_supp_size": 3,
             "witness_weights": {
-              "11": 1.0
+              "3": 0.0728,
+              "10": 0.3333,
+              "11": 0.5939
             },
             "worst_challenger_pairwise": 21,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 4.43672,
-            "pairwise_worst_socp_supp_size": 1,
+            "pairwise_worst_socp_val": 4.69768,
+            "pairwise_worst_socp_supp_size": 3,
             "pairwise_worst_socp_weights": {
-              "11": 1.0
+              "3": 0.0728,
+              "10": 0.3333,
+              "11": 0.5939
             },
-            "max_supp_size_any_rival": 3,
+            "max_supp_size_any_rival": 4,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 1.9777369741902362e-08
+            "max_duality_gap": 5.665586549907786e-08
           },
           "VAT_Indirect_led": {
             "support_size": 10,
             "n_rivals": 23,
             "eff_rank_d": 3,
-            "regret_socp": 5.02925,
-            "regret_pairwise": 5.02925,
-            "regret_box_overlap": 7.3476,
-            "regret_box_no_overlap": 7.3476,
-            "regret_socp_robust": 5.0582,
-            "tightening_ratio_box_over_socp": 1.461,
-            "tightening_ratio_no_ov_over_socp": 1.461,
+            "regret_socp": 5.04078,
+            "regret_pairwise": 5.04078,
+            "regret_box_overlap": 7.34447,
+            "regret_box_no_overlap": 7.34447,
+            "regret_socp_robust": 5.06973,
+            "tightening_ratio_box_over_socp": 1.457,
+            "tightening_ratio_no_ov_over_socp": 1.457,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 2.31835,
+            "cov_cancellation_gain": 2.30369,
             "worst_challenger": 21,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -112,59 +217,59 @@
             },
             "worst_challenger_pairwise": 21,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 5.02925,
+            "pairwise_worst_socp_val": 5.04078,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "18": 1.0
             },
             "max_supp_size_any_rival": 2,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 6.609073288643685e-10
+            "max_duality_gap": 4.400661479664336e-08
           },
           "Property_led": {
             "support_size": 9,
             "n_rivals": 24,
             "eff_rank_d": 3,
-            "regret_socp": 1.62572,
-            "regret_pairwise": 1.67227,
-            "regret_box_overlap": 4.69336,
-            "regret_box_no_overlap": 6.93768,
-            "regret_socp_robust": 1.65467,
-            "tightening_ratio_box_over_socp": 2.887,
-            "tightening_ratio_no_ov_over_socp": 4.267,
-            "multi_witness_gain": 0.04655,
-            "cov_cancellation_gain": 3.02109,
+            "regret_socp": 2.00833,
+            "regret_pairwise": 2.05544,
+            "regret_box_overlap": 4.67686,
+            "regret_box_no_overlap": 7.03339,
+            "regret_socp_robust": 2.03728,
+            "tightening_ratio_box_over_socp": 2.329,
+            "tightening_ratio_no_ov_over_socp": 3.502,
+            "multi_witness_gain": 0.04711,
+            "cov_cancellation_gain": 2.62142,
             "worst_challenger": 26,
             "witness_supp_size": 2,
             "witness_weights": {
-              "24": 0.7617,
-              "32": 0.2383
+              "24": 0.7345,
+              "32": 0.2655
             },
             "worst_challenger_pairwise": 26,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 1.62572,
+            "pairwise_worst_socp_val": 2.00833,
             "pairwise_worst_socp_supp_size": 2,
             "pairwise_worst_socp_weights": {
-              "24": 0.7617,
-              "32": 0.2383
+              "24": 0.7345,
+              "32": 0.2655
             },
             "max_supp_size_any_rival": 3,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 2.4711794610610127e-08
+            "max_duality_gap": 3.4118202818511634e-08
           },
           "Rev_Neutral_Swap": {
             "support_size": 8,
             "n_rivals": 25,
             "eff_rank_d": 3,
-            "regret_socp": 3.54458,
-            "regret_pairwise": 3.54458,
-            "regret_box_overlap": 7.27356,
-            "regret_box_no_overlap": 7.27356,
-            "regret_socp_robust": 3.57353,
-            "tightening_ratio_box_over_socp": 2.052,
-            "tightening_ratio_no_ov_over_socp": 2.052,
+            "regret_socp": 3.59232,
+            "regret_pairwise": 3.59232,
+            "regret_box_overlap": 7.39731,
+            "regret_box_no_overlap": 7.39731,
+            "regret_socp_robust": 3.62127,
+            "tightening_ratio_box_over_socp": 2.059,
+            "tightening_ratio_no_ov_over_socp": 2.059,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 3.72898,
+            "cov_cancellation_gain": 3.80499,
             "worst_challenger": 21,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -172,28 +277,28 @@
             },
             "worst_challenger_pairwise": 21,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 3.54458,
+            "pairwise_worst_socp_val": 3.59232,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "27": 1.0
             },
             "max_supp_size_any_rival": 8,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 5.199155784785248e-07
+            "max_duality_gap": 1.2012589432064402e-06
           },
           "Hike_Only_Balanced": {
             "support_size": 10,
             "n_rivals": 23,
             "eff_rank_d": 3,
-            "regret_socp": 2.42452,
-            "regret_pairwise": 2.42452,
-            "regret_box_overlap": 7.00882,
-            "regret_box_no_overlap": 7.00882,
-            "regret_socp_robust": 2.45347,
-            "tightening_ratio_box_over_socp": 2.891,
-            "tightening_ratio_no_ov_over_socp": 2.891,
+            "regret_socp": 2.46577,
+            "regret_pairwise": 2.46577,
+            "regret_box_overlap": 7.03339,
+            "regret_box_no_overlap": 7.03339,
+            "regret_socp_robust": 2.49472,
+            "tightening_ratio_box_over_socp": 2.852,
+            "tightening_ratio_no_ov_over_socp": 2.852,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 4.5843,
+            "cov_cancellation_gain": 4.56762,
             "worst_challenger": 21,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -201,14 +306,14 @@
             },
             "worst_challenger_pairwise": 21,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 2.42452,
+            "pairwise_worst_socp_val": 2.46577,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "20": 1.0
             },
             "max_supp_size_any_rival": 3,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 9.819988400217028e-08
+            "max_duality_gap": 2.6347422910077967e-08
           }
         },
         "cert_90": {
@@ -216,46 +321,46 @@
             "support_size": 11,
             "n_rivals": 22,
             "eff_rank_d": 3,
-            "regret_socp": 4.90721,
-            "regret_pairwise": 4.91609,
-            "regret_box_overlap": 7.78889,
-            "regret_box_no_overlap": 7.78889,
-            "regret_socp_robust": 4.93616,
-            "tightening_ratio_box_over_socp": 1.587,
-            "tightening_ratio_no_ov_over_socp": 1.587,
-            "multi_witness_gain": 0.00888,
-            "cov_cancellation_gain": 2.8728,
+            "regret_socp": 5.1766,
+            "regret_pairwise": 5.17847,
+            "regret_box_overlap": 7.77415,
+            "regret_box_no_overlap": 7.77415,
+            "regret_socp_robust": 5.20555,
+            "tightening_ratio_box_over_socp": 1.502,
+            "tightening_ratio_no_ov_over_socp": 1.502,
+            "multi_witness_gain": 0.00187,
+            "cov_cancellation_gain": 2.59568,
             "worst_challenger": 21,
             "witness_supp_size": 2,
             "witness_weights": {
-              "10": 0.5622,
-              "11": 0.4378
+              "3": 0.2154,
+              "10": 0.7846
             },
             "worst_challenger_pairwise": 21,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 4.90721,
+            "pairwise_worst_socp_val": 5.1766,
             "pairwise_worst_socp_supp_size": 2,
             "pairwise_worst_socp_weights": {
-              "10": 0.5622,
-              "11": 0.4378
+              "3": 0.2154,
+              "10": 0.7846
             },
-            "max_supp_size_any_rival": 3,
+            "max_supp_size_any_rival": 4,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 3.4004941085186147e-09
+            "max_duality_gap": 4.5043943908140704e-08
           },
           "VAT_Indirect_led": {
             "support_size": 10,
             "n_rivals": 23,
             "eff_rank_d": 3,
-            "regret_socp": 5.45481,
-            "regret_pairwise": 5.45481,
-            "regret_box_overlap": 8.11712,
-            "regret_box_no_overlap": 8.11712,
-            "regret_socp_robust": 5.48376,
-            "tightening_ratio_box_over_socp": 1.488,
-            "tightening_ratio_no_ov_over_socp": 1.488,
+            "regret_socp": 5.46819,
+            "regret_pairwise": 5.46819,
+            "regret_box_overlap": 8.12199,
+            "regret_box_no_overlap": 8.12199,
+            "regret_socp_robust": 5.49714,
+            "tightening_ratio_box_over_socp": 1.485,
+            "tightening_ratio_no_ov_over_socp": 1.485,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 2.66231,
+            "cov_cancellation_gain": 2.6538,
             "worst_challenger": 21,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -263,59 +368,59 @@
             },
             "worst_challenger_pairwise": 21,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 5.45481,
+            "pairwise_worst_socp_val": 5.46819,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "18": 1.0
             },
             "max_supp_size_any_rival": 2,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 6.923017270565879e-09
+            "max_duality_gap": 1.4490249000687072e-08
           },
           "Property_led": {
             "support_size": 9,
             "n_rivals": 24,
             "eff_rank_d": 3,
-            "regret_socp": 2.08218,
-            "regret_pairwise": 2.17383,
-            "regret_box_overlap": 5.39727,
-            "regret_box_no_overlap": 7.79703,
-            "regret_socp_robust": 2.11113,
-            "tightening_ratio_box_over_socp": 2.592,
-            "tightening_ratio_no_ov_over_socp": 3.745,
-            "multi_witness_gain": 0.09165,
-            "cov_cancellation_gain": 3.22344,
+            "regret_socp": 2.52141,
+            "regret_pairwise": 2.61851,
+            "regret_box_overlap": 5.28897,
+            "regret_box_no_overlap": 7.81896,
+            "regret_socp_robust": 2.55036,
+            "tightening_ratio_box_over_socp": 2.098,
+            "tightening_ratio_no_ov_over_socp": 3.101,
+            "multi_witness_gain": 0.0971,
+            "cov_cancellation_gain": 2.67046,
             "worst_challenger": 26,
             "witness_supp_size": 2,
             "witness_weights": {
-              "24": 0.6961,
-              "32": 0.3039
+              "24": 0.6542,
+              "32": 0.3458
             },
             "worst_challenger_pairwise": 26,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 2.08218,
+            "pairwise_worst_socp_val": 2.52141,
             "pairwise_worst_socp_supp_size": 2,
             "pairwise_worst_socp_weights": {
-              "24": 0.6961,
-              "32": 0.3039
+              "24": 0.6542,
+              "32": 0.3458
             },
-            "max_supp_size_any_rival": 2,
+            "max_supp_size_any_rival": 3,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 2.7515139056077942e-08
+            "max_duality_gap": 1.095939783368749e-07
           },
           "Rev_Neutral_Swap": {
             "support_size": 8,
             "n_rivals": 25,
             "eff_rank_d": 3,
-            "regret_socp": 3.90875,
-            "regret_pairwise": 3.90875,
-            "regret_box_overlap": 7.85457,
-            "regret_box_no_overlap": 7.85457,
-            "regret_socp_robust": 3.9377,
-            "tightening_ratio_box_over_socp": 2.009,
-            "tightening_ratio_no_ov_over_socp": 2.009,
+            "regret_socp": 3.96415,
+            "regret_pairwise": 3.96415,
+            "regret_box_overlap": 7.99818,
+            "regret_box_no_overlap": 7.99818,
+            "regret_socp_robust": 3.9931,
+            "tightening_ratio_box_over_socp": 2.018,
+            "tightening_ratio_no_ov_over_socp": 2.018,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 3.94582,
+            "cov_cancellation_gain": 4.03403,
             "worst_challenger": 21,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -323,28 +428,28 @@
             },
             "worst_challenger_pairwise": 21,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 3.90875,
+            "pairwise_worst_socp_val": 3.96415,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "27": 1.0
             },
             "max_supp_size_any_rival": 8,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 4.620983222736186e-07
+            "max_duality_gap": 3.000626738192125e-07
           },
           "Hike_Only_Balanced": {
             "support_size": 10,
             "n_rivals": 23,
             "eff_rank_d": 3,
-            "regret_socp": 2.66351,
-            "regret_pairwise": 2.66351,
-            "regret_box_overlap": 7.79703,
-            "regret_box_no_overlap": 7.79703,
-            "regret_socp_robust": 2.69246,
-            "tightening_ratio_box_over_socp": 2.927,
-            "tightening_ratio_no_ov_over_socp": 2.927,
+            "regret_socp": 2.94239,
+            "regret_pairwise": 2.94239,
+            "regret_box_overlap": 7.81896,
+            "regret_box_no_overlap": 7.81896,
+            "regret_socp_robust": 2.97134,
+            "tightening_ratio_box_over_socp": 2.657,
+            "tightening_ratio_no_ov_over_socp": 2.657,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 5.13353,
+            "cov_cancellation_gain": 4.87657,
             "worst_challenger": 26,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -352,14 +457,14 @@
             },
             "worst_challenger_pairwise": 26,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 2.66351,
+            "pairwise_worst_socp_val": 2.94239,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "32": 1.0
             },
             "max_supp_size_any_rival": 3,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 9.528956290694168e-09
+            "max_duality_gap": 4.295338018600603e-08
           }
         },
         "hike_only_cert_80": {
@@ -367,44 +472,48 @@
             "support_size": 8,
             "n_rivals": 13,
             "eff_rank_d": 3,
-            "regret_socp": 4.43672,
-            "regret_pairwise": 4.43672,
-            "regret_box_overlap": 6.95511,
-            "regret_box_no_overlap": 6.95511,
-            "regret_socp_robust": 4.43672,
-            "tightening_ratio_box_over_socp": 1.568,
-            "tightening_ratio_no_ov_over_socp": 1.568,
-            "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 2.51839,
+            "regret_socp": 4.69768,
+            "regret_pairwise": 4.7038,
+            "regret_box_overlap": 6.94241,
+            "regret_box_no_overlap": 6.94241,
+            "regret_socp_robust": 4.69768,
+            "tightening_ratio_box_over_socp": 1.478,
+            "tightening_ratio_no_ov_over_socp": 1.478,
+            "multi_witness_gain": 0.00612,
+            "cov_cancellation_gain": 2.23861,
             "worst_challenger": 16,
-            "witness_supp_size": 1,
+            "witness_supp_size": 3,
             "witness_weights": {
-              "9": 1.0
+              "3": 0.0728,
+              "8": 0.3333,
+              "9": 0.5939
             },
             "worst_challenger_pairwise": 16,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 4.43672,
-            "pairwise_worst_socp_supp_size": 1,
+            "pairwise_worst_socp_val": 4.69768,
+            "pairwise_worst_socp_supp_size": 3,
             "pairwise_worst_socp_weights": {
-              "9": 1.0
+              "3": 0.0728,
+              "8": 0.3333,
+              "9": 0.5939
             },
             "max_supp_size_any_rival": 3,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 1.944617045168684e-08
+            "max_duality_gap": 7.775147192745635e-09
           },
           "VAT_Indirect_led": {
             "support_size": 8,
             "n_rivals": 13,
             "eff_rank_d": 3,
-            "regret_socp": 5.02925,
-            "regret_pairwise": 5.02925,
-            "regret_box_overlap": 7.3476,
-            "regret_box_no_overlap": 7.3476,
-            "regret_socp_robust": 5.02925,
-            "tightening_ratio_box_over_socp": 1.461,
-            "tightening_ratio_no_ov_over_socp": 1.461,
+            "regret_socp": 5.04078,
+            "regret_pairwise": 5.04078,
+            "regret_box_overlap": 7.34447,
+            "regret_box_no_overlap": 7.34447,
+            "regret_socp_robust": 5.04078,
+            "tightening_ratio_box_over_socp": 1.457,
+            "tightening_ratio_no_ov_over_socp": 1.457,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 2.31835,
+            "cov_cancellation_gain": 2.30369,
             "worst_challenger": 16,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -412,55 +521,53 @@
             },
             "worst_challenger_pairwise": 16,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 5.02925,
+            "pairwise_worst_socp_val": 5.04078,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "14": 1.0
             },
             "max_supp_size_any_rival": 2,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 7.0577903521495955e-09
+            "max_duality_gap": 2.8402846741215626e-10
           },
           "Property_led": {
             "support_size": 6,
             "n_rivals": 15,
             "eff_rank_d": 3,
-            "regret_socp": 1.51434,
-            "regret_pairwise": 1.52161,
-            "regret_box_overlap": 3.86859,
-            "regret_box_no_overlap": 6.93768,
-            "regret_socp_robust": 1.51434,
-            "tightening_ratio_box_over_socp": 2.555,
-            "tightening_ratio_no_ov_over_socp": 4.581,
-            "multi_witness_gain": 0.00727,
-            "cov_cancellation_gain": 2.34698,
+            "regret_socp": 1.64667,
+            "regret_pairwise": 1.64667,
+            "regret_box_overlap": 3.65319,
+            "regret_box_no_overlap": 7.03339,
+            "regret_socp_robust": 1.64667,
+            "tightening_ratio_box_over_socp": 2.219,
+            "tightening_ratio_no_ov_over_socp": 4.271,
+            "multi_witness_gain": 0.0,
+            "cov_cancellation_gain": 2.00651,
             "worst_challenger": 7,
-            "witness_supp_size": 2,
+            "witness_supp_size": 1,
             "witness_weights": {
-              "17": 0.189,
-              "20": 0.811
+              "20": 1.0
             },
             "worst_challenger_pairwise": 7,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 1.51434,
-            "pairwise_worst_socp_supp_size": 2,
+            "pairwise_worst_socp_val": 1.64667,
+            "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
-              "17": 0.189,
-              "20": 0.811
+              "20": 1.0
             },
             "max_supp_size_any_rival": 2,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 2.9182909422331704e-09
+            "max_duality_gap": 2.540765509095877e-08
           },
           "Rev_Neutral_Swap": {
             "support_size": 1,
             "n_rivals": 20,
             "eff_rank_d": 3,
-            "regret_socp": 7.27356,
-            "regret_pairwise": 7.27356,
-            "regret_box_overlap": 7.27356,
-            "regret_box_no_overlap": 7.27356,
-            "regret_socp_robust": 7.27356,
+            "regret_socp": 7.39731,
+            "regret_pairwise": 7.39731,
+            "regret_box_overlap": 7.39731,
+            "regret_box_no_overlap": 7.39731,
+            "regret_socp_robust": 7.39731,
             "tightening_ratio_box_over_socp": 1.0,
             "tightening_ratio_no_ov_over_socp": 1.0,
             "multi_witness_gain": 0.0,
@@ -472,7 +579,7 @@
             },
             "worst_challenger_pairwise": 16,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 7.27356,
+            "pairwise_worst_socp_val": 7.39731,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "0": 1.0
@@ -485,15 +592,15 @@
             "support_size": 10,
             "n_rivals": 11,
             "eff_rank_d": 3,
-            "regret_socp": 2.42452,
-            "regret_pairwise": 2.42452,
-            "regret_box_overlap": 7.00882,
-            "regret_box_no_overlap": 7.00882,
-            "regret_socp_robust": 2.42452,
-            "tightening_ratio_box_over_socp": 2.891,
-            "tightening_ratio_no_ov_over_socp": 2.891,
+            "regret_socp": 2.46577,
+            "regret_pairwise": 2.46577,
+            "regret_box_overlap": 7.03339,
+            "regret_box_no_overlap": 7.03339,
+            "regret_socp_robust": 2.46577,
+            "tightening_ratio_box_over_socp": 2.852,
+            "tightening_ratio_no_ov_over_socp": 2.852,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 4.5843,
+            "cov_cancellation_gain": 4.56762,
             "worst_challenger": 16,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -501,14 +608,14 @@
             },
             "worst_challenger_pairwise": 16,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 2.42452,
+            "pairwise_worst_socp_val": 2.46577,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "15": 1.0
             },
             "max_supp_size_any_rival": 3,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 9.81998846683041e-08
+            "max_duality_gap": 1.3427324652148798e-07
           }
         }
       },
@@ -520,10 +627,10 @@
           "property": 1.3802
         },
         "inst_se_avg_pv_rev_pct": {
-          "pit": 0.8237,
-          "cit": 1.9935,
-          "goods": 1.3379,
-          "property": 1.6987
+          "pit": 0.84,
+          "cit": 1.98,
+          "goods": 1.3262,
+          "property": 1.7617
         },
         "radius_80_df3": 2.1544,
         "radius_90_df3": 2.5003,
@@ -533,15 +640,15 @@
             "support_size": 11,
             "n_rivals": 22,
             "eff_rank_d": 3,
-            "regret_socp": 4.99109,
-            "regret_pairwise": 4.99109,
-            "regret_box_overlap": 8.51969,
-            "regret_box_no_overlap": 8.51969,
-            "regret_socp_robust": 5.78456,
-            "tightening_ratio_box_over_socp": 1.707,
-            "tightening_ratio_no_ov_over_socp": 1.707,
+            "regret_socp": 5.34155,
+            "regret_pairwise": 5.34155,
+            "regret_box_overlap": 8.79816,
+            "regret_box_no_overlap": 8.79816,
+            "regret_socp_robust": 6.13503,
+            "tightening_ratio_box_over_socp": 1.647,
+            "tightening_ratio_no_ov_over_socp": 1.647,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 3.5286,
+            "cov_cancellation_gain": 3.45661,
             "worst_challenger": 21,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -549,28 +656,28 @@
             },
             "worst_challenger_pairwise": 21,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 4.99109,
+            "pairwise_worst_socp_val": 5.34155,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "3": 1.0
             },
             "max_supp_size_any_rival": 8,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 1.8589666972435026e-07
+            "max_duality_gap": 6.652227003356437e-06
           },
           "VAT_Indirect_led": {
             "support_size": 10,
             "n_rivals": 23,
             "eff_rank_d": 3,
-            "regret_socp": 8.69987,
-            "regret_pairwise": 8.69987,
-            "regret_box_overlap": 9.61708,
-            "regret_box_no_overlap": 9.61708,
-            "regret_socp_robust": 9.49335,
-            "tightening_ratio_box_over_socp": 1.105,
-            "tightening_ratio_no_ov_over_socp": 1.105,
+            "regret_socp": 8.81316,
+            "regret_pairwise": 8.81316,
+            "regret_box_overlap": 9.67593,
+            "regret_box_no_overlap": 9.67593,
+            "regret_socp_robust": 9.60663,
+            "tightening_ratio_box_over_socp": 1.098,
+            "tightening_ratio_no_ov_over_socp": 1.098,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 0.91721,
+            "cov_cancellation_gain": 0.86277,
             "worst_challenger": 26,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -578,28 +685,28 @@
             },
             "worst_challenger_pairwise": 26,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 8.69987,
+            "pairwise_worst_socp_val": 8.81316,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "30": 1.0
             },
-            "max_supp_size_any_rival": 3,
+            "max_supp_size_any_rival": 2,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 6.453495515756913e-09
+            "max_duality_gap": 1.0524828120139773e-08
           },
           "Property_led": {
             "support_size": 9,
             "n_rivals": 24,
             "eff_rank_d": 3,
-            "regret_socp": 5.16639,
-            "regret_pairwise": 5.16639,
-            "regret_box_overlap": 8.01028,
-            "regret_box_no_overlap": 8.01028,
-            "regret_socp_robust": 5.95987,
-            "tightening_ratio_box_over_socp": 1.55,
-            "tightening_ratio_no_ov_over_socp": 1.55,
+            "regret_socp": 5.7342,
+            "regret_pairwise": 5.7342,
+            "regret_box_overlap": 8.43519,
+            "regret_box_no_overlap": 8.43519,
+            "regret_socp_robust": 6.52768,
+            "tightening_ratio_box_over_socp": 1.471,
+            "tightening_ratio_no_ov_over_socp": 1.471,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 2.84388,
+            "cov_cancellation_gain": 2.70099,
             "worst_challenger": 26,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -607,28 +714,28 @@
             },
             "worst_challenger_pairwise": 26,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 5.16639,
+            "pairwise_worst_socp_val": 5.7342,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "24": 1.0
             },
             "max_supp_size_any_rival": 3,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 7.12768163380062e-08
+            "max_duality_gap": 4.478885595737836e-08
           },
           "Rev_Neutral_Swap": {
             "support_size": 8,
             "n_rivals": 25,
             "eff_rank_d": 3,
-            "regret_socp": 3.22035,
-            "regret_pairwise": 3.22035,
-            "regret_box_overlap": 7.55974,
-            "regret_box_no_overlap": 7.82702,
-            "regret_socp_robust": 4.01383,
-            "tightening_ratio_box_over_socp": 2.347,
-            "tightening_ratio_no_ov_over_socp": 2.43,
+            "regret_socp": 3.1189,
+            "regret_pairwise": 3.1189,
+            "regret_box_overlap": 7.76364,
+            "regret_box_no_overlap": 8.05804,
+            "regret_socp_robust": 3.91237,
+            "tightening_ratio_box_over_socp": 2.489,
+            "tightening_ratio_no_ov_over_socp": 2.584,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 4.33938,
+            "cov_cancellation_gain": 4.64474,
             "worst_challenger": 21,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -636,28 +743,28 @@
             },
             "worst_challenger_pairwise": 21,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 3.22035,
+            "pairwise_worst_socp_val": 3.1189,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "27": 1.0
             },
-            "max_supp_size_any_rival": 3,
+            "max_supp_size_any_rival": 8,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 1.9382857141536647e-07
+            "max_duality_gap": 5.555346781371817e-06
           },
           "Hike_Only_Balanced": {
             "support_size": 10,
             "n_rivals": 23,
             "eff_rank_d": 3,
-            "regret_socp": 6.91141,
-            "regret_pairwise": 6.91141,
-            "regret_box_overlap": 7.82702,
-            "regret_box_no_overlap": 7.82702,
-            "regret_socp_robust": 7.70488,
-            "tightening_ratio_box_over_socp": 1.132,
-            "tightening_ratio_no_ov_over_socp": 1.132,
+            "regret_socp": 6.96834,
+            "regret_pairwise": 6.96834,
+            "regret_box_overlap": 8.05804,
+            "regret_box_no_overlap": 8.05804,
+            "regret_socp_robust": 7.76181,
+            "tightening_ratio_box_over_socp": 1.156,
+            "tightening_ratio_no_ov_over_socp": 1.156,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 0.91561,
+            "cov_cancellation_gain": 1.0897,
             "worst_challenger": 26,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -665,14 +772,14 @@
             },
             "worst_challenger_pairwise": 26,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 6.91141,
+            "pairwise_worst_socp_val": 6.96834,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "7": 1.0
             },
             "max_supp_size_any_rival": 6,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 9.772478826164388e-08
+            "max_duality_gap": 1.829300622091523e-08
           }
         },
         "cert_90": {
@@ -680,15 +787,15 @@
             "support_size": 11,
             "n_rivals": 22,
             "eff_rank_d": 3,
-            "regret_socp": 5.59715,
-            "regret_pairwise": 5.59715,
-            "regret_box_overlap": 9.487,
-            "regret_box_no_overlap": 9.487,
-            "regret_socp_robust": 6.39063,
-            "tightening_ratio_box_over_socp": 1.695,
-            "tightening_ratio_no_ov_over_socp": 1.695,
+            "regret_socp": 6.00388,
+            "regret_pairwise": 6.00388,
+            "regret_box_overlap": 9.77547,
+            "regret_box_no_overlap": 9.77547,
+            "regret_socp_robust": 6.79735,
+            "tightening_ratio_box_over_socp": 1.628,
+            "tightening_ratio_no_ov_over_socp": 1.628,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 3.88984,
+            "cov_cancellation_gain": 3.7716,
             "worst_challenger": 21,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -696,28 +803,28 @@
             },
             "worst_challenger_pairwise": 21,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 5.59715,
+            "pairwise_worst_socp_val": 6.00388,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "3": 1.0
             },
             "max_supp_size_any_rival": 8,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 2.8107223981610474e-07
+            "max_duality_gap": 8.52588829536316e-08
           },
           "VAT_Indirect_led": {
             "support_size": 10,
             "n_rivals": 23,
             "eff_rank_d": 3,
-            "regret_socp": 9.65673,
-            "regret_pairwise": 9.65673,
-            "regret_box_overlap": 10.7106,
-            "regret_box_no_overlap": 10.7106,
-            "regret_socp_robust": 10.45021,
-            "tightening_ratio_box_over_socp": 1.109,
-            "tightening_ratio_no_ov_over_socp": 1.109,
+            "regret_socp": 9.78821,
+            "regret_pairwise": 9.78821,
+            "regret_box_overlap": 10.7789,
+            "regret_box_no_overlap": 10.7789,
+            "regret_socp_robust": 10.58168,
+            "tightening_ratio_box_over_socp": 1.101,
+            "tightening_ratio_no_ov_over_socp": 1.101,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 1.05387,
+            "cov_cancellation_gain": 0.99069,
             "worst_challenger": 26,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -725,28 +832,28 @@
             },
             "worst_challenger_pairwise": 26,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 9.65673,
+            "pairwise_worst_socp_val": 9.78821,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "30": 1.0
             },
-            "max_supp_size_any_rival": 3,
+            "max_supp_size_any_rival": 2,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 3.2393119298035344e-08
+            "max_duality_gap": 3.5775661388903757e-07
           },
           "Property_led": {
             "support_size": 9,
             "n_rivals": 24,
             "eff_rank_d": 3,
-            "regret_socp": 6.01058,
-            "regret_pairwise": 6.01058,
-            "regret_box_overlap": 9.07282,
-            "regret_box_no_overlap": 9.07282,
-            "regret_socp_robust": 6.80405,
-            "tightening_ratio_box_over_socp": 1.509,
-            "tightening_ratio_no_ov_over_socp": 1.509,
+            "regret_socp": 6.66953,
+            "regret_pairwise": 6.66953,
+            "regret_box_overlap": 9.56594,
+            "regret_box_no_overlap": 9.56594,
+            "regret_socp_robust": 7.46301,
+            "tightening_ratio_box_over_socp": 1.434,
+            "tightening_ratio_no_ov_over_socp": 1.434,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 3.06224,
+            "cov_cancellation_gain": 2.89641,
             "worst_challenger": 26,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -754,28 +861,28 @@
             },
             "worst_challenger_pairwise": 26,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 6.01058,
+            "pairwise_worst_socp_val": 6.66953,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "24": 1.0
             },
             "max_supp_size_any_rival": 3,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 3.679416032964511e-08
+            "max_duality_gap": 2.250932439884501e-07
           },
           "Rev_Neutral_Swap": {
             "support_size": 8,
             "n_rivals": 25,
             "eff_rank_d": 3,
-            "regret_socp": 3.88125,
-            "regret_pairwise": 3.88125,
-            "regret_box_overlap": 8.44091,
-            "regret_box_no_overlap": 8.62201,
-            "regret_socp_robust": 4.67473,
-            "tightening_ratio_box_over_socp": 2.175,
-            "tightening_ratio_no_ov_over_socp": 2.221,
+            "regret_socp": 3.76352,
+            "regret_pairwise": 3.76352,
+            "regret_box_overlap": 8.67755,
+            "regret_box_no_overlap": 8.89011,
+            "regret_socp_robust": 4.55699,
+            "tightening_ratio_box_over_socp": 2.306,
+            "tightening_ratio_no_ov_over_socp": 2.362,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 4.55966,
+            "cov_cancellation_gain": 4.91403,
             "worst_challenger": 21,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -783,28 +890,28 @@
             },
             "worst_challenger_pairwise": 21,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 3.88125,
+            "pairwise_worst_socp_val": 3.76352,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "27": 1.0
             },
             "max_supp_size_any_rival": 8,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 1.652916037375718e-07
+            "max_duality_gap": 7.364679734944701e-07
           },
           "Hike_Only_Balanced": {
             "support_size": 10,
             "n_rivals": 23,
             "eff_rank_d": 3,
-            "regret_socp": 7.61229,
-            "regret_pairwise": 7.61229,
-            "regret_box_overlap": 8.62201,
-            "regret_box_no_overlap": 8.62201,
-            "regret_socp_robust": 8.40577,
-            "tightening_ratio_box_over_socp": 1.133,
-            "tightening_ratio_no_ov_over_socp": 1.133,
+            "regret_socp": 7.67836,
+            "regret_pairwise": 7.67836,
+            "regret_box_overlap": 8.89011,
+            "regret_box_no_overlap": 8.89011,
+            "regret_socp_robust": 8.47183,
+            "tightening_ratio_box_over_socp": 1.158,
+            "tightening_ratio_no_ov_over_socp": 1.158,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 1.00971,
+            "cov_cancellation_gain": 1.21174,
             "worst_challenger": 26,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -812,14 +919,14 @@
             },
             "worst_challenger_pairwise": 26,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 7.61229,
+            "pairwise_worst_socp_val": 7.67836,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "7": 1.0
             },
             "max_supp_size_any_rival": 6,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 1.7454912537573364e-07
+            "max_duality_gap": 3.06004239725155e-08
           }
         },
         "hike_only_cert_80": {
@@ -827,15 +934,15 @@
             "support_size": 8,
             "n_rivals": 13,
             "eff_rank_d": 3,
-            "regret_socp": 4.99109,
-            "regret_pairwise": 4.99109,
-            "regret_box_overlap": 8.2823,
-            "regret_box_no_overlap": 8.2823,
-            "regret_socp_robust": 4.99109,
-            "tightening_ratio_box_over_socp": 1.659,
-            "tightening_ratio_no_ov_over_socp": 1.659,
+            "regret_socp": 5.34155,
+            "regret_pairwise": 5.34155,
+            "regret_box_overlap": 8.50377,
+            "regret_box_no_overlap": 8.50377,
+            "regret_socp_robust": 5.34155,
+            "tightening_ratio_box_over_socp": 1.592,
+            "tightening_ratio_no_ov_over_socp": 1.592,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 3.29121,
+            "cov_cancellation_gain": 3.16221,
             "worst_challenger": 16,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -843,61 +950,59 @@
             },
             "worst_challenger_pairwise": 16,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 4.99109,
+            "pairwise_worst_socp_val": 5.34155,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "3": 1.0
             },
-            "max_supp_size_any_rival": 3,
+            "max_supp_size_any_rival": 7,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 1.4553887872637006e-08
+            "max_duality_gap": 5.756881493734767e-07
           },
           "VAT_Indirect_led": {
             "support_size": 8,
             "n_rivals": 13,
             "eff_rank_d": 3,
-            "regret_socp": 5.99318,
-            "regret_pairwise": 6.10716,
-            "regret_box_overlap": 9.3498,
-            "regret_box_no_overlap": 9.3498,
-            "regret_socp_robust": 5.99318,
-            "tightening_ratio_box_over_socp": 1.56,
-            "tightening_ratio_no_ov_over_socp": 1.56,
-            "multi_witness_gain": 0.11399,
-            "cov_cancellation_gain": 3.24263,
+            "regret_socp": 6.41653,
+            "regret_pairwise": 6.53169,
+            "regret_box_overlap": 9.38153,
+            "regret_box_no_overlap": 9.38153,
+            "regret_socp_robust": 6.41653,
+            "tightening_ratio_box_over_socp": 1.462,
+            "tightening_ratio_no_ov_over_socp": 1.462,
+            "multi_witness_gain": 0.11515,
+            "cov_cancellation_gain": 2.84985,
             "worst_challenger": 16,
-            "witness_supp_size": 3,
+            "witness_supp_size": 2,
             "witness_weights": {
-              "4": 0.2584,
-              "14": 0.4154,
-              "18": 0.3262
+              "4": 0.5791,
+              "14": 0.4209
             },
             "worst_challenger_pairwise": 16,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 5.99318,
-            "pairwise_worst_socp_supp_size": 3,
+            "pairwise_worst_socp_val": 6.41653,
+            "pairwise_worst_socp_supp_size": 2,
             "pairwise_worst_socp_weights": {
-              "4": 0.2584,
-              "14": 0.4154,
-              "18": 0.3262
+              "4": 0.5791,
+              "14": 0.4209
             },
-            "max_supp_size_any_rival": 3,
+            "max_supp_size_any_rival": 2,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 5.637468485364394e-07
+            "max_duality_gap": 5.047884965581062e-07
           },
           "Property_led": {
             "support_size": 6,
             "n_rivals": 15,
             "eff_rank_d": 3,
-            "regret_socp": 2.44114,
-            "regret_pairwise": 2.44114,
-            "regret_box_overlap": 5.56637,
-            "regret_box_no_overlap": 8.72931,
-            "regret_socp_robust": 2.44114,
-            "tightening_ratio_box_over_socp": 2.28,
-            "tightening_ratio_no_ov_over_socp": 3.576,
+            "regret_socp": 2.80092,
+            "regret_pairwise": 2.80092,
+            "regret_box_overlap": 5.26508,
+            "regret_box_no_overlap": 8.75065,
+            "regret_socp_robust": 2.80092,
+            "tightening_ratio_box_over_socp": 1.88,
+            "tightening_ratio_no_ov_over_socp": 3.124,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 3.12522,
+            "cov_cancellation_gain": 2.46416,
             "worst_challenger": 7,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -905,24 +1010,24 @@
             },
             "worst_challenger_pairwise": 7,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 2.44114,
+            "pairwise_worst_socp_val": 2.80092,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "20": 1.0
             },
             "max_supp_size_any_rival": 3,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 3.75533232011005e-08
+            "max_duality_gap": 2.356220663024544e-08
           },
           "Rev_Neutral_Swap": {
             "support_size": 1,
             "n_rivals": 20,
             "eff_rank_d": 3,
-            "regret_socp": 7.55974,
-            "regret_pairwise": 7.55974,
-            "regret_box_overlap": 7.55974,
-            "regret_box_no_overlap": 7.55974,
-            "regret_socp_robust": 7.55974,
+            "regret_socp": 7.76364,
+            "regret_pairwise": 7.76364,
+            "regret_box_overlap": 7.76364,
+            "regret_box_no_overlap": 7.76364,
+            "regret_socp_robust": 7.76364,
             "tightening_ratio_box_over_socp": 1.0,
             "tightening_ratio_no_ov_over_socp": 1.0,
             "multi_witness_gain": 0.0,
@@ -934,7 +1039,7 @@
             },
             "worst_challenger_pairwise": 16,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 7.55974,
+            "pairwise_worst_socp_val": 7.76364,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "0": 1.0
@@ -947,15 +1052,15 @@
             "support_size": 10,
             "n_rivals": 11,
             "eff_rank_d": 3,
-            "regret_socp": 2.51991,
-            "regret_pairwise": 2.51991,
-            "regret_box_overlap": 7.55974,
-            "regret_box_no_overlap": 7.55974,
-            "regret_socp_robust": 2.51991,
+            "regret_socp": 2.58788,
+            "regret_pairwise": 2.58788,
+            "regret_box_overlap": 7.76364,
+            "regret_box_no_overlap": 7.76364,
+            "regret_socp_robust": 2.58788,
             "tightening_ratio_box_over_socp": 3.0,
             "tightening_ratio_no_ov_over_socp": 3.0,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 5.03982,
+            "cov_cancellation_gain": 5.17576,
             "worst_challenger": 16,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -963,14 +1068,14 @@
             },
             "worst_challenger_pairwise": 16,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 2.51991,
+            "pairwise_worst_socp_val": 2.58788,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "15": 1.0
             },
             "max_supp_size_any_rival": 3,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 2.4210311977412857e-08
+            "max_duality_gap": 1.829300755318286e-08
           }
         }
       },
@@ -982,10 +1087,10 @@
           "property": -0.1387
         },
         "inst_se_avg_pv_rev_pct": {
-          "pit": 0.8028,
-          "cit": 2.7439,
-          "goods": 1.5218,
-          "property": 2.0324
+          "pit": 0.8154,
+          "cit": 2.6977,
+          "goods": 1.4799,
+          "property": 1.9177
         },
         "radius_80_df3": 2.1544,
         "radius_90_df3": 2.5003,
@@ -995,45 +1100,46 @@
             "support_size": 11,
             "n_rivals": 22,
             "eff_rank_d": 3,
-            "regret_socp": 4.32148,
-            "regret_pairwise": 4.79026,
-            "regret_box_overlap": 9.72055,
-            "regret_box_no_overlap": 9.72055,
-            "regret_socp_robust": 5.18668,
-            "tightening_ratio_box_over_socp": 2.249,
-            "tightening_ratio_no_ov_over_socp": 2.249,
-            "multi_witness_gain": 0.46878,
-            "cov_cancellation_gain": 4.93029,
-            "worst_challenger": 21,
-            "witness_supp_size": 1,
+            "regret_socp": 4.10274,
+            "regret_pairwise": 4.34674,
+            "regret_box_overlap": 9.37244,
+            "regret_box_no_overlap": 9.37244,
+            "regret_socp_robust": 4.96794,
+            "tightening_ratio_box_over_socp": 2.284,
+            "tightening_ratio_no_ov_over_socp": 2.284,
+            "multi_witness_gain": 0.244,
+            "cov_cancellation_gain": 5.02571,
+            "worst_challenger": 24,
+            "witness_supp_size": 2,
             "witness_weights": {
-              "3": 1.0
+              "3": 0.4049,
+              "13": 0.5951
             },
             "worst_challenger_pairwise": 24,
-            "challenger_switched": true,
-            "pairwise_worst_socp_val": 4.26026,
+            "challenger_switched": false,
+            "pairwise_worst_socp_val": 4.10274,
             "pairwise_worst_socp_supp_size": 2,
             "pairwise_worst_socp_weights": {
-              "3": 0.5392,
-              "13": 0.4608
+              "3": 0.4049,
+              "13": 0.5951
             },
             "max_supp_size_any_rival": 8,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 1.8071485829995737e-07
+            "max_duality_gap": 1.6856766427153502e-07
           },
           "VAT_Indirect_led": {
             "support_size": 10,
             "n_rivals": 23,
             "eff_rank_d": 3,
-            "regret_socp": 10.52707,
-            "regret_pairwise": 10.52707,
-            "regret_box_overlap": 11.22603,
-            "regret_box_no_overlap": 11.22603,
-            "regret_socp_robust": 11.39227,
-            "tightening_ratio_box_over_socp": 1.066,
-            "tightening_ratio_no_ov_over_socp": 1.066,
+            "regret_socp": 10.06531,
+            "regret_pairwise": 10.06531,
+            "regret_box_overlap": 10.90495,
+            "regret_box_no_overlap": 10.90495,
+            "regret_socp_robust": 10.93051,
+            "tightening_ratio_box_over_socp": 1.083,
+            "tightening_ratio_no_ov_over_socp": 1.083,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 0.69896,
+            "cov_cancellation_gain": 0.83964,
             "worst_challenger": 26,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -1041,88 +1147,96 @@
             },
             "worst_challenger_pairwise": 26,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 10.52707,
+            "pairwise_worst_socp_val": 10.06531,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "30": 1.0
             },
-            "max_supp_size_any_rival": 2,
+            "max_supp_size_any_rival": 3,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 5.758306720338169e-09
+            "max_duality_gap": 5.822909932007292e-08
           },
           "Property_led": {
             "support_size": 9,
             "n_rivals": 24,
             "eff_rank_d": 3,
-            "regret_socp": 8.34679,
-            "regret_pairwise": 8.40703,
-            "regret_box_overlap": 10.4788,
-            "regret_box_no_overlap": 10.4788,
-            "regret_socp_robust": 9.21199,
-            "tightening_ratio_box_over_socp": 1.255,
-            "tightening_ratio_no_ov_over_socp": 1.255,
-            "multi_witness_gain": 0.06024,
-            "cov_cancellation_gain": 2.07177,
+            "regret_socp": 7.7737,
+            "regret_pairwise": 7.87571,
+            "regret_box_overlap": 10.22569,
+            "regret_box_no_overlap": 10.22569,
+            "regret_socp_robust": 8.6389,
+            "tightening_ratio_box_over_socp": 1.315,
+            "tightening_ratio_no_ov_over_socp": 1.315,
+            "multi_witness_gain": 0.102,
+            "cov_cancellation_gain": 2.34998,
             "worst_challenger": 26,
             "witness_supp_size": 2,
             "witness_weights": {
-              "6": 0.6116,
-              "24": 0.3884
+              "6": 0.5163,
+              "24": 0.4837
             },
             "worst_challenger_pairwise": 26,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 8.34679,
+            "pairwise_worst_socp_val": 7.7737,
             "pairwise_worst_socp_supp_size": 2,
             "pairwise_worst_socp_weights": {
-              "6": 0.6116,
-              "24": 0.3884
+              "6": 0.5163,
+              "24": 0.4837
             },
             "max_supp_size_any_rival": 3,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 6.085396542232502e-08
+            "max_duality_gap": 6.680388464630482e-08
           },
           "Rev_Neutral_Swap": {
             "support_size": 8,
             "n_rivals": 25,
             "eff_rank_d": 3,
-            "regret_socp": 2.70285,
-            "regret_pairwise": 2.70285,
-            "regret_box_overlap": 6.92617,
-            "regret_box_no_overlap": 9.17724,
-            "regret_socp_robust": 3.56805,
-            "tightening_ratio_box_over_socp": 2.563,
-            "tightening_ratio_no_ov_over_socp": 3.395,
-            "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 4.22332,
-            "worst_challenger": 21,
-            "witness_supp_size": 1,
+            "regret_socp": 2.62408,
+            "regret_pairwise": 2.68426,
+            "regret_box_overlap": 6.65029,
+            "regret_box_no_overlap": 8.81556,
+            "regret_socp_robust": 3.48928,
+            "tightening_ratio_box_over_socp": 2.534,
+            "tightening_ratio_no_ov_over_socp": 3.359,
+            "multi_witness_gain": 0.06018,
+            "cov_cancellation_gain": 3.96603,
+            "worst_challenger": 9,
+            "witness_supp_size": 3,
             "witness_weights": {
-              "27": 1.0
+              "0": 0.0126,
+              "26": 0.8991,
+              "29": 0.0883
             },
-            "worst_challenger_pairwise": 21,
-            "challenger_switched": false,
-            "pairwise_worst_socp_val": 2.70285,
-            "pairwise_worst_socp_supp_size": 1,
+            "worst_challenger_pairwise": 11,
+            "challenger_switched": true,
+            "pairwise_worst_socp_val": 2.54233,
+            "pairwise_worst_socp_supp_size": 7,
             "pairwise_worst_socp_weights": {
-              "27": 1.0
+              "0": 0.0134,
+              "5": 0.0014,
+              "25": 0.0884,
+              "26": 0.2815,
+              "27": 0.0274,
+              "28": 0.5505,
+              "29": 0.0372
             },
             "max_supp_size_any_rival": 8,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 1.7708004351746354e-07
+            "max_duality_gap": 2.424510716636519e-07
           },
           "Hike_Only_Balanced": {
             "support_size": 10,
             "n_rivals": 23,
             "eff_rank_d": 3,
-            "regret_socp": 7.93162,
-            "regret_pairwise": 7.93162,
-            "regret_box_overlap": 9.17724,
-            "regret_box_no_overlap": 9.17724,
-            "regret_socp_robust": 8.79682,
-            "tightening_ratio_box_over_socp": 1.157,
-            "tightening_ratio_no_ov_over_socp": 1.157,
+            "regret_socp": 7.70367,
+            "regret_pairwise": 7.70367,
+            "regret_box_overlap": 8.81556,
+            "regret_box_no_overlap": 8.81556,
+            "regret_socp_robust": 8.56887,
+            "tightening_ratio_box_over_socp": 1.144,
+            "tightening_ratio_no_ov_over_socp": 1.144,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 1.24561,
+            "cov_cancellation_gain": 1.11189,
             "worst_challenger": 26,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -1130,14 +1244,14 @@
             },
             "worst_challenger_pairwise": 26,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 7.93162,
+            "pairwise_worst_socp_val": 7.70367,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "7": 1.0
             },
             "max_supp_size_any_rival": 6,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 5.030150895812824e-08
+            "max_duality_gap": 2.0560210001185908e-07
           }
         },
         "cert_90": {
@@ -1145,45 +1259,46 @@
             "support_size": 11,
             "n_rivals": 22,
             "eff_rank_d": 3,
-            "regret_socp": 5.08903,
-            "regret_pairwise": 5.50603,
-            "regret_box_overlap": 10.76105,
-            "regret_box_no_overlap": 10.76105,
-            "regret_socp_robust": 5.95423,
-            "tightening_ratio_box_over_socp": 2.115,
-            "tightening_ratio_no_ov_over_socp": 2.115,
-            "multi_witness_gain": 0.41699,
-            "cov_cancellation_gain": 5.25502,
-            "worst_challenger": 21,
-            "witness_supp_size": 1,
+            "regret_socp": 4.76284,
+            "regret_pairwise": 5.22155,
+            "regret_box_overlap": 10.35707,
+            "regret_box_no_overlap": 10.35707,
+            "regret_socp_robust": 5.62804,
+            "tightening_ratio_box_over_socp": 2.175,
+            "tightening_ratio_no_ov_over_socp": 2.175,
+            "multi_witness_gain": 0.4587,
+            "cov_cancellation_gain": 5.13552,
+            "worst_challenger": 27,
+            "witness_supp_size": 2,
             "witness_weights": {
-              "3": 1.0
+              "3": 0.4885,
+              "13": 0.5115
             },
             "worst_challenger_pairwise": 24,
             "challenger_switched": true,
-            "pairwise_worst_socp_val": 4.89721,
+            "pairwise_worst_socp_val": 4.76284,
             "pairwise_worst_socp_supp_size": 2,
             "pairwise_worst_socp_weights": {
-              "3": 0.6022,
-              "13": 0.3978
+              "3": 0.4885,
+              "13": 0.5115
             },
             "max_supp_size_any_rival": 8,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 1.2630155143966704e-07
+            "max_duality_gap": 9.495115760871364e-07
           },
           "VAT_Indirect_led": {
             "support_size": 10,
             "n_rivals": 23,
             "eff_rank_d": 3,
-            "regret_socp": 11.61735,
-            "regret_pairwise": 11.61735,
-            "regret_box_overlap": 12.42851,
-            "regret_box_no_overlap": 12.42851,
-            "regret_socp_robust": 12.48255,
-            "tightening_ratio_box_over_socp": 1.07,
-            "tightening_ratio_no_ov_over_socp": 1.07,
+            "regret_socp": 11.08147,
+            "regret_pairwise": 11.08147,
+            "regret_box_overlap": 12.04418,
+            "regret_box_no_overlap": 12.04418,
+            "regret_socp_robust": 11.94667,
+            "tightening_ratio_box_over_socp": 1.087,
+            "tightening_ratio_no_ov_over_socp": 1.087,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 0.81116,
+            "cov_cancellation_gain": 0.96272,
             "worst_challenger": 26,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -1191,88 +1306,96 @@
             },
             "worst_challenger_pairwise": 26,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 11.61735,
+            "pairwise_worst_socp_val": 11.08147,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "30": 1.0
             },
             "max_supp_size_any_rival": 2,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 6.860276657860709e-08
+            "max_duality_gap": 7.056627460144682e-08
           },
           "Property_led": {
             "support_size": 9,
             "n_rivals": 24,
             "eff_rank_d": 3,
-            "regret_socp": 9.28347,
-            "regret_pairwise": 9.31283,
-            "regret_box_overlap": 11.66308,
-            "regret_box_no_overlap": 11.66308,
-            "regret_socp_robust": 10.14867,
-            "tightening_ratio_box_over_socp": 1.256,
-            "tightening_ratio_no_ov_over_socp": 1.256,
-            "multi_witness_gain": 0.02936,
-            "cov_cancellation_gain": 2.35024,
+            "regret_socp": 8.63133,
+            "regret_pairwise": 8.69805,
+            "regret_box_overlap": 11.36933,
+            "regret_box_no_overlap": 11.36933,
+            "regret_socp_robust": 9.49653,
+            "tightening_ratio_box_over_socp": 1.317,
+            "tightening_ratio_no_ov_over_socp": 1.317,
+            "multi_witness_gain": 0.06672,
+            "cov_cancellation_gain": 2.67128,
             "worst_challenger": 26,
             "witness_supp_size": 2,
             "witness_weights": {
-              "6": 0.7523,
-              "24": 0.2477
+              "6": 0.6452,
+              "24": 0.3548
             },
             "worst_challenger_pairwise": 26,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 9.28347,
+            "pairwise_worst_socp_val": 8.63133,
             "pairwise_worst_socp_supp_size": 2,
             "pairwise_worst_socp_weights": {
-              "6": 0.7523,
-              "24": 0.2477
+              "6": 0.6452,
+              "24": 0.3548
             },
             "max_supp_size_any_rival": 3,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 5.994615648319268e-08
+            "max_duality_gap": 1.298348677458705e-07
           },
           "Rev_Neutral_Swap": {
             "support_size": 8,
             "n_rivals": 25,
             "eff_rank_d": 3,
-            "regret_socp": 3.42561,
-            "regret_pairwise": 3.42561,
-            "regret_box_overlap": 7.6054,
-            "regret_box_no_overlap": 10.07893,
-            "regret_socp_robust": 4.29081,
+            "regret_socp": 3.28236,
+            "regret_pairwise": 3.2897,
+            "regret_box_overlap": 7.28523,
+            "regret_box_no_overlap": 9.6592,
+            "regret_socp_robust": 4.14756,
             "tightening_ratio_box_over_socp": 2.22,
-            "tightening_ratio_no_ov_over_socp": 2.942,
-            "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 4.17979,
-            "worst_challenger": 21,
-            "witness_supp_size": 1,
+            "tightening_ratio_no_ov_over_socp": 2.943,
+            "multi_witness_gain": 0.00734,
+            "cov_cancellation_gain": 3.99553,
+            "worst_challenger": 9,
+            "witness_supp_size": 5,
             "witness_weights": {
-              "27": 1.0
+              "0": 0.0711,
+              "5": 0.0605,
+              "25": 0.0498,
+              "26": 0.7261,
+              "29": 0.0925
             },
-            "worst_challenger_pairwise": 21,
+            "worst_challenger_pairwise": 9,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 3.42561,
-            "pairwise_worst_socp_supp_size": 1,
+            "pairwise_worst_socp_val": 3.28236,
+            "pairwise_worst_socp_supp_size": 5,
             "pairwise_worst_socp_weights": {
-              "27": 1.0
+              "0": 0.0711,
+              "5": 0.0605,
+              "25": 0.0498,
+              "26": 0.7261,
+              "29": 0.0925
             },
             "max_supp_size_any_rival": 8,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 4.200825749478554e-07
+            "max_duality_gap": 2.5891307386949336e-07
           },
           "Hike_Only_Balanced": {
             "support_size": 10,
             "n_rivals": 23,
             "eff_rank_d": 3,
-            "regret_socp": 8.73657,
-            "regret_pairwise": 8.73657,
-            "regret_box_overlap": 10.07893,
-            "regret_box_no_overlap": 10.07893,
-            "regret_socp_robust": 9.60177,
-            "tightening_ratio_box_over_socp": 1.154,
-            "tightening_ratio_no_ov_over_socp": 1.154,
+            "regret_socp": 8.47203,
+            "regret_pairwise": 8.47203,
+            "regret_box_overlap": 9.6592,
+            "regret_box_no_overlap": 9.6592,
+            "regret_socp_robust": 9.33723,
+            "tightening_ratio_box_over_socp": 1.14,
+            "tightening_ratio_no_ov_over_socp": 1.14,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 1.34236,
+            "cov_cancellation_gain": 1.18717,
             "worst_challenger": 26,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -1280,14 +1403,14 @@
             },
             "worst_challenger_pairwise": 26,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 8.73657,
+            "pairwise_worst_socp_val": 8.47203,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "7": 1.0
             },
             "max_supp_size_any_rival": 6,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 2.606714952779754e-07
+            "max_duality_gap": 7.81154536610984e-08
           }
         },
         "hike_only_cert_80": {
@@ -1295,15 +1418,15 @@
             "support_size": 8,
             "n_rivals": 13,
             "eff_rank_d": 3,
-            "regret_socp": 4.32148,
-            "regret_pairwise": 4.32148,
-            "regret_box_overlap": 6.90346,
-            "regret_box_no_overlap": 6.90346,
-            "regret_socp_robust": 4.32148,
-            "tightening_ratio_box_over_socp": 1.597,
-            "tightening_ratio_no_ov_over_socp": 1.597,
+            "regret_socp": 3.98254,
+            "regret_pairwise": 3.98254,
+            "regret_box_overlap": 6.54631,
+            "regret_box_no_overlap": 6.54631,
+            "regret_socp_robust": 3.98254,
+            "tightening_ratio_box_over_socp": 1.644,
+            "tightening_ratio_no_ov_over_socp": 1.644,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 2.58198,
+            "cov_cancellation_gain": 2.56377,
             "worst_challenger": 16,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -1311,59 +1434,57 @@
             },
             "worst_challenger_pairwise": 16,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 4.32148,
+            "pairwise_worst_socp_val": 3.98254,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "3": 1.0
             },
             "max_supp_size_any_rival": 8,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 4.3709997177288074e-08
+            "max_duality_gap": 2.5614170167664874e-06
           },
           "VAT_Indirect_led": {
             "support_size": 8,
             "n_rivals": 13,
             "eff_rank_d": 3,
-            "regret_socp": 5.42787,
-            "regret_pairwise": 5.42852,
-            "regret_box_overlap": 8.40894,
-            "regret_box_no_overlap": 8.40894,
-            "regret_socp_robust": 5.42787,
-            "tightening_ratio_box_over_socp": 1.549,
-            "tightening_ratio_no_ov_over_socp": 1.549,
-            "multi_witness_gain": 0.00064,
-            "cov_cancellation_gain": 2.98043,
+            "regret_socp": 5.14407,
+            "regret_pairwise": 5.14407,
+            "regret_box_overlap": 8.07881,
+            "regret_box_no_overlap": 8.07881,
+            "regret_socp_robust": 5.14407,
+            "tightening_ratio_box_over_socp": 1.571,
+            "tightening_ratio_no_ov_over_socp": 1.571,
+            "multi_witness_gain": 0.0,
+            "cov_cancellation_gain": 2.93475,
             "worst_challenger": 16,
-            "witness_supp_size": 2,
+            "witness_supp_size": 1,
             "witness_weights": {
-              "4": 0.9666,
-              "14": 0.0334
+              "4": 1.0
             },
             "worst_challenger_pairwise": 16,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 5.42787,
-            "pairwise_worst_socp_supp_size": 2,
+            "pairwise_worst_socp_val": 5.14407,
+            "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
-              "4": 0.9666,
-              "14": 0.0334
+              "4": 1.0
             },
-            "max_supp_size_any_rival": 2,
+            "max_supp_size_any_rival": 3,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 3.652512958751686e-08
+            "max_duality_gap": 3.240799717474374e-08
           },
           "Property_led": {
             "support_size": 6,
             "n_rivals": 15,
             "eff_rank_d": 3,
-            "regret_socp": 4.02072,
-            "regret_pairwise": 4.02072,
-            "regret_box_overlap": 6.0465,
-            "regret_box_no_overlap": 7.66172,
-            "regret_socp_robust": 4.02072,
-            "tightening_ratio_box_over_socp": 1.504,
-            "tightening_ratio_no_ov_over_socp": 1.906,
+            "regret_socp": 3.8261,
+            "regret_pairwise": 3.8261,
+            "regret_box_overlap": 6.20934,
+            "regret_box_no_overlap": 7.39955,
+            "regret_socp_robust": 3.8261,
+            "tightening_ratio_box_over_socp": 1.623,
+            "tightening_ratio_no_ov_over_socp": 1.934,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 2.02578,
+            "cov_cancellation_gain": 2.38324,
             "worst_challenger": 7,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -1371,24 +1492,24 @@
             },
             "worst_challenger_pairwise": 7,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 4.02072,
+            "pairwise_worst_socp_val": 3.8261,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "20": 1.0
             },
             "max_supp_size_any_rival": 3,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 9.48586964533149e-09
+            "max_duality_gap": 3.730873383567257e-07
           },
           "Rev_Neutral_Swap": {
             "support_size": 1,
             "n_rivals": 20,
             "eff_rank_d": 3,
-            "regret_socp": 6.36015,
-            "regret_pairwise": 6.36015,
-            "regret_box_overlap": 6.36015,
-            "regret_box_no_overlap": 6.36015,
-            "regret_socp_robust": 6.36015,
+            "regret_socp": 5.98943,
+            "regret_pairwise": 5.98943,
+            "regret_box_overlap": 5.98943,
+            "regret_box_no_overlap": 5.98943,
+            "regret_socp_robust": 5.98943,
             "tightening_ratio_box_over_socp": 1.0,
             "tightening_ratio_no_ov_over_socp": 1.0,
             "multi_witness_gain": 0.0,
@@ -1400,28 +1521,28 @@
             },
             "worst_challenger_pairwise": 16,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 6.36015,
+            "pairwise_worst_socp_val": 5.98943,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "0": 1.0
             },
             "max_supp_size_any_rival": 1,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 1.7763568394002505e-15
+            "max_duality_gap": 8.881784197001252e-16
           },
           "Hike_Only_Balanced": {
             "support_size": 10,
             "n_rivals": 11,
             "eff_rank_d": 3,
-            "regret_socp": 2.37247,
-            "regret_pairwise": 2.37247,
-            "regret_box_overlap": 6.36015,
-            "regret_box_no_overlap": 6.36015,
-            "regret_socp_robust": 2.37247,
-            "tightening_ratio_box_over_socp": 2.681,
-            "tightening_ratio_no_ov_over_socp": 2.681,
+            "regret_socp": 2.39961,
+            "regret_pairwise": 2.39961,
+            "regret_box_overlap": 5.98943,
+            "regret_box_no_overlap": 5.98943,
+            "regret_socp_robust": 2.39961,
+            "tightening_ratio_box_over_socp": 2.496,
+            "tightening_ratio_no_ov_over_socp": 2.496,
             "multi_witness_gain": 0.0,
-            "cov_cancellation_gain": 3.98769,
+            "cov_cancellation_gain": 3.58982,
             "worst_challenger": 7,
             "witness_supp_size": 1,
             "witness_weights": {
@@ -1429,14 +1550,14 @@
             },
             "worst_challenger_pairwise": 7,
             "challenger_switched": false,
-            "pairwise_worst_socp_val": 2.37247,
+            "pairwise_worst_socp_val": 2.39961,
             "pairwise_worst_socp_supp_size": 1,
             "pairwise_worst_socp_weights": {
               "5": 1.0
             },
             "max_supp_size_any_rival": 2,
             "caratheodory_bound_d_plus_1": 4,
-            "max_duality_gap": 5.437611083625171e-08
+            "max_duality_gap": 6.149203189975694e-07
           }
         }
       }
@@ -1446,22 +1567,23 @@
       "n_rivals": 16,
       "eff_rank_d": 3,
       "regret_socp": 0.0,
-      "regret_pairwise": 16.9231,
-      "regret_box_overlap": 20.23104,
-      "regret_box_no_overlap": 30.27859,
+      "regret_pairwise": 17.08697,
+      "regret_box_overlap": 19.60225,
+      "regret_box_no_overlap": 28.55786,
       "regret_socp_robust": 0.0,
       "tightening_ratio_box_over_socp": null,
       "tightening_ratio_no_ov_over_socp": null,
-      "multi_witness_gain": 16.9231,
-      "cov_cancellation_gain": 3.30794,
-      "worst_challenger": 9,
-      "witness_supp_size": 2,
+      "multi_witness_gain": 17.08697,
+      "cov_cancellation_gain": 2.51528,
+      "worst_challenger": 13,
+      "witness_supp_size": 3,
       "witness_weights": {
-        "0": 0.5,
-        "11": 0.5
+        "0": 0.1667,
+        "11": 0.5,
+        "15": 0.3333
       },
       "worst_challenger_pairwise": 13,
-      "challenger_switched": true,
+      "challenger_switched": false,
       "pairwise_worst_socp_val": 0.0,
       "pairwise_worst_socp_supp_size": 3,
       "pairwise_worst_socp_weights": {
@@ -1482,21 +1604,21 @@
         ],
         "third_outcome_name": "tax_gdp",
         "best_root": "Rev_Neutral_Swap",
-        "best_socp_regret": 2.70285,
-        "best_box_over_socp": 2.563,
+        "best_socp_regret": 2.62408,
+        "best_box_over_socp": 2.534,
         "regrets_by_root": {
-          "Direct_PIT_led": 4.32148,
-          "VAT_Indirect_led": 10.52707,
-          "Property_led": 8.34679,
-          "Rev_Neutral_Swap": 2.70285,
-          "Hike_Only_Balanced": 7.93162
+          "Direct_PIT_led": 4.10274,
+          "VAT_Indirect_led": 10.06531,
+          "Property_led": 7.7737,
+          "Rev_Neutral_Swap": 2.62408,
+          "Hike_Only_Balanced": 7.70367
         },
         "box_by_root": {
-          "Direct_PIT_led": 9.72055,
-          "VAT_Indirect_led": 11.22603,
-          "Property_led": 10.4788,
-          "Rev_Neutral_Swap": 6.92617,
-          "Hike_Only_Balanced": 9.17724
+          "Direct_PIT_led": 9.37244,
+          "VAT_Indirect_led": 10.90495,
+          "Property_led": 10.22569,
+          "Rev_Neutral_Swap": 6.65029,
+          "Hike_Only_Balanced": 8.81556
         }
       },
       "revenue_plus_gdp_balanced": {
@@ -1507,21 +1629,21 @@
         ],
         "third_outcome_name": "tax_gdp",
         "best_root": "Rev_Neutral_Swap",
-        "best_socp_regret": 1.13886,
-        "best_box_over_socp": 5.311,
+        "best_socp_regret": 0.78765,
+        "best_box_over_socp": 7.702,
         "regrets_by_root": {
-          "Direct_PIT_led": 4.35331,
-          "VAT_Indirect_led": 9.32161,
-          "Property_led": 5.41394,
-          "Rev_Neutral_Swap": 1.13886,
-          "Hike_Only_Balanced": 7.45341
+          "Direct_PIT_led": 4.30907,
+          "VAT_Indirect_led": 8.52116,
+          "Property_led": 4.88912,
+          "Rev_Neutral_Swap": 0.78765,
+          "Hike_Only_Balanced": 6.86459
         },
         "box_by_root": {
-          "Direct_PIT_led": 8.0212,
-          "VAT_Indirect_led": 9.68549,
-          "Property_led": 8.21607,
-          "Rev_Neutral_Swap": 6.04801,
-          "Hike_Only_Balanced": 7.65555
+          "Direct_PIT_led": 6.98239,
+          "VAT_Indirect_led": 8.92076,
+          "Property_led": 7.44617,
+          "Rev_Neutral_Swap": 6.06641,
+          "Hike_Only_Balanced": 6.87644
         }
       },
       "growth_protective": {
@@ -1532,21 +1654,21 @@
         ],
         "third_outcome_name": "tax_gdp",
         "best_root": "Rev_Neutral_Swap",
-        "best_socp_regret": 0.53032,
-        "best_box_over_socp": 11.888,
+        "best_socp_regret": 0.18441,
+        "best_box_over_socp": 33.932,
         "regrets_by_root": {
-          "Direct_PIT_led": 4.71019,
-          "VAT_Indirect_led": 8.88486,
-          "Property_led": 4.2563,
-          "Rev_Neutral_Swap": 0.53032,
-          "Hike_Only_Balanced": 7.10692
+          "Direct_PIT_led": 4.70668,
+          "VAT_Indirect_led": 8.0541,
+          "Property_led": 3.81215,
+          "Rev_Neutral_Swap": 0.18441,
+          "Hike_Only_Balanced": 6.33086
         },
         "box_by_root": {
-          "Direct_PIT_led": 7.38325,
-          "VAT_Indirect_led": 9.21649,
-          "Property_led": 7.35988,
-          "Rev_Neutral_Swap": 6.30463,
-          "Hike_Only_Balanced": 7.10692
+          "Direct_PIT_led": 6.38229,
+          "VAT_Indirect_led": 8.48365,
+          "Property_led": 6.64761,
+          "Rev_Neutral_Swap": 6.25744,
+          "Hike_Only_Balanced": 6.36464
         }
       },
       "tri_objective_rev_gdp_3rd": {
@@ -1557,39 +1679,363 @@
         ],
         "third_outcome_name": "tax_gdp",
         "best_root": "Rev_Neutral_Swap",
-        "best_socp_regret": 1.1114,
-        "best_box_over_socp": 4.3,
+        "best_socp_regret": 0.82682,
+        "best_box_over_socp": 5.825,
         "regrets_by_root": {
-          "Direct_PIT_led": 3.40706,
-          "VAT_Indirect_led": 7.6058,
-          "Property_led": 4.59232,
-          "Rev_Neutral_Swap": 1.1114,
-          "Hike_Only_Balanced": 6.02696
+          "Direct_PIT_led": 3.39945,
+          "VAT_Indirect_led": 6.98333,
+          "Property_led": 4.16693,
+          "Rev_Neutral_Swap": 0.82682,
+          "Hike_Only_Balanced": 5.63422
         },
         "box_by_root": {
-          "Direct_PIT_led": 6.64666,
-          "VAT_Indirect_led": 7.91731,
-          "Property_led": 6.79399,
-          "Rev_Neutral_Swap": 4.779,
-          "Hike_Only_Balanced": 6.32051
+          "Direct_PIT_led": 5.8271,
+          "VAT_Indirect_led": 7.3135,
+          "Property_led": 6.19813,
+          "Rev_Neutral_Swap": 4.81661,
+          "Hike_Only_Balanced": 5.70584
+        }
+      }
+    },
+    "high_rank_d9_multi_horizon_dag": {
+      "n_terminals": 45,
+      "n_root_actions": 6,
+      "basis_dim": 9,
+      "empirical_rank_d": 9,
+      "effective_eigen_rank": 4.14,
+      "basis_names": [
+        "pit_short_rev",
+        "pit_med_gdp",
+        "pit_long_rev_tax",
+        "goods_short_rev",
+        "goods_med_gdp",
+        "goods_long_rev_tax",
+        "property_short_rev",
+        "property_med_gdp",
+        "property_long_rev_tax"
+      ],
+      "theta_9": [
+        0.5379,
+        -0.9456,
+        1.0606,
+        -0.2369,
+        -4.1209,
+        -1.352,
+        2.1749,
+        0.814,
+        -1.8862
+      ],
+      "corr_9": [
+        [
+          1.0,
+          0.2854,
+          0.1319,
+          0.0062,
+          0.0739,
+          0.1199,
+          -0.2011,
+          -0.2079,
+          0.0251
+        ],
+        [
+          0.2854,
+          1.0,
+          0.3122,
+          0.2482,
+          0.3759,
+          0.2965,
+          -0.0603,
+          -0.3709,
+          -0.0211
+        ],
+        [
+          0.1319,
+          0.3122,
+          1.0,
+          0.0267,
+          0.0764,
+          0.107,
+          -0.0174,
+          -0.3312,
+          -0.2697
+        ],
+        [
+          0.0062,
+          0.2482,
+          0.0267,
+          1.0,
+          0.5221,
+          0.6389,
+          0.34,
+          0.0905,
+          0.0965
+        ],
+        [
+          0.0739,
+          0.3759,
+          0.0764,
+          0.5221,
+          1.0,
+          0.4764,
+          0.1722,
+          -0.0132,
+          0.1649
+        ],
+        [
+          0.1199,
+          0.2965,
+          0.107,
+          0.6389,
+          0.4764,
+          1.0,
+          0.3419,
+          0.0177,
+          0.0761
+        ],
+        [
+          -0.2011,
+          -0.0603,
+          -0.0174,
+          0.34,
+          0.1722,
+          0.3419,
+          1.0,
+          0.3839,
+          0.234
+        ],
+        [
+          -0.2079,
+          -0.3709,
+          -0.3312,
+          0.0905,
+          -0.0132,
+          0.0177,
+          0.3839,
+          1.0,
+          0.2166
+        ],
+        [
+          0.0251,
+          -0.0211,
+          -0.2697,
+          0.0965,
+          0.1649,
+          0.0761,
+          0.234,
+          0.2166,
+          1.0
+        ]
+      ],
+      "radius_80_df9": 3.4989,
+      "best_root": "Long_Capacity_Direct",
+      "best_socp_regret": 1.54464,
+      "best_box_over_socp": 6.216,
+      "cert_80": {
+        "Phased_RevNeutral_Swap": {
+          "support_size": 21,
+          "n_rivals": 24,
+          "eff_rank_d": 9,
+          "regret_socp": 1.66828,
+          "regret_pairwise": 1.98663,
+          "regret_box_overlap": 5.1741,
+          "regret_box_no_overlap": 8.11645,
+          "regret_socp_robust": 1.66828,
+          "tightening_ratio_box_over_socp": 3.101,
+          "tightening_ratio_no_ov_over_socp": 4.865,
+          "multi_witness_gain": 0.31835,
+          "cov_cancellation_gain": 3.18746,
+          "worst_challenger": 4,
+          "witness_supp_size": 3,
+          "witness_weights": {
+            "6": 0.5095,
+            "40": 0.312,
+            "44": 0.1785
+          },
+          "worst_challenger_pairwise": 4,
+          "challenger_switched": false,
+          "pairwise_worst_socp_val": 1.66828,
+          "pairwise_worst_socp_supp_size": 3,
+          "pairwise_worst_socp_weights": {
+            "6": 0.5095,
+            "40": 0.312,
+            "44": 0.1785
+          },
+          "max_supp_size_any_rival": 6,
+          "caratheodory_bound_d_plus_1": 10,
+          "max_duality_gap": 4.903038718362396e-07
+        },
+        "Growth_Shield_Path": {
+          "support_size": 18,
+          "n_rivals": 27,
+          "eff_rank_d": 9,
+          "regret_socp": 2.11373,
+          "regret_pairwise": 2.56097,
+          "regret_box_overlap": 7.94324,
+          "regret_box_no_overlap": 8.11645,
+          "regret_socp_robust": 2.11373,
+          "tightening_ratio_box_over_socp": 3.758,
+          "tightening_ratio_no_ov_over_socp": 3.84,
+          "multi_witness_gain": 0.44725,
+          "cov_cancellation_gain": 5.38227,
+          "worst_challenger": 4,
+          "witness_supp_size": 3,
+          "witness_weights": {
+            "24": 0.3206,
+            "40": 0.3296,
+            "43": 0.3498
+          },
+          "worst_challenger_pairwise": 4,
+          "challenger_switched": false,
+          "pairwise_worst_socp_val": 2.11373,
+          "pairwise_worst_socp_supp_size": 3,
+          "pairwise_worst_socp_weights": {
+            "24": 0.3206,
+            "40": 0.3296,
+            "43": 0.3498
+          },
+          "max_supp_size_any_rival": 4,
+          "caratheodory_bound_d_plus_1": 10,
+          "max_duality_gap": 8.047421822254819e-07
+        },
+        "Long_Capacity_Direct": {
+          "support_size": 12,
+          "n_rivals": 33,
+          "eff_rank_d": 9,
+          "regret_socp": 1.54464,
+          "regret_pairwise": 1.74123,
+          "regret_box_overlap": 9.60135,
+          "regret_box_no_overlap": 9.60135,
+          "regret_socp_robust": 1.54464,
+          "tightening_ratio_box_over_socp": 6.216,
+          "tightening_ratio_no_ov_over_socp": 6.216,
+          "multi_witness_gain": 0.19659,
+          "cov_cancellation_gain": 7.86012,
+          "worst_challenger": 4,
+          "witness_supp_size": 3,
+          "witness_weights": {
+            "13": 0.8014,
+            "15": 0.1315,
+            "29": 0.0671
+          },
+          "worst_challenger_pairwise": 3,
+          "challenger_switched": true,
+          "pairwise_worst_socp_val": 1.35528,
+          "pairwise_worst_socp_supp_size": 3,
+          "pairwise_worst_socp_weights": {
+            "13": 0.3966,
+            "28": 0.2771,
+            "29": 0.3263
+          },
+          "max_supp_size_any_rival": 8,
+          "caratheodory_bound_d_plus_1": 10,
+          "max_duality_gap": 7.635658187399308e-07
+        },
+        "FrontLoaded_PIT": {
+          "support_size": 10,
+          "n_rivals": 35,
+          "eff_rank_d": 9,
+          "regret_socp": 5.81435,
+          "regret_pairwise": 6.21686,
+          "regret_box_overlap": 9.60135,
+          "regret_box_no_overlap": 9.60135,
+          "regret_socp_robust": 5.81435,
+          "tightening_ratio_box_over_socp": 1.651,
+          "tightening_ratio_no_ov_over_socp": 1.651,
+          "multi_witness_gain": 0.40251,
+          "cov_cancellation_gain": 3.38449,
+          "worst_challenger": 24,
+          "witness_supp_size": 2,
+          "witness_weights": {
+            "7": 0.4072,
+            "14": 0.5928
+          },
+          "worst_challenger_pairwise": 24,
+          "challenger_switched": false,
+          "pairwise_worst_socp_val": 5.81435,
+          "pairwise_worst_socp_supp_size": 2,
+          "pairwise_worst_socp_weights": {
+            "7": 0.4072,
+            "14": 0.5928
+          },
+          "max_supp_size_any_rival": 4,
+          "caratheodory_bound_d_plus_1": 10,
+          "max_duality_gap": 4.576033449943395e-07
+        },
+        "FrontLoaded_Property": {
+          "support_size": 6,
+          "n_rivals": 39,
+          "eff_rank_d": 9,
+          "regret_socp": 5.36813,
+          "regret_pairwise": 5.36813,
+          "regret_box_overlap": 10.06556,
+          "regret_box_no_overlap": 10.06556,
+          "regret_socp_robust": 5.36813,
+          "tightening_ratio_box_over_socp": 1.875,
+          "tightening_ratio_no_ov_over_socp": 1.875,
+          "multi_witness_gain": 0.0,
+          "cov_cancellation_gain": 4.69743,
+          "worst_challenger": 32,
+          "witness_supp_size": 1,
+          "witness_weights": {
+            "6": 1.0
+          },
+          "worst_challenger_pairwise": 32,
+          "challenger_switched": false,
+          "pairwise_worst_socp_val": 5.36813,
+          "pairwise_worst_socp_supp_size": 1,
+          "pairwise_worst_socp_weights": {
+            "6": 1.0
+          },
+          "max_supp_size_any_rival": 4,
+          "caratheodory_bound_d_plus_1": 10,
+          "max_duality_gap": 1.7712886135612393e-07
+        },
+        "Broad_VAT_Path": {
+          "support_size": 10,
+          "n_rivals": 35,
+          "eff_rank_d": 9,
+          "regret_socp": 8.69563,
+          "regret_pairwise": 8.69563,
+          "regret_box_overlap": 10.90603,
+          "regret_box_no_overlap": 10.90603,
+          "regret_socp_robust": 8.69563,
+          "tightening_ratio_box_over_socp": 1.254,
+          "tightening_ratio_no_ov_over_socp": 1.254,
+          "multi_witness_gain": 0.0,
+          "cov_cancellation_gain": 2.21041,
+          "worst_challenger": 32,
+          "witness_supp_size": 1,
+          "witness_weights": {
+            "8": 1.0
+          },
+          "worst_challenger_pairwise": 32,
+          "challenger_switched": false,
+          "pairwise_worst_socp_val": 8.69563,
+          "pairwise_worst_socp_supp_size": 1,
+          "pairwise_worst_socp_weights": {
+            "8": 1.0
+          },
+          "max_supp_size_any_rival": 2,
+          "caratheodory_bound_d_plus_1": 10,
+          "max_duality_gap": 1.9687242058807897e-08
         }
       }
     },
     "dagcert_sequential_benchmark": {
       "status": "ok_upstream_dagcert",
-      "dagcert_parity_max_abs_diff": -1.0,
+      "dagcert_parity_max_abs_diff": 4.9e-06,
       "n_reps": 25,
       "eps_tol_pct_rev": 1.0,
       "obs_std": 1.8,
       "max_queries": 45,
-      "cd_joint_mean_queries": 2.76,
+      "cd_joint_mean_queries": 2.68,
       "cd_joint_cert_rate": 1.0,
-      "max_var_mean_queries": 3.16,
+      "max_var_mean_queries": 4.0,
       "max_var_cert_rate": 1.0,
       "uniform_mean_queries": 15.76,
       "uniform_cert_rate": 1.0,
-      "query_saving_vs_uniform_pct": 82.5,
-      "query_saving_vs_maxvar_pct": 12.7
+      "query_saving_vs_uniform_pct": 83.0,
+      "query_saving_vs_maxvar_pct": 33.0
     }
   },
   "simultaneous_oecd16_and_audit": {
@@ -2088,7 +2534,7 @@
         },
         "max_supp_size_any_rival": 3,
         "caratheodory_bound_d_plus_1": 5,
-        "max_duality_gap": 4.5789100122650694e-08
+        "max_duality_gap": 4.578910001162839e-08
       },
       "G7_major": {
         "support_size": 7,
@@ -2119,7 +2565,7 @@
         },
         "max_supp_size_any_rival": 3,
         "caratheodory_bound_d_plus_1": 5,
-        "max_duality_gap": 1.4150172145122042e-08
+        "max_duality_gap": 1.4150172755744705e-08
       },
       "Euro_area_9": {
         "support_size": 9,
@@ -2150,7 +2596,7 @@
         },
         "max_supp_size_any_rival": 3,
         "caratheodory_bound_d_plus_1": 5,
-        "max_duality_gap": 6.53853941962046e-08
+        "max_duality_gap": 2.535889165322658e-08
       },
       "Southern_Europe": {
         "support_size": 3,
@@ -2179,7 +2625,7 @@
         },
         "max_supp_size_any_rival": 2,
         "caratheodory_bound_d_plus_1": 5,
-        "max_duality_gap": 2.5083168875283945e-10
+        "max_duality_gap": 1.9850883159477917e-09
       },
       "Continental": {
         "support_size": 4,
@@ -2208,7 +2654,7 @@
         },
         "max_supp_size_any_rival": 2,
         "caratheodory_bound_d_plus_1": 5,
-        "max_duality_gap": 2.1014612938685673e-08
+        "max_duality_gap": 2.101461282766337e-08
       },
       "Nordic": {
         "support_size": 3,
@@ -2279,7 +2725,7 @@
           },
           "max_supp_size_any_rival": 5,
           "caratheodory_bound_d_plus_1": 17,
-          "max_duality_gap": 9.739563688881958e-08
+          "max_duality_gap": 9.739563555655195e-08
         },
         "G7_major": {
           "support_size": 7,
@@ -2318,7 +2764,7 @@
           },
           "max_supp_size_any_rival": 6,
           "caratheodory_bound_d_plus_1": 17,
-          "max_duality_gap": 3.878297127890562e-08
+          "max_duality_gap": 3.878297216708404e-08
         },
         "Euro_area_9": {
           "support_size": 9,
@@ -2351,7 +2797,7 @@
           },
           "max_supp_size_any_rival": 7,
           "caratheodory_bound_d_plus_1": 17,
-          "max_duality_gap": 3.2875486333239223e-08
+          "max_duality_gap": 3.287548722141764e-08
         },
         "Southern_Europe": {
           "support_size": 3,
@@ -2412,7 +2858,7 @@
           },
           "max_supp_size_any_rival": 4,
           "caratheodory_bound_d_plus_1": 17,
-          "max_duality_gap": 6.210843128684473e-08
+          "max_duality_gap": 6.210843039866631e-08
         },
         "Nordic": {
           "support_size": 3,
@@ -2445,7 +2891,7 @@
           },
           "max_supp_size_any_rival": 3,
           "caratheodory_bound_d_plus_1": 17,
-          "max_duality_gap": 3.1244137499442104e-08
+          "max_duality_gap": 3.1244138387620524e-08
         }
       },
       "full_chi2_16_80": {
@@ -2482,7 +2928,7 @@
           },
           "max_supp_size_any_rival": 5,
           "caratheodory_bound_d_plus_1": 17,
-          "max_duality_gap": 3.035280227159376e-08
+          "max_duality_gap": 3.0352802493638364e-08
         },
         "G7_major": {
           "support_size": 7,
@@ -2521,7 +2967,7 @@
           },
           "max_supp_size_any_rival": 6,
           "caratheodory_bound_d_plus_1": 17,
-          "max_duality_gap": 1.3081162975048244e-07
+          "max_duality_gap": 1.3081162886230402e-07
         },
         "Euro_area_9": {
           "support_size": 9,

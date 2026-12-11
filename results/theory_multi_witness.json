@@ -1,0 +1,96 @@
+{
+  "proposition_a_duality_and_quasiconvexity": {
+    "n_quasiconvexity_trials": 80,
+    "max_quasiconvexity_violation": -0.025956,
+    "quasiconvexity_verified": true,
+    "n_duality_instances": 15,
+    "max_kkt_duality_gap": 2.0668163372039583e-05,
+    "median_kkt_duality_gap": 4.081677916351056e-06,
+    "mean_fast_vs_conic_rel_diff": 0.01704
+  },
+  "proposition_b_hadamard_single_witness_inefficiency": {
+    "construction": "k_orthogonal_witnesses_vs_Hadamard_shared_probes",
+    "rows": [
+      {
+        "k_witnesses": 2,
+        "c_shared": 0.575,
+        "single_witness_elfving_hadamard_price": 1.0724,
+        "single_witness_hadamard_share_pct": 0.0,
+        "joint_mw_hadamard_share_pct": 100.0,
+        "radius_single_at_B100": 0.28284,
+        "radius_joint_at_B100": 0.21448,
+        "cost_ratio_single_over_joint_empirical": 1.7391,
+        "cost_ratio_single_over_joint_theory": 1.7391,
+        "B_single_req_v00625": 32.0,
+        "B_joint_req_v00625": 18.4
+      },
+      {
+        "k_witnesses": 4,
+        "c_shared": 0.2875,
+        "single_witness_elfving_hadamard_price": 1.0724,
+        "single_witness_hadamard_share_pct": 0.0,
+        "joint_mw_hadamard_share_pct": 100.0,
+        "radius_single_at_B100": 0.4,
+        "radius_joint_at_B100": 0.21448,
+        "cost_ratio_single_over_joint_empirical": 3.4783,
+        "cost_ratio_single_over_joint_theory": 3.4783,
+        "B_single_req_v00625": 64.0,
+        "B_joint_req_v00625": 18.4
+      },
+      {
+        "k_witnesses": 8,
+        "c_shared": 0.14375,
+        "single_witness_elfving_hadamard_price": 1.0724,
+        "single_witness_hadamard_share_pct": 0.0,
+        "joint_mw_hadamard_share_pct": 100.0,
+        "radius_single_at_B100": 0.56569,
+        "radius_joint_at_B100": 0.21448,
+        "cost_ratio_single_over_joint_empirical": 6.9565,
+        "cost_ratio_single_over_joint_theory": 6.9565,
+        "B_single_req_v00625": 128.0,
+        "B_joint_req_v00625": 18.4
+      },
+      {
+        "k_witnesses": 16,
+        "c_shared": 0.07187,
+        "single_witness_elfving_hadamard_price": 1.0724,
+        "single_witness_hadamard_share_pct": 0.0,
+        "joint_mw_hadamard_share_pct": 100.0,
+        "radius_single_at_B100": 0.8,
+        "radius_joint_at_B100": 0.21448,
+        "cost_ratio_single_over_joint_empirical": 13.913,
+        "cost_ratio_single_over_joint_theory": 13.913,
+        "B_single_req_v00625": 256.0,
+        "B_joint_req_v00625": 18.4
+      }
+    ],
+    "max_ratio_theory_vs_empirical_err": 0.0
+  },
+  "proposition_c_bias_floor_and_lower_bound": {
+    "proxies_only_uncertifiable": {
+      "certifiable": false,
+      "nu_dec_star": 0.4375,
+      "rho_bias_star": 3.125,
+      "min_true_gap": 0.14,
+      "t_star_mw": 0.0,
+      "lower_bound_cost": null,
+      "optimal_cost_shares": null
+    },
+    "with_unbiased_probes_certifiable": {
+      "certifiable": true,
+      "nu_dec_star": 0.0,
+      "rho_bias_star": 0.0,
+      "min_true_gap": 0.14,
+      "t_star_mw": 0.001224,
+      "kl_threshold_delta": 1.4271,
+      "lower_bound_cost": 1165.575,
+      "optimal_cost_shares": [
+        0.0002,
+        0.0002,
+        0.0002,
+        0.3998,
+        0.5997
+      ]
+    }
+  }
+}
