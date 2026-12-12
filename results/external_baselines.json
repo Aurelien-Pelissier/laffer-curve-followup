@@ -1,0 +1,306 @@
+{
+  "stopping_certificate": "anytime_sn (delta=0.10, exact bias-augmented rival SOCP)",
+  "suite_a_structured_140_worlds": {
+    "by_strategy": {
+      "equal": {
+        "n_worlds": 140,
+        "cert_rate": 0.5,
+        "false_cert_rate": 0.0,
+        "mean_cost": 417.87,
+        "se_cost": 22.45,
+        "mean_true_regret": 0.0119,
+        "mean_ms_per_step": 11.9
+      },
+      "max_var": {
+        "n_worlds": 140,
+        "cert_rate": 0.8857,
+        "false_cert_rate": 0.0,
+        "mean_cost": 332.57,
+        "se_cost": 19.45,
+        "mean_true_regret": 0.0025,
+        "mean_ms_per_step": 12.44
+      },
+      "g_optimal_design": {
+        "n_worlds": 140,
+        "cert_rate": 0.7286,
+        "false_cert_rate": 0.0,
+        "mean_cost": 351.54,
+        "se_cost": 25.31,
+        "mean_true_regret": 0.0084,
+        "mean_ms_per_step": 14.66
+      },
+      "xy_transductive_bai": {
+        "n_worlds": 140,
+        "cert_rate": 0.8143,
+        "false_cert_rate": 0.0,
+        "mean_cost": 308.42,
+        "se_cost": 24.72,
+        "mean_true_regret": 0.0052,
+        "mean_ms_per_step": 14.87
+      },
+      "track_and_stop": {
+        "n_worlds": 140,
+        "cert_rate": 0.6143,
+        "false_cert_rate": 0.0,
+        "mean_cost": 377.18,
+        "se_cost": 28.21,
+        "mean_true_regret": 0.0187,
+        "mean_ms_per_step": 13.88
+      },
+      "robust_pe_lin": {
+        "n_worlds": 140,
+        "cert_rate": 0.9643,
+        "false_cert_rate": 0.0,
+        "mean_cost": 236.97,
+        "se_cost": 17.47,
+        "mean_true_regret": 0.0034,
+        "mean_ms_per_step": 14.71
+      },
+      "single_witness": {
+        "n_worlds": 140,
+        "cert_rate": 0.8786,
+        "false_cert_rate": 0.0,
+        "mean_cost": 274.84,
+        "se_cost": 19.43,
+        "mean_true_regret": 0.0261,
+        "mean_ms_per_step": 17.7
+      },
+      "topk_witness": {
+        "n_worlds": 140,
+        "cert_rate": 0.9286,
+        "false_cert_rate": 0.0,
+        "mean_cost": 236.77,
+        "se_cost": 16.27,
+        "mean_true_regret": 0.0132,
+        "mean_ms_per_step": 22.05
+      },
+      "joint_multi_witness": {
+        "n_worlds": 140,
+        "cert_rate": 0.9357,
+        "false_cert_rate": 0.0,
+        "mean_cost": 240.83,
+        "se_cost": 15.4,
+        "mean_true_regret": 0.0112,
+        "mean_ms_per_step": 20.25
+      }
+    },
+    "paired_joint_mw": {
+      "vs_equal": {
+        "cost_saving_pct": 42.37,
+        "ci95_lo": 37.46,
+        "ci95_hi": 46.93,
+        "cert_gain_pp": 43.57,
+        "ci95_cert_lo": 35.0,
+        "ci95_cert_hi": 52.14
+      },
+      "vs_max_var": {
+        "cost_saving_pct": 27.59,
+        "ci95_lo": 21.45,
+        "ci95_hi": 33.27,
+        "cert_gain_pp": 5.0,
+        "ci95_cert_lo": -2.14,
+        "ci95_cert_hi": 12.14
+      },
+      "vs_g_optimal_design": {
+        "cost_saving_pct": 31.49,
+        "ci95_lo": 23.75,
+        "ci95_hi": 38.92,
+        "cert_gain_pp": 20.71,
+        "ci95_cert_lo": 12.14,
+        "ci95_cert_hi": 28.57
+      },
+      "vs_xy_transductive_bai": {
+        "cost_saving_pct": 21.92,
+        "ci95_lo": 13.46,
+        "ci95_hi": 28.87,
+        "cert_gain_pp": 12.14,
+        "ci95_cert_lo": 5.0,
+        "ci95_cert_hi": 19.29
+      },
+      "vs_track_and_stop": {
+        "cost_saving_pct": 36.15,
+        "ci95_lo": 29.63,
+        "ci95_hi": 42.37,
+        "cert_gain_pp": 32.14,
+        "ci95_cert_lo": 23.57,
+        "ci95_cert_hi": 40.71
+      },
+      "vs_robust_pe_lin": {
+        "cost_saving_pct": -1.63,
+        "ci95_lo": -11.23,
+        "ci95_hi": 6.19,
+        "cert_gain_pp": -2.86,
+        "ci95_cert_lo": -7.86,
+        "ci95_cert_hi": 2.14
+      },
+      "vs_single_witness": {
+        "cost_saving_pct": 12.38,
+        "ci95_lo": 4.43,
+        "ci95_hi": 20.44,
+        "cert_gain_pp": 5.71,
+        "ci95_cert_lo": 0.7,
+        "ci95_cert_hi": 11.43
+      },
+      "vs_topk_witness": {
+        "cost_saving_pct": -1.72,
+        "ci95_lo": -9.42,
+        "ci95_hi": 5.37,
+        "cert_gain_pp": 0.71,
+        "ci95_cert_lo": -3.57,
+        "ci95_cert_hi": 5.0
+      }
+    }
+  },
+  "suite_b_independent_geometry_120_worlds": {
+    "by_strategy": {
+      "equal": {
+        "n_worlds": 120,
+        "cert_rate": 0.0583,
+        "false_cert_rate": 0.0,
+        "mean_cost": 586.37,
+        "se_cost": 8.17,
+        "mean_true_regret": 0.0198,
+        "mean_ms_per_step": 16.22
+      },
+      "max_var": {
+        "n_worlds": 120,
+        "cert_rate": 0.1083,
+        "false_cert_rate": 0.0,
+        "mean_cost": 578.45,
+        "se_cost": 8.57,
+        "mean_true_regret": 0.0155,
+        "mean_ms_per_step": 17.44
+      },
+      "g_optimal_design": {
+        "n_worlds": 120,
+        "cert_rate": 0.1,
+        "false_cert_rate": 0.0,
+        "mean_cost": 570.09,
+        "se_cost": 10.03,
+        "mean_true_regret": 0.0142,
+        "mean_ms_per_step": 18.97
+      },
+      "xy_transductive_bai": {
+        "n_worlds": 120,
+        "cert_rate": 0.15,
+        "false_cert_rate": 0.0,
+        "mean_cost": 566.72,
+        "se_cost": 10.04,
+        "mean_true_regret": 0.0171,
+        "mean_ms_per_step": 19.08
+      },
+      "track_and_stop": {
+        "n_worlds": 120,
+        "cert_rate": 0.1583,
+        "false_cert_rate": 0.0,
+        "mean_cost": 562.15,
+        "se_cost": 10.5,
+        "mean_true_regret": 0.0139,
+        "mean_ms_per_step": 18.46
+      },
+      "robust_pe_lin": {
+        "n_worlds": 120,
+        "cert_rate": 0.3083,
+        "false_cert_rate": 0.0,
+        "mean_cost": 538.91,
+        "se_cost": 11.95,
+        "mean_true_regret": 0.0029,
+        "mean_ms_per_step": 18.95
+      },
+      "single_witness": {
+        "n_worlds": 120,
+        "cert_rate": 0.4417,
+        "false_cert_rate": 0.0,
+        "mean_cost": 498.01,
+        "se_cost": 13.78,
+        "mean_true_regret": 0.0388,
+        "mean_ms_per_step": 21.33
+      },
+      "topk_witness": {
+        "n_worlds": 120,
+        "cert_rate": 0.375,
+        "false_cert_rate": 0.0,
+        "mean_cost": 517.52,
+        "se_cost": 13.49,
+        "mean_true_regret": 0.0343,
+        "mean_ms_per_step": 23.18
+      },
+      "joint_multi_witness": {
+        "n_worlds": 120,
+        "cert_rate": 0.3917,
+        "false_cert_rate": 0.0,
+        "mean_cost": 512.77,
+        "se_cost": 12.68,
+        "mean_true_regret": 0.0217,
+        "mean_ms_per_step": 23.52
+      }
+    },
+    "paired_joint_mw": {
+      "vs_equal": {
+        "cost_saving_pct": 12.55,
+        "ci95_lo": 9.09,
+        "ci95_hi": 16.27,
+        "cert_gain_pp": 33.33,
+        "ci95_cert_lo": 25.0,
+        "ci95_cert_hi": 41.67
+      },
+      "vs_max_var": {
+        "cost_saving_pct": 11.35,
+        "ci95_lo": 8.09,
+        "ci95_hi": 14.96,
+        "cert_gain_pp": 28.33,
+        "ci95_cert_lo": 20.0,
+        "ci95_cert_hi": 36.67
+      },
+      "vs_g_optimal_design": {
+        "cost_saving_pct": 10.05,
+        "ci95_lo": 6.62,
+        "ci95_hi": 13.98,
+        "cert_gain_pp": 29.17,
+        "ci95_cert_lo": 20.83,
+        "ci95_cert_hi": 38.33
+      },
+      "vs_xy_transductive_bai": {
+        "cost_saving_pct": 9.52,
+        "ci95_lo": 6.28,
+        "ci95_hi": 13.21,
+        "cert_gain_pp": 24.17,
+        "ci95_cert_lo": 15.83,
+        "ci95_cert_hi": 33.33
+      },
+      "vs_track_and_stop": {
+        "cost_saving_pct": 8.78,
+        "ci95_lo": 5.49,
+        "ci95_hi": 12.24,
+        "cert_gain_pp": 23.33,
+        "ci95_cert_lo": 15.0,
+        "ci95_cert_hi": 32.5
+      },
+      "vs_robust_pe_lin": {
+        "cost_saving_pct": 4.85,
+        "ci95_lo": 1.53,
+        "ci95_hi": 8.18,
+        "cert_gain_pp": 8.33,
+        "ci95_cert_lo": 0.83,
+        "ci95_cert_hi": 15.0
+      },
+      "vs_single_witness": {
+        "cost_saving_pct": -2.97,
+        "ci95_lo": -6.39,
+        "ci95_hi": 0.3,
+        "cert_gain_pp": -5.0,
+        "ci95_cert_lo": -13.33,
+        "ci95_cert_hi": 3.33
+      },
+      "vs_topk_witness": {
+        "cost_saving_pct": 0.92,
+        "ci95_lo": -2.02,
+        "ci95_hi": 3.96,
+        "cert_gain_pp": 1.67,
+        "ci95_cert_lo": -4.17,
+        "ci95_cert_hi": 7.5
+      }
+    }
+  },
+  "total_runtime_s": 221.26
+}

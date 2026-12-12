@@ -322,6 +322,84 @@ def test_archival_replay_finite_population_identity() -> None:
     assert afg["by_strategy"]["joint_multi_witness"]["false_cert_rate"] == 0.0
 
 
+def test_exact_bias_augmented_screening_and_kelley_lb() -> None:
+    """Verify lossless bias-augmented rival screening (0 error vs brute-force) and
+    exact-alternative Kelley information lower bound (T*_LB <= T*_UB and valid LB).
+    """
+    from fiscal_nonmarkov.adaptive_certification import (
+        certify_dag_exact_bias_augmented,
+        compute_certified_information_lower_bound,
+    )
+
+    rng = np.random.default_rng(2026)
+    p, M, E = 5, 22, 9
+    U = rng.normal(scale=0.6, size=(M, p))
+    mu = rng.normal(scale=0.4, size=p)
+    L = rng.normal(scale=0.25, size=(p, p))
+    B_s = rng.normal(scale=0.12, size=(p, E))
+    B_s[:, :p] = 0.0
+    sups = {f"R{r}": sorted(rng.choice(M, size=5, replace=False).tolist()) for r in range(4)}
+    c_scr = certify_dag_exact_bias_augmented(mu, L, B_s, U, sups, 2.0, eps_cert=0.10, top_k=5, use_screening=True)
+    c_all = certify_dag_exact_bias_augmented(mu, L, B_s, U, sups, 2.0, eps_cert=0.10, top_k=5, use_screening=False)
+    for rnm in sups:
+        assert abs(c_scr["regrets_rob"][rnm] - c_all["regrets_rob"][rnm]) < 1e-6
+
+    # Exact Kelley lower bound over overlapping Alt_eps(a*)
+    theta_true = np.array([1.2, 0.5, -0.4, 0.3, -0.2])
+    vals = {a: float(np.max((U @ theta_true)[S])) for a, S in sups.items()}
+    best_a = max(vals.keys(), key=lambda a: vals[a])
+    Phi = np.vstack([np.eye(p), rng.normal(scale=0.5, size=(E - p, p))])
+    lb = compute_certified_information_lower_bound(
+        Phi, np.full(E, 0.4), np.concatenate([np.full(p, 5.0), np.full(E - p, 1.5)]),
+        np.concatenate([np.zeros(p), np.full(E - p, 0.15)]),
+        U, sups, theta_true, a_star=best_a, eps_cert=0.05, delta=0.10,
+    )
+    if lb["certifiable"] and not lb.get("zero_sample_dominated", False):
+        assert lb["t_star_lb"] <= lb["t_star_ub"] + 1e-6
+        assert lb["certified_lb_cost"] > 0.0
+
+
+def test_global_certified_mw_solver_bracket_soundness() -> None:
+    """Verify globally bracketed Fenchel cutting-plane solver satisfies t_LB <= t_UB
+    with relative bracket gap <= 0.5% on a biased multi-witness instance.
+    """
+    from fiscal_nonmarkov.global_mw_solver import solve_global_certified_multi_witness
+
+    rng = np.random.default_rng(77)
+    p, k = 4, 4
+    Phi = np.vstack([np.eye(p), rng.normal(scale=0.7, size=(4, p))])
+    G = rng.normal(size=(k, p))
+    E = Phi.shape[0]
+    sol = solve_global_certified_multi_witness(
+        Phi, G, np.full(E, 0.5),
+        np.concatenate([np.full(p, 8.0), np.full(4, 2.0)]),
+        np.concatenate([np.zeros(p), np.full(4, 0.15)]),
+        budget_increment=35.0, n_existing=np.full(E, 0.2), beta=2.0, rel_tol=2e-3,
+    )
+    assert sol["t_lb_certified"] <= sol["t_ub_certified"] + 1e-6
+    assert sol["global_rel_gap"] <= 0.005
+
+
+def test_new_experimental_json_guarantees() -> None:
+    """Verify key scientific invariants across the new NCS validation archives."""
+    p_ac = Path(RESULTS_DIR) / "adaptive_certification.json"
+    if p_ac.exists():
+        d_ac = json.loads(p_ac.read_text())
+        assert d_ac["bias_augmented_screening_verification"]["exact_zero_error_verified"] is True
+        for tag, row in d_ac["adversarial_optional_stopping_coverage_audit"].items():
+            assert row["anytime_sn_bayes_miscov"] <= row["nominal_delta"] + 0.015
+            assert row["anytime_sn_freq_miscov"] <= row["nominal_delta"] + 0.015
+            assert row["simultaneous_union_miscov"] <= row["nominal_delta"] + 0.015
+
+    p_br = Path(RESULTS_DIR) / "blind_archival_replay.json"
+    if p_br.exists():
+        d_br = json.loads(p_br.read_text())
+        proto = d_br["anti_leakage_protocol"]
+        assert proto["raw_label_reestimation"] is True
+        assert proto["full_archive_cov_used_in_loop"] is False
+        assert proto["reference_used_in_stopping_threshold"] is False
+
+
 @pytest.mark.parametrize(
     "fname",
     [
@@ -337,6 +415,13 @@ def test_archival_replay_finite_population_identity() -> None:
         "archival_replay.json",
         "closed_loop_benchmark.json",
         "scalability_benchmark.json",
+        "adaptive_certification.json",
+        "blind_archival_replay.json",
+        "geometry_phase_diagram.json",
+        "global_mw_solver.json",
+        "empirical_108d_acquisition.json",
+        "external_baselines.json",
+        "factorial_ablation.json",
     ],
 )
 def test_saved_result_jsons_finite_and_nonempty(fname: str) -> None:

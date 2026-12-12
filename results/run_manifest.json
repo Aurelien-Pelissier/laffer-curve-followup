@@ -1,7 +1,10 @@
 {
-  "generated_at_utc": "2026-12-11T07:49:26Z",
-  "n_archives_locked": 12,
-  "status": "all_12_archives_finite_and_verified",
+  "generated_at_utc": "2026-12-12T03:55:33Z",
+  "last_run_seconds": 56.78,
+  "last_run_timings_seconds": {
+    "empirical_108d_acquisition.json": 56.78
+  },
+  "status": "all_finite_verified",
   "files": {
     "pillar1_ppi_design.json": {
       "bytes": 144677,
@@ -44,12 +47,40 @@
       "sha256": "26a9e101d789d649d79460827ac58e29aa0899724ed38f91220b2d893a91a00a"
     },
     "closed_loop_benchmark.json": {
-      "bytes": 217462,
-      "sha256": "84c4652b0a9b5a779ea1c6c1c7231bb58132f662300a41fe047299ad47ce8b43"
+      "bytes": 217475,
+      "sha256": "f6f4dc83dde8acab92179bd035be66ca26b4f2d1f6bcb51fa59291387dc102f9"
     },
     "scalability_benchmark.json": {
       "bytes": 9364,
       "sha256": "a2b09306432f3e3a369ad17237e91a7f88026ba6fb77a76ed5e9777dcaa41ba9"
+    },
+    "adaptive_certification.json": {
+      "bytes": 35889,
+      "sha256": "ec1a8a85e3bce6cd345dbf2abba46497af5c74e9910a8c36eedc07fc3addd887"
+    },
+    "blind_archival_replay.json": {
+      "bytes": 28630,
+      "sha256": "b448e7f81bdd37dc08f89654f4efde93b0effafdbe03bbe7560293bfc93c3449"
+    },
+    "geometry_phase_diagram.json": {
+      "bytes": 24601,
+      "sha256": "44cb746c0453b1a60e8d6459dc7301235143e3374784b4c4d4bda5c1238ca2c0"
+    },
+    "global_mw_solver.json": {
+      "bytes": 5367,
+      "sha256": "333d268ed3018b327be4f16590d4ec3b59b03d87eda516b33d7b7e22b5858d18"
+    },
+    "empirical_108d_acquisition.json": {
+      "bytes": 7189,
+      "sha256": "aef56bd09436e2f1b8dceca4336762e3452d17e1f5367ac3bfe98e632e1f8764"
+    },
+    "external_baselines.json": {
+      "bytes": 8117,
+      "sha256": "85f8376c58c3f6dddfd4f0074d6bb14a2253c92b846bf1e760ec066699a45618"
+    },
+    "factorial_ablation.json": {
+      "bytes": 4768,
+      "sha256": "e491fd530324b38828a2cd779a752fb858baab5e9939939891d92dd0cc187c04"
     }
   }
 }

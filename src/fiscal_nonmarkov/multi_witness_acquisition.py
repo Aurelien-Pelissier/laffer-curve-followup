@@ -956,98 +956,64 @@ def select_next_probe_same_menu(
         return chosen, {"scores": scores.tolist(), "elapsed_ms": 1000.0 * (time.perf_counter() - t0)}
 
     if strategy in ("joint_multi_witness", "joint_multi_witness_unweighted"):
-        # Proposed central method: Online Proximity-Weighted Joint Multi-Witness Optimal Design
-        # (Proposition A). Solves the smooth multi-step Bayesian-posterior joint allocation over
-        # currently violating rivals V_t:
-        #     min_{x >= 0, c^T x <= B_plan} (1/2) sum_{j in V_t} [ omega_j * R_j(n_t + x) ]^2,
-        # where omega_j = 1 / max(Delta_hat_j + eps_cert, 0.35 * R_j(t)) weights each witness by
-        # its proximity to the certification threshold (ablation sets omega_j = 1), and the
-        # saturated precision p_e(n_e + x_e) = [sig_e^2/(n_e + x_e) + (zeta_e/beta)^2]^{-1}
-        # rigorously respects probe bias ceilings without linear extrapolation error.
-        # The Cesaro-averaged KKT dual weights alpha_bar over the Frank-Wolfe trajectory drive
-        # exact nonlinear 1-step Danskin selection: argmax_e (alpha_bar^T Delta_R_e) / c_e.
-        if k_act == 1:
-            chosen = int(np.argmax(drop_mat[0] / c))
+        # Proposed central method: Bias-Aware Smooth Log-Sum-Exp Minimax Multi-Witness
+        # Acquisition. Directly minimizes the smooth minimax certification violation over
+        # ALL active near-binding rivals A_t = {j : D_j > eps_cert - 0.08}:
+        #     F_tau(n) = (1 / tau) * log( sum_{j in A_t} exp( tau * [mean_j + R_j(n) - eps_cert] ) ),
+        # where R_j(n) = radius * sd_j(n) + ||diag(zeta) H(n)^T g_j||_1 is the exact
+        # bias-aware contrast risk, and tau = c_tau / mean(R_j(n_t)) adapts seamlessly to
+        # ANY certification radius (posterior_approx, simultaneous_union, or anytime_sn).
+        # Properties:
+        #   - When k_act == 1 or 1 rival strictly dominates, reduces smoothly to single_witness.
+        #   - When k rivals co-bind, evaluates exact nonlinear 1-step decrease (F_tau(n_t) - F_tau(n_t + e_e)) / c_e,
+        #     strictly preferring shared probes that lower ALL co-binding rivals jointly while
+        #     immediately rejecting biased proxies that increase propagated bias R_j!
+        #   - Ablation ``joint_multi_witness_unweighted`` ignores rival means (proximity to eps_cert),
+        #     applying smooth minimax purely over contrast radii R_j(n).
+        near_bind = [w for w in witnesses if w["D_socp_plus_bias"] > eps_cert - 0.08]
+        w_lse = (near_bind if near_bind else witnesses[:1])[:top_k]
+        k_lse = len(w_lse)
+        G_lse = np.vstack([w["g_param"] for w in w_lse])
+        means_lse = np.array([w["mean_diff"] for w in w_lse], dtype=float)
+        has_bias = float(np.max(z)) > 1e-12
+
+        r0_lse = np.array([_contrast_risk_now(G_lse[j]) for j in range(k_lse)], dtype=float)
+        rn_lse = np.zeros((k_lse, E), dtype=float)
+        for j in range(k_lse):
+            for e in range(E):
+                rn_lse[j, e] = _one_step_contrast_risk(G_lse[j], e)
+
+        if k_lse == 1:
+            scores = (r0_lse[0] - rn_lse[0]) / c
+            chosen = int(np.argmax(scores))
             return chosen, {
                 "dual_alpha": [1.0],
+                "scores": scores.tolist(),
                 "n_active_witnesses": 1,
                 "elapsed_ms": 1000.0 * (time.perf_counter() - t0),
             }
 
-        has_bias = float(np.max(z)) > 1e-12
-        z2_b2 = (z / max(state.beta, 1.0)) ** 2
         use_prox = (strategy == "joint_multi_witness") and use_proximity_weights
+        V0 = (means_lse + r0_lse - eps_cert) if use_prox else r0_lse
+        scale = max(float(np.mean(r0_lse)), 0.15)
+        tau = (0.85 if use_prox else 0.45) / scale
+        m0 = float(np.max(V0))
+        w_exp0 = np.exp(np.clip(tau * (V0 - m0), -40.0, 0.0))
+        dual_a = w_exp0 / max(float(np.sum(w_exp0)), 1e-12)
+        F0 = m0 + float(np.log(float(np.sum(w_exp0)))) / tau
 
-        omega = np.ones(k_act, dtype=float)
-        if use_prox:
-            for j in range(k_act):
-                v_j = max(w_use[j]["D_socp_plus_bias"] - eps_cert, 1e-4)
-                tau_j = max(r_now[j] - v_j, 0.35 * max(r_now[j], 1e-6))
-                omega[j] = 1.0 / tau_j
-            omega /= max(float(np.mean(omega)), 1e-12)
+        scores = np.zeros(E, dtype=float)
+        for e in range(E):
+            Vn = (means_lse + rn_lse[:, e] - eps_cert) if use_prox else rn_lse[:, e]
+            mn = float(np.max(Vn))
+            Fn = mn + float(np.log(float(np.sum(np.exp(np.clip(tau * (Vn - mn), -40.0, 0.0)))))) / tau
+            scores[e] = (F0 - Fn) / c[e]
 
-        B_plan = float(lookahead_budget) if lookahead_budget is not None else float(5.0 * np.mean(c))
-        q = np.full(E, 1.0 / E, dtype=float)
-        n0 = state.counts.copy()
-        alpha_sum = np.zeros(k_act, dtype=float)
-        n_acc = 0
-
-        for it in range(25):
-            x_plan = (B_plan * q) / c
-            n_tot = n0 + x_plan
-            active = n_tot > 1e-12
-            pe = np.zeros(E, dtype=float)
-            dpe_dx = np.zeros(E, dtype=float)
-            if np.any(active):
-                denom = state.sig2[active] / n_tot[active] + z2_b2[active]
-                pe[active] = 1.0 / np.maximum(denom, 1e-12)
-                dpe_dx[active] = (state.sig2[active] / (n_tot[active] ** 2)) / np.maximum(denom ** 2, 1e-18)
-
-            prec = state.prior_prec + (Phi.T * pe[None, :]) @ Phi
-            Sig_p = linalg.inv(prec + 1e-12 * np.eye(state.p))
-            GS = G_mat @ Sig_p
-            sds_j = np.sqrt(np.maximum(np.sum(GS * G_mat, axis=1), 1e-12))
-            if has_bias:
-                A_mat = Sig_p @ (Phi.T * pe[None, :])
-                bias_j = np.abs(G_mat @ A_mat) @ z
-            else:
-                bias_j = np.zeros(k_act, dtype=float)
-
-            wr_j = omega * (radius * sds_j + bias_j)
-            raw_a = omega * wr_j
-            alpha = raw_a / max(float(np.sum(raw_a)), 1e-12)
-            if it >= 5:
-                alpha_sum += alpha
-                n_acc += 1
-
-            proj2 = (GS @ Phi.T) ** 2
-            w_j = alpha * (0.5 * radius / sds_j)
-            grad_q = -(B_plan / c) * dpe_dx * (w_j @ proj2)
-            if has_bias:
-                for e in np.where(z > 1e-12)[0]:
-                    if dpe_dx[e] > 1e-12:
-                        s_phi = Sig_p @ Phi[e]
-                        dp_s = 0.05 * (B_plan / c[e]) * dpe_dx[e]
-                        Sig_b = Sig_p - (dp_s / max(1.0 + dp_s * float(Phi[e] @ s_phi), 1e-12)) * np.outer(s_phi, s_phi)
-                        pe_b = pe.copy()
-                        pe_b[e] += dp_s
-                        A_b = Sig_b @ (Phi.T * pe_b[None, :])
-                        db = (np.abs(G_mat @ A_b) @ z) - bias_j
-                        grad_q[e] += float(np.dot(alpha, db)) / 0.05
-
-            e_fw = int(np.argmin(grad_q))
-            step_sz = 2.0 / (it + 3.0)
-            q *= (1.0 - step_sz)
-            q[e_fw] += step_sz
-
-        dual_a = alpha_sum / max(n_acc, 1)
-        dual_a /= max(float(np.sum(dual_a)), 1e-12)
-        scores = (dual_a @ drop_mat) / c
         chosen = int(np.argmax(scores))
         return chosen, {
             "dual_alpha": dual_a.tolist(),
             "scores": scores.tolist(),
-            "n_active_witnesses": k_act,
+            "n_active_witnesses": k_lse,
             "elapsed_ms": 1000.0 * (time.perf_counter() - t0),
         }
 

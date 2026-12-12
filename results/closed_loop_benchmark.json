@@ -27,7 +27,7 @@
       0.9,
       1.0
     ],
-    "total_runtime_s": 761.01
+    "total_runtime_s": 516.47
   },
   "development_240_worlds": {
     "by_strategy": {
@@ -39,7 +39,7 @@
         "se_cost": 4.39,
         "mean_cost_frac_of_cap": 0.5328,
         "mean_true_regret": 0.0104,
-        "mean_ms_per_step": 56.71,
+        "mean_ms_per_step": 26.26,
         "median_cost_over_lb": 4.73,
         "regret_curve": [
           0.0773,
@@ -68,7 +68,7 @@
         "se_cost": 5.41,
         "mean_cost_frac_of_cap": 0.582,
         "mean_true_regret": 0.0075,
-        "mean_ms_per_step": 64.35,
+        "mean_ms_per_step": 31.0,
         "median_cost_over_lb": 5.92,
         "regret_curve": [
           0.1049,
@@ -97,7 +97,7 @@
         "se_cost": 5.91,
         "mean_cost_frac_of_cap": 0.5648,
         "mean_true_regret": 0.0032,
-        "mean_ms_per_step": 76.55,
+        "mean_ms_per_step": 35.36,
         "median_cost_over_lb": 5.83,
         "regret_curve": [
           0.1005,
@@ -126,7 +126,7 @@
         "se_cost": 5.4,
         "mean_cost_frac_of_cap": 0.5175,
         "mean_true_regret": 0.0186,
-        "mean_ms_per_step": 155.54,
+        "mean_ms_per_step": 74.05,
         "median_cost_over_lb": 5.84,
         "regret_curve": [
           0.1374,
@@ -155,7 +155,7 @@
         "se_cost": 4.68,
         "mean_cost_frac_of_cap": 0.473,
         "mean_true_regret": 0.0068,
-        "mean_ms_per_step": 137.93,
+        "mean_ms_per_step": 66.93,
         "median_cost_over_lb": 5.06,
         "regret_curve": [
           0.1214,
@@ -178,111 +178,111 @@
       },
       "joint_multi_witness": {
         "n_worlds": 240,
-        "cert_rate": 0.9208,
+        "cert_rate": 0.9083,
         "false_cert_rate": 0.0,
-        "mean_cost": 93.28,
-        "se_cost": 4.56,
-        "mean_cost_frac_of_cap": 0.4776,
-        "mean_true_regret": 0.0092,
-        "mean_ms_per_step": 140.76,
-        "median_cost_over_lb": 4.78,
+        "mean_cost": 92.27,
+        "se_cost": 4.65,
+        "mean_cost_frac_of_cap": 0.4671,
+        "mean_true_regret": 0.0083,
+        "mean_ms_per_step": 67.92,
+        "median_cost_over_lb": 4.57,
         "regret_curve": [
-          0.1075,
-          0.04,
-          0.0244,
-          0.0167,
-          0.0137,
-          0.0104,
-          0.0092
+          0.1133,
+          0.0443,
+          0.0225,
+          0.0142,
+          0.0097,
+          0.0083,
+          0.0083
         ],
         "cert_curve": [
-          0.0458,
-          0.3708,
-          0.6333,
-          0.7958,
-          0.8625,
-          0.9125,
-          0.9208
+          0.0708,
+          0.3583,
+          0.6667,
+          0.8083,
+          0.8792,
+          0.9042,
+          0.9083
         ]
       },
       "joint_multi_witness_unweighted": {
         "n_worlds": 240,
-        "cert_rate": 0.9042,
+        "cert_rate": 0.9125,
         "false_cert_rate": 0.0,
-        "mean_cost": 95.94,
-        "se_cost": 4.89,
-        "mean_cost_frac_of_cap": 0.4786,
-        "mean_true_regret": 0.0101,
-        "mean_ms_per_step": 145.35,
-        "median_cost_over_lb": 5.81,
+        "mean_cost": 95.54,
+        "se_cost": 5.0,
+        "mean_cost_frac_of_cap": 0.4743,
+        "mean_true_regret": 0.0067,
+        "mean_ms_per_step": 66.18,
+        "median_cost_over_lb": 4.86,
         "regret_curve": [
-          0.1176,
-          0.05,
-          0.026,
-          0.0165,
+          0.1199,
+          0.0437,
+          0.0211,
           0.0126,
-          0.0116,
-          0.0101
+          0.0086,
+          0.0075,
+          0.0067
         ],
         "cert_curve": [
-          0.0583,
-          0.3333,
-          0.6833,
-          0.8042,
-          0.8583,
-          0.8875,
-          0.9042
+          0.0625,
+          0.3792,
+          0.6458,
+          0.8,
+          0.8542,
+          0.9,
+          0.9125
         ]
       }
     },
     "paired_joint_mw": {
       "vs_equal": {
-        "cost_saving_pct": 8.36,
-        "ci95_cost_saving_lo": 0.56,
-        "ci95_cost_saving_hi": 15.66,
-        "cert_rate_gain_pp": 13.75,
-        "ci95_cert_gain_lo_pp": 7.92,
-        "ci95_cert_gain_hi_pp": 19.58
+        "cost_saving_pct": 9.35,
+        "ci95_cost_saving_lo": 1.41,
+        "ci95_cost_saving_hi": 16.29,
+        "cert_rate_gain_pp": 12.5,
+        "ci95_cert_gain_lo_pp": 5.83,
+        "ci95_cert_gain_hi_pp": 18.75
       },
       "vs_max_var": {
-        "cost_saving_pct": 20.01,
-        "ci95_cost_saving_lo": 13.15,
-        "ci95_cost_saving_hi": 26.26,
-        "cert_rate_gain_pp": 5.83,
-        "ci95_cert_gain_lo_pp": 0.42,
-        "ci95_cert_gain_hi_pp": 11.25
+        "cost_saving_pct": 20.88,
+        "ci95_cost_saving_lo": 14.66,
+        "ci95_cost_saving_hi": 26.23,
+        "cert_rate_gain_pp": 4.58,
+        "ci95_cert_gain_lo_pp": -1.25,
+        "ci95_cert_gain_hi_pp": 10.0
       },
       "vs_outcome_directed": {
-        "cost_saving_pct": 20.76,
-        "ci95_cost_saving_lo": 13.28,
-        "ci95_cost_saving_hi": 27.3,
-        "cert_rate_gain_pp": 5.0,
-        "ci95_cert_gain_lo_pp": -0.42,
-        "ci95_cert_gain_hi_pp": 10.83
+        "cost_saving_pct": 21.62,
+        "ci95_cost_saving_lo": 14.58,
+        "ci95_cost_saving_hi": 27.75,
+        "cert_rate_gain_pp": 3.75,
+        "ci95_cert_gain_lo_pp": -1.67,
+        "ci95_cert_gain_hi_pp": 9.17
       },
       "vs_single_witness": {
-        "cost_saving_pct": 10.65,
-        "ci95_cost_saving_lo": 1.73,
-        "ci95_cost_saving_hi": 18.47,
-        "cert_rate_gain_pp": 6.25,
-        "ci95_cert_gain_lo_pp": 1.25,
-        "ci95_cert_gain_hi_pp": 11.67
+        "cost_saving_pct": 11.62,
+        "ci95_cost_saving_lo": 4.65,
+        "ci95_cost_saving_hi": 17.95,
+        "cert_rate_gain_pp": 5.0,
+        "ci95_cert_gain_lo_pp": 0.42,
+        "ci95_cert_gain_hi_pp": 9.58
       },
       "vs_topk_witness": {
-        "cost_saving_pct": 0.92,
-        "ci95_cost_saving_lo": -6.35,
-        "ci95_cost_saving_hi": 7.91,
-        "cert_rate_gain_pp": -0.83,
-        "ci95_cert_gain_lo_pp": -4.58,
-        "ci95_cert_gain_hi_pp": 2.92
+        "cost_saving_pct": 2.0,
+        "ci95_cost_saving_lo": -4.78,
+        "ci95_cost_saving_hi": 8.14,
+        "cert_rate_gain_pp": -2.08,
+        "ci95_cert_gain_lo_pp": -5.42,
+        "ci95_cert_gain_hi_pp": 1.25
       },
       "vs_joint_multi_witness_unweighted": {
-        "cost_saving_pct": 2.78,
-        "ci95_cost_saving_lo": -5.73,
-        "ci95_cost_saving_hi": 10.03,
-        "cert_rate_gain_pp": 1.67,
-        "ci95_cert_gain_lo_pp": -2.5,
-        "ci95_cert_gain_hi_pp": 6.25
+        "cost_saving_pct": 3.42,
+        "ci95_cost_saving_lo": -3.41,
+        "ci95_cost_saving_hi": 9.34,
+        "cert_rate_gain_pp": -0.42,
+        "ci95_cert_gain_lo_pp": -4.17,
+        "ci95_cert_gain_hi_pp": 3.33
       }
     }
   },
@@ -296,7 +296,7 @@
         "se_cost": 3.12,
         "mean_cost_frac_of_cap": 0.6761,
         "mean_true_regret": 0.0099,
-        "mean_ms_per_step": 37.73,
+        "mean_ms_per_step": 20.9,
         "median_cost_over_lb": 5.36,
         "regret_curve": [
           0.1015,
@@ -325,7 +325,7 @@
         "se_cost": 2.86,
         "mean_cost_frac_of_cap": 0.6339,
         "mean_true_regret": 0.0075,
-        "mean_ms_per_step": 46.79,
+        "mean_ms_per_step": 27.9,
         "median_cost_over_lb": 6.27,
         "regret_curve": [
           0.1229,
@@ -354,7 +354,7 @@
         "se_cost": 3.9,
         "mean_cost_frac_of_cap": 0.6325,
         "mean_true_regret": 0.0049,
-        "mean_ms_per_step": 52.92,
+        "mean_ms_per_step": 31.96,
         "median_cost_over_lb": 5.07,
         "regret_curve": [
           0.1235,
@@ -383,7 +383,7 @@
         "se_cost": 4.48,
         "mean_cost_frac_of_cap": 0.5764,
         "mean_true_regret": 0.0144,
-        "mean_ms_per_step": 105.33,
+        "mean_ms_per_step": 64.38,
         "median_cost_over_lb": 4.76,
         "regret_curve": [
           0.1391,
@@ -412,7 +412,7 @@
         "se_cost": 3.76,
         "mean_cost_frac_of_cap": 0.5082,
         "mean_true_regret": 0.0079,
-        "mean_ms_per_step": 95.61,
+        "mean_ms_per_step": 59.75,
         "median_cost_over_lb": 4.05,
         "regret_curve": [
           0.1218,
@@ -435,74 +435,74 @@
       },
       "joint_multi_witness": {
         "n_worlds": 420,
-        "cert_rate": 0.9238,
+        "cert_rate": 0.9167,
         "false_cert_rate": 0.0,
-        "mean_cost": 92.38,
-        "se_cost": 3.6,
-        "mean_cost_frac_of_cap": 0.5072,
-        "mean_true_regret": 0.0091,
-        "mean_ms_per_step": 104.19,
-        "median_cost_over_lb": 4.4,
+        "mean_cost": 94.35,
+        "se_cost": 3.8,
+        "mean_cost_frac_of_cap": 0.5162,
+        "mean_true_regret": 0.0071,
+        "mean_ms_per_step": 65.11,
+        "median_cost_over_lb": 4.39,
         "regret_curve": [
-          0.1226,
-          0.0473,
-          0.0268,
-          0.0159,
-          0.011,
-          0.0097,
-          0.0091
+          0.1155,
+          0.0503,
+          0.0277,
+          0.0147,
+          0.0088,
+          0.0075,
+          0.0071
         ],
         "cert_curve": [
-          0.0381,
-          0.2738,
-          0.5643,
-          0.769,
-          0.8762,
-          0.9119,
-          0.9238
+          0.0262,
+          0.2524,
+          0.5738,
+          0.7595,
+          0.8548,
+          0.9071,
+          0.9167
         ]
       }
     },
     "paired_joint_mw": {
       "vs_equal": {
-        "cost_saving_pct": 21.07,
-        "ci95_cost_saving_lo": 15.8,
-        "ci95_cost_saving_hi": 25.63,
-        "cert_rate_gain_pp": 20.0,
-        "ci95_cert_gain_lo_pp": 15.0,
-        "ci95_cert_gain_hi_pp": 24.76
+        "cost_saving_pct": 19.4,
+        "ci95_cost_saving_lo": 14.24,
+        "ci95_cost_saving_hi": 24.23,
+        "cert_rate_gain_pp": 19.29,
+        "ci95_cert_gain_lo_pp": 14.29,
+        "ci95_cert_gain_hi_pp": 24.05
       },
       "vs_max_var": {
-        "cost_saving_pct": 16.62,
-        "ci95_cost_saving_lo": 11.35,
-        "ci95_cost_saving_hi": 21.04,
-        "cert_rate_gain_pp": 11.67,
-        "ci95_cert_gain_lo_pp": 7.38,
-        "ci95_cert_gain_hi_pp": 15.96
+        "cost_saving_pct": 14.84,
+        "ci95_cost_saving_lo": 9.64,
+        "ci95_cost_saving_hi": 20.35,
+        "cert_rate_gain_pp": 10.95,
+        "ci95_cert_gain_lo_pp": 6.43,
+        "ci95_cert_gain_hi_pp": 15.48
       },
       "vs_outcome_directed": {
-        "cost_saving_pct": 18.74,
-        "ci95_cost_saving_lo": 13.16,
-        "ci95_cost_saving_hi": 23.81,
-        "cert_rate_gain_pp": 9.05,
-        "ci95_cert_gain_lo_pp": 5.0,
-        "ci95_cert_gain_hi_pp": 13.33
+        "cost_saving_pct": 17.01,
+        "ci95_cost_saving_lo": 11.82,
+        "ci95_cost_saving_hi": 21.69,
+        "cert_rate_gain_pp": 8.33,
+        "ci95_cert_gain_lo_pp": 3.81,
+        "ci95_cert_gain_hi_pp": 12.86
       },
       "vs_single_witness": {
-        "cost_saving_pct": 13.29,
-        "ci95_cost_saving_lo": 8.06,
-        "ci95_cost_saving_hi": 18.06,
-        "cert_rate_gain_pp": 8.1,
-        "ci95_cert_gain_lo_pp": 4.04,
-        "ci95_cert_gain_hi_pp": 11.9
+        "cost_saving_pct": 11.44,
+        "ci95_cost_saving_lo": 5.72,
+        "ci95_cost_saving_hi": 16.8,
+        "cert_rate_gain_pp": 7.38,
+        "ci95_cert_gain_lo_pp": 3.33,
+        "ci95_cert_gain_hi_pp": 10.95
       },
       "vs_topk_witness": {
-        "cost_saving_pct": -0.47,
-        "ci95_cost_saving_lo": -6.75,
-        "ci95_cost_saving_hi": 5.79,
-        "cert_rate_gain_pp": 1.67,
-        "ci95_cert_gain_lo_pp": -1.67,
-        "ci95_cert_gain_hi_pp": 4.76
+        "cost_saving_pct": -2.61,
+        "ci95_cost_saving_lo": -8.19,
+        "ci95_cost_saving_hi": 3.05,
+        "cert_rate_gain_pp": 0.95,
+        "ci95_cert_gain_lo_pp": -1.9,
+        "ci95_cert_gain_hi_pp": 3.81
       }
     }
   },
@@ -518,7 +518,7 @@
             "se_cost": 6.57,
             "mean_cost_frac_of_cap": 0.667,
             "mean_true_regret": 0.0081,
-            "mean_ms_per_step": 49.7,
+            "mean_ms_per_step": 23.23,
             "median_cost_over_lb": 6.11,
             "regret_curve": [
               0.091,
@@ -547,7 +547,7 @@
             "se_cost": 5.65,
             "mean_cost_frac_of_cap": 0.6495,
             "mean_true_regret": 0.0043,
-            "mean_ms_per_step": 61.74,
+            "mean_ms_per_step": 30.09,
             "median_cost_over_lb": 6.47,
             "regret_curve": [
               0.1189,
@@ -576,7 +576,7 @@
             "se_cost": 6.42,
             "mean_cost_frac_of_cap": 0.6485,
             "mean_true_regret": 0.0073,
-            "mean_ms_per_step": 66.85,
+            "mean_ms_per_step": 36.39,
             "median_cost_over_lb": 5.44,
             "regret_curve": [
               0.1318,
@@ -605,7 +605,7 @@
             "se_cost": 6.03,
             "mean_cost_frac_of_cap": 0.5892,
             "mean_true_regret": 0.0123,
-            "mean_ms_per_step": 113.86,
+            "mean_ms_per_step": 63.1,
             "median_cost_over_lb": 4.72,
             "regret_curve": [
               0.1374,
@@ -634,7 +634,7 @@
             "se_cost": 4.68,
             "mean_cost_frac_of_cap": 0.4649,
             "mean_true_regret": 0.0061,
-            "mean_ms_per_step": 100.55,
+            "mean_ms_per_step": 58.22,
             "median_cost_over_lb": 3.59,
             "regret_curve": [
               0.1163,
@@ -657,73 +657,73 @@
           },
           "joint_multi_witness": {
             "n_worlds": 60,
-            "cert_rate": 1.0,
+            "cert_rate": 0.9833,
             "false_cert_rate": 0.0,
-            "mean_cost": 78.25,
-            "se_cost": 4.85,
-            "mean_cost_frac_of_cap": 0.4755,
+            "mean_cost": 72.98,
+            "se_cost": 4.36,
+            "mean_cost_frac_of_cap": 0.4444,
             "mean_true_regret": 0.0025,
-            "mean_ms_per_step": 124.0,
-            "median_cost_over_lb": 4.24,
+            "mean_ms_per_step": 70.36,
+            "median_cost_over_lb": 2.96,
             "regret_curve": [
-              0.1296,
-              0.0456,
-              0.0207,
-              0.0115,
-              0.0043,
+              0.1364,
+              0.0335,
+              0.0098,
+              0.0042,
+              0.0033,
               0.0025,
               0.0025
             ],
             "cert_curve": [
-              0.0833,
-              0.3,
-              0.55,
-              0.8333,
-              0.9,
+              0.0333,
+              0.2833,
+              0.7,
+              0.8667,
+              0.95,
               0.9667,
-              1.0
+              0.9833
             ]
           }
         },
         "paired_joint_mw": {
           "vs_equal": {
-            "cost_saving_pct": 28.45,
-            "ci95_cost_saving_lo": 18.78,
-            "ci95_cost_saving_hi": 37.28,
-            "cert_rate_gain_pp": 26.67,
-            "ci95_cert_gain_lo_pp": 16.67,
+            "cost_saving_pct": 33.26,
+            "ci95_cost_saving_lo": 24.93,
+            "ci95_cost_saving_hi": 40.91,
+            "cert_rate_gain_pp": 25.0,
+            "ci95_cert_gain_lo_pp": 13.33,
             "ci95_cert_gain_hi_pp": 38.33
           },
           "vs_max_var": {
-            "cost_saving_pct": 26.55,
-            "ci95_cost_saving_lo": 18.66,
-            "ci95_cost_saving_hi": 33.45,
-            "cert_rate_gain_pp": 16.67,
-            "ci95_cert_gain_lo_pp": 8.33,
-            "ci95_cert_gain_hi_pp": 26.67
+            "cost_saving_pct": 31.5,
+            "ci95_cost_saving_lo": 22.2,
+            "ci95_cost_saving_hi": 39.69,
+            "cert_rate_gain_pp": 15.0,
+            "ci95_cert_gain_lo_pp": 5.0,
+            "ci95_cert_gain_hi_pp": 25.0
           },
           "vs_outcome_directed": {
-            "cost_saving_pct": 27.05,
-            "ci95_cost_saving_lo": 17.69,
-            "ci95_cost_saving_hi": 35.37,
-            "cert_rate_gain_pp": 20.0,
-            "ci95_cert_gain_lo_pp": 10.0,
+            "cost_saving_pct": 31.96,
+            "ci95_cost_saving_lo": 23.94,
+            "ci95_cost_saving_hi": 39.13,
+            "cert_rate_gain_pp": 18.33,
+            "ci95_cert_gain_lo_pp": 8.33,
             "ci95_cert_gain_hi_pp": 30.0
           },
           "vs_single_witness": {
-            "cost_saving_pct": 18.61,
-            "ci95_cost_saving_lo": 7.91,
-            "ci95_cost_saving_hi": 28.69,
-            "cert_rate_gain_pp": 20.0,
-            "ci95_cert_gain_lo_pp": 10.0,
-            "ci95_cert_gain_hi_pp": 31.67
+            "cost_saving_pct": 24.09,
+            "ci95_cost_saving_lo": 13.53,
+            "ci95_cost_saving_hi": 33.15,
+            "cert_rate_gain_pp": 18.33,
+            "ci95_cert_gain_lo_pp": 8.33,
+            "ci95_cert_gain_hi_pp": 30.0
           },
           "vs_topk_witness": {
-            "cost_saving_pct": -3.89,
-            "ci95_cost_saving_lo": -18.48,
-            "ci95_cost_saving_hi": 9.0,
-            "cert_rate_gain_pp": 6.67,
-            "ci95_cert_gain_lo_pp": 1.67,
+            "cost_saving_pct": 3.1,
+            "ci95_cost_saving_lo": -6.51,
+            "ci95_cost_saving_hi": 11.44,
+            "cert_rate_gain_pp": 5.0,
+            "ci95_cert_gain_lo_pp": -1.67,
             "ci95_cert_gain_hi_pp": 13.33
           }
         }
@@ -739,7 +739,7 @@
               "se_cost": 11.51,
               "mean_cost_frac_of_cap": 0.5787,
               "mean_true_regret": 0.0119,
-              "mean_ms_per_step": 41.64,
+              "mean_ms_per_step": 19.67,
               "median_cost_over_lb": 4.96,
               "regret_curve": [
                 0.0332,
@@ -768,7 +768,7 @@
               "se_cost": 7.24,
               "mean_cost_frac_of_cap": 0.4579,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 53.47,
+              "mean_ms_per_step": 27.81,
               "median_cost_over_lb": 7.45,
               "regret_curve": [
                 0.0674,
@@ -797,7 +797,7 @@
               "se_cost": 7.54,
               "mean_cost_frac_of_cap": 0.456,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 46.13,
+              "mean_ms_per_step": 30.3,
               "median_cost_over_lb": 4.52,
               "regret_curve": [
                 0.0413,
@@ -826,7 +826,7 @@
               "se_cost": 12.09,
               "mean_cost_frac_of_cap": 0.5798,
               "mean_true_regret": 0.0213,
-              "mean_ms_per_step": 67.23,
+              "mean_ms_per_step": 41.68,
               "median_cost_over_lb": 9.44,
               "regret_curve": [
                 0.0465,
@@ -855,7 +855,7 @@
               "se_cost": 9.48,
               "mean_cost_frac_of_cap": 0.4425,
               "mean_true_regret": 0.0119,
-              "mean_ms_per_step": 55.75,
+              "mean_ms_per_step": 35.27,
               "median_cost_over_lb": 3.93,
               "regret_curve": [
                 0.038,
@@ -880,27 +880,27 @@
               "n_worlds": 15,
               "cert_rate": 1.0,
               "false_cert_rate": 0.0,
-              "mean_cost": 49.99,
-              "se_cost": 5.6,
-              "mean_cost_frac_of_cap": 0.3585,
-              "mean_true_regret": 0.0,
-              "mean_ms_per_step": 70.64,
-              "median_cost_over_lb": 4.0,
+              "mean_cost": 53.55,
+              "se_cost": 6.8,
+              "mean_cost_frac_of_cap": 0.384,
+              "mean_true_regret": 0.0067,
+              "mean_ms_per_step": 43.57,
+              "median_cost_over_lb": 4.14,
               "regret_curve": [
-                0.0465,
-                0.02,
-                0.0033,
-                0.0,
-                0.0,
-                0.0,
-                0.0
+                0.0971,
+                0.0252,
+                0.0133,
+                0.0067,
+                0.0067,
+                0.0067,
+                0.0067
               ],
               "cert_curve": [
-                0.2,
+                0.1333,
                 0.4667,
-                0.7333,
-                1.0,
-                1.0,
+                0.8,
+                0.9333,
+                0.9333,
                 1.0,
                 1.0
               ]
@@ -908,41 +908,41 @@
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 38.05,
-              "ci95_cost_saving_lo": 14.99,
-              "ci95_cost_saving_hi": 52.42,
+              "cost_saving_pct": 33.64,
+              "ci95_cost_saving_lo": 9.06,
+              "ci95_cost_saving_hi": 51.5,
               "cert_rate_gain_pp": 26.67,
               "ci95_cert_gain_lo_pp": 6.67,
               "ci95_cert_gain_hi_pp": 46.67
             },
             "vs_max_var": {
-              "cost_saving_pct": 21.7,
-              "ci95_cost_saving_lo": 5.13,
-              "ci95_cost_saving_hi": 35.25,
+              "cost_saving_pct": 16.12,
+              "ci95_cost_saving_lo": -9.54,
+              "ci95_cost_saving_hi": 36.62,
               "cert_rate_gain_pp": 0.0,
               "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 0.0
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 21.38,
-              "ci95_cost_saving_lo": -7.84,
-              "ci95_cost_saving_hi": 40.76,
+              "cost_saving_pct": 15.78,
+              "ci95_cost_saving_lo": -6.41,
+              "ci95_cost_saving_hi": 33.45,
               "cert_rate_gain_pp": 0.0,
               "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 0.0
             },
             "vs_single_witness": {
-              "cost_saving_pct": 38.17,
-              "ci95_cost_saving_lo": 21.45,
-              "ci95_cost_saving_hi": 49.18,
+              "cost_saving_pct": 33.77,
+              "ci95_cost_saving_lo": 16.1,
+              "ci95_cost_saving_hi": 46.96,
               "cert_rate_gain_pp": 26.67,
               "ci95_cert_gain_lo_pp": 6.67,
               "ci95_cert_gain_hi_pp": 53.33
             },
             "vs_topk_witness": {
-              "cost_saving_pct": 18.99,
-              "ci95_cost_saving_lo": -18.85,
-              "ci95_cost_saving_hi": 40.09,
+              "cost_saving_pct": 13.21,
+              "ci95_cost_saving_lo": -10.11,
+              "ci95_cost_saving_hi": 31.17,
               "cert_rate_gain_pp": 6.67,
               "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 20.0
@@ -959,7 +959,7 @@
               "se_cost": 10.54,
               "mean_cost_frac_of_cap": 0.647,
               "mean_true_regret": 0.0033,
-              "mean_ms_per_step": 38.22,
+              "mean_ms_per_step": 22.16,
               "median_cost_over_lb": 6.16,
               "regret_curve": [
                 0.1029,
@@ -988,7 +988,7 @@
               "se_cost": 8.92,
               "mean_cost_frac_of_cap": 0.7321,
               "mean_true_regret": 0.0173,
-              "mean_ms_per_step": 38.15,
+              "mean_ms_per_step": 21.85,
               "median_cost_over_lb": 5.25,
               "regret_curve": [
                 0.1364,
@@ -1017,7 +1017,7 @@
               "se_cost": 7.99,
               "mean_cost_frac_of_cap": 0.6532,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 50.22,
+              "mean_ms_per_step": 29.77,
               "median_cost_over_lb": 6.19,
               "regret_curve": [
                 0.2061,
@@ -1046,7 +1046,7 @@
               "se_cost": 9.17,
               "mean_cost_frac_of_cap": 0.5441,
               "mean_true_regret": 0.0067,
-              "mean_ms_per_step": 83.99,
+              "mean_ms_per_step": 51.71,
               "median_cost_over_lb": 3.08,
               "regret_curve": [
                 0.1708,
@@ -1075,7 +1075,7 @@
               "se_cost": 7.43,
               "mean_cost_frac_of_cap": 0.4924,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 73.42,
+              "mean_ms_per_step": 43.19,
               "median_cost_over_lb": 3.09,
               "regret_curve": [
                 0.1396,
@@ -1100,69 +1100,69 @@
               "n_worlds": 15,
               "cert_rate": 1.0,
               "false_cert_rate": 0.0,
-              "mean_cost": 68.45,
-              "se_cost": 7.5,
-              "mean_cost_frac_of_cap": 0.4909,
-              "mean_true_regret": 0.0067,
-              "mean_ms_per_step": 93.11,
-              "median_cost_over_lb": 4.48,
+              "mean_cost": 58.93,
+              "se_cost": 5.11,
+              "mean_cost_frac_of_cap": 0.4226,
+              "mean_true_regret": 0.0,
+              "mean_ms_per_step": 43.16,
+              "median_cost_over_lb": 2.74,
               "regret_curve": [
-                0.1331,
-                0.0566,
-                0.01,
-                0.01,
+                0.1777,
+                0.031,
                 0.0067,
-                0.0067,
-                0.0067
+                0.0,
+                0.0,
+                0.0,
+                0.0
               ],
               "cert_curve": [
-                0.0667,
-                0.2667,
-                0.5333,
-                0.8667,
-                0.8667,
+                0.0,
+                0.3333,
+                0.7333,
                 0.9333,
+                1.0,
+                1.0,
                 1.0
               ]
             }
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 24.14,
-              "ci95_cost_saving_lo": 0.04,
-              "ci95_cost_saving_hi": 42.02,
+              "cost_saving_pct": 34.69,
+              "ci95_cost_saving_lo": 6.15,
+              "ci95_cost_saving_hi": 52.8,
               "cert_rate_gain_pp": 20.0,
               "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 40.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 32.96,
-              "ci95_cost_saving_lo": 20.37,
-              "ci95_cost_saving_hi": 44.54,
+              "cost_saving_pct": 42.28,
+              "ci95_cost_saving_lo": 29.55,
+              "ci95_cost_saving_hi": 52.41,
               "cert_rate_gain_pp": 40.0,
               "ci95_cert_gain_lo_pp": 13.33,
               "ci95_cert_gain_hi_pp": 66.67
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 24.85,
-              "ci95_cost_saving_lo": 7.21,
-              "ci95_cost_saving_hi": 40.13,
+              "cost_saving_pct": 35.3,
+              "ci95_cost_saving_lo": 20.37,
+              "ci95_cost_saving_hi": 46.83,
               "cert_rate_gain_pp": 6.67,
               "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 20.0
             },
             "vs_single_witness": {
-              "cost_saving_pct": 9.78,
-              "ci95_cost_saving_lo": -7.51,
-              "ci95_cost_saving_hi": 23.13,
+              "cost_saving_pct": 22.32,
+              "ci95_cost_saving_lo": -0.12,
+              "ci95_cost_saving_hi": 38.4,
               "cert_rate_gain_pp": 13.33,
               "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 33.33
             },
             "vs_topk_witness": {
-              "cost_saving_pct": 0.3,
-              "ci95_cost_saving_lo": -24.89,
-              "ci95_cost_saving_hi": 18.69,
+              "cost_saving_pct": 14.17,
+              "ci95_cost_saving_lo": 2.05,
+              "ci95_cost_saving_hi": 26.45,
               "cert_rate_gain_pp": 6.67,
               "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 20.0
@@ -1179,7 +1179,7 @@
               "se_cost": 11.69,
               "mean_cost_frac_of_cap": 0.6408,
               "mean_true_regret": 0.0067,
-              "mean_ms_per_step": 36.57,
+              "mean_ms_per_step": 17.25,
               "median_cost_over_lb": 6.43,
               "regret_curve": [
                 0.1334,
@@ -1208,7 +1208,7 @@
               "se_cost": 8.92,
               "mean_cost_frac_of_cap": 0.6314,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 48.49,
+              "mean_ms_per_step": 24.12,
               "median_cost_over_lb": 6.29,
               "regret_curve": [
                 0.1416,
@@ -1237,7 +1237,7 @@
               "se_cost": 12.39,
               "mean_cost_frac_of_cap": 0.7227,
               "mean_true_regret": 0.0291,
-              "mean_ms_per_step": 46.67,
+              "mean_ms_per_step": 27.17,
               "median_cost_over_lb": 4.05,
               "regret_curve": [
                 0.1203,
@@ -1266,7 +1266,7 @@
               "se_cost": 12.44,
               "mean_cost_frac_of_cap": 0.6024,
               "mean_true_regret": 0.017,
-              "mean_ms_per_step": 104.86,
+              "mean_ms_per_step": 67.0,
               "median_cost_over_lb": 5.22,
               "regret_curve": [
                 0.1636,
@@ -1295,7 +1295,7 @@
               "se_cost": 10.69,
               "mean_cost_frac_of_cap": 0.4403,
               "mean_true_regret": 0.0033,
-              "mean_ms_per_step": 73.99,
+              "mean_ms_per_step": 50.44,
               "median_cost_over_lb": 3.84,
               "regret_curve": [
                 0.1739,
@@ -1320,27 +1320,27 @@
               "n_worlds": 15,
               "cert_rate": 1.0,
               "false_cert_rate": 0.0,
-              "mean_cost": 90.21,
-              "se_cost": 10.68,
-              "mean_cost_frac_of_cap": 0.4881,
-              "mean_true_regret": 0.0033,
-              "mean_ms_per_step": 80.24,
-              "median_cost_over_lb": 3.03,
+              "mean_cost": 87.19,
+              "se_cost": 9.31,
+              "mean_cost_frac_of_cap": 0.4718,
+              "mean_true_regret": 0.0,
+              "mean_ms_per_step": 48.87,
+              "median_cost_over_lb": 4.15,
               "regret_curve": [
-                0.1984,
-                0.0338,
-                0.01,
+                0.1527,
+                0.0543,
+                0.0067,
                 0.0067,
                 0.0033,
-                0.0033,
-                0.0033
+                0.0,
+                0.0
               ],
               "cert_curve": [
-                0.0667,
-                0.2667,
-                0.6,
+                0.0,
+                0.2,
+                0.6667,
                 0.8,
-                0.8667,
+                0.9333,
                 0.9333,
                 1.0
               ]
@@ -1348,41 +1348,41 @@
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 23.83,
-              "ci95_cost_saving_lo": -0.91,
-              "ci95_cost_saving_hi": 43.61,
+              "cost_saving_pct": 26.37,
+              "ci95_cost_saving_lo": 14.67,
+              "ci95_cost_saving_hi": 37.59,
               "cert_rate_gain_pp": 20.0,
               "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 40.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 22.69,
-              "ci95_cost_saving_lo": 2.67,
-              "ci95_cost_saving_hi": 38.62,
+              "cost_saving_pct": 25.27,
+              "ci95_cost_saving_lo": 5.33,
+              "ci95_cost_saving_hi": 40.55,
               "cert_rate_gain_pp": 0.0,
               "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 0.0
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 32.46,
-              "ci95_cost_saving_lo": 11.31,
-              "ci95_cost_saving_hi": 50.07,
+              "cost_saving_pct": 34.71,
+              "ci95_cost_saving_lo": 22.29,
+              "ci95_cost_saving_hi": 45.62,
               "cert_rate_gain_pp": 40.0,
               "ci95_cert_gain_lo_pp": 20.0,
               "ci95_cert_gain_hi_pp": 66.67
             },
             "vs_single_witness": {
-              "cost_saving_pct": 18.97,
-              "ci95_cost_saving_lo": -10.87,
-              "ci95_cost_saving_hi": 40.78,
+              "cost_saving_pct": 21.68,
+              "ci95_cost_saving_lo": 2.78,
+              "ci95_cost_saving_hi": 39.33,
               "cert_rate_gain_pp": 20.0,
               "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 40.0
             },
             "vs_topk_witness": {
-              "cost_saving_pct": -10.86,
-              "ci95_cost_saving_lo": -50.65,
-              "ci95_cost_saving_hi": 19.11,
+              "cost_saving_pct": -7.16,
+              "ci95_cost_saving_lo": -24.1,
+              "ci95_cost_saving_hi": 6.62,
               "cert_rate_gain_pp": 6.67,
               "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 20.0
@@ -1399,7 +1399,7 @@
               "se_cost": 12.26,
               "mean_cost_frac_of_cap": 0.8014,
               "mean_true_regret": 0.0104,
-              "mean_ms_per_step": 82.38,
+              "mean_ms_per_step": 33.85,
               "median_cost_over_lb": 6.11,
               "regret_curve": [
                 0.0946,
@@ -1428,7 +1428,7 @@
               "se_cost": 9.43,
               "mean_cost_frac_of_cap": 0.7768,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 106.85,
+              "mean_ms_per_step": 46.6,
               "median_cost_over_lb": 6.78,
               "regret_curve": [
                 0.1303,
@@ -1457,7 +1457,7 @@
               "se_cost": 11.63,
               "mean_cost_frac_of_cap": 0.762,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 124.36,
+              "mean_ms_per_step": 58.32,
               "median_cost_over_lb": 7.35,
               "regret_curve": [
                 0.1593,
@@ -1486,7 +1486,7 @@
               "se_cost": 11.63,
               "mean_cost_frac_of_cap": 0.6305,
               "mean_true_regret": 0.0041,
-              "mean_ms_per_step": 199.34,
+              "mean_ms_per_step": 92.0,
               "median_cost_over_lb": 4.72,
               "regret_curve": [
                 0.1687,
@@ -1515,7 +1515,7 @@
               "se_cost": 8.71,
               "mean_cost_frac_of_cap": 0.4846,
               "mean_true_regret": 0.0093,
-              "mean_ms_per_step": 199.05,
+              "mean_ms_per_step": 103.99,
               "median_cost_over_lb": 3.58,
               "regret_curve": [
                 0.1138,
@@ -1538,73 +1538,73 @@
             },
             "joint_multi_witness": {
               "n_worlds": 15,
-              "cert_rate": 1.0,
+              "cert_rate": 0.9333,
               "false_cert_rate": 0.0,
-              "mean_cost": 104.36,
-              "se_cost": 8.46,
-              "mean_cost_frac_of_cap": 0.5647,
-              "mean_true_regret": 0.0,
-              "mean_ms_per_step": 252.01,
-              "median_cost_over_lb": 5.64,
+              "mean_cost": 92.26,
+              "se_cost": 8.94,
+              "mean_cost_frac_of_cap": 0.4992,
+              "mean_true_regret": 0.0033,
+              "mean_ms_per_step": 145.83,
+              "median_cost_over_lb": 4.33,
               "regret_curve": [
-                0.1402,
-                0.072,
-                0.0594,
-                0.0293,
-                0.007,
-                0.0,
-                0.0
+                0.118,
+                0.0234,
+                0.0126,
+                0.0033,
+                0.0033,
+                0.0033,
+                0.0033
               ],
               "cert_curve": [
                 0.0,
-                0.2,
-                0.3333,
-                0.6667,
-                0.8667,
-                1.0,
-                1.0
+                0.1333,
+                0.6,
+                0.8,
+                0.9333,
+                0.9333,
+                0.9333
               ]
             }
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 29.53,
-              "ci95_cost_saving_lo": 16.51,
-              "ci95_cost_saving_hi": 40.78,
-              "cert_rate_gain_pp": 40.0,
-              "ci95_cert_gain_lo_pp": 13.33,
-              "ci95_cert_gain_hi_pp": 66.67
+              "cost_saving_pct": 37.7,
+              "ci95_cost_saving_lo": 22.23,
+              "ci95_cost_saving_hi": 49.46,
+              "cert_rate_gain_pp": 33.33,
+              "ci95_cert_gain_lo_pp": 0.0,
+              "ci95_cert_gain_hi_pp": 60.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 27.3,
-              "ci95_cost_saving_lo": 13.96,
-              "ci95_cost_saving_hi": 38.21,
-              "cert_rate_gain_pp": 26.67,
-              "ci95_cert_gain_lo_pp": 6.67,
+              "cost_saving_pct": 35.73,
+              "ci95_cost_saving_lo": 17.31,
+              "ci95_cost_saving_hi": 49.71,
+              "cert_rate_gain_pp": 20.0,
+              "ci95_cert_gain_lo_pp": -6.67,
               "ci95_cert_gain_hi_pp": 46.67
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 25.89,
-              "ci95_cost_saving_lo": 13.82,
-              "ci95_cost_saving_hi": 35.2,
-              "cert_rate_gain_pp": 33.33,
-              "ci95_cert_gain_lo_pp": 13.33,
-              "ci95_cert_gain_hi_pp": 60.0
+              "cost_saving_pct": 34.48,
+              "ci95_cost_saving_lo": 15.37,
+              "ci95_cost_saving_hi": 48.39,
+              "cert_rate_gain_pp": 26.67,
+              "ci95_cert_gain_lo_pp": 0.0,
+              "ci95_cert_gain_hi_pp": 53.33
             },
             "vs_single_witness": {
-              "cost_saving_pct": 10.44,
-              "ci95_cost_saving_lo": -10.0,
-              "ci95_cost_saving_hi": 26.89,
-              "cert_rate_gain_pp": 20.0,
-              "ci95_cert_gain_lo_pp": 0.0,
+              "cost_saving_pct": 20.82,
+              "ci95_cost_saving_lo": -6.98,
+              "ci95_cost_saving_hi": 40.74,
+              "cert_rate_gain_pp": 13.33,
+              "ci95_cert_gain_lo_pp": -13.33,
               "ci95_cert_gain_hi_pp": 40.0
             },
             "vs_topk_witness": {
-              "cost_saving_pct": -16.53,
-              "ci95_cost_saving_lo": -41.09,
-              "ci95_cost_saving_hi": 2.57,
-              "cert_rate_gain_pp": 6.67,
-              "ci95_cert_gain_lo_pp": 0.0,
+              "cost_saving_pct": -3.02,
+              "ci95_cost_saving_lo": -25.55,
+              "ci95_cost_saving_hi": 11.85,
+              "cert_rate_gain_pp": 0.0,
+              "ci95_cert_gain_lo_pp": -20.0,
               "ci95_cert_gain_hi_pp": 20.0
             }
           }
@@ -1622,7 +1622,7 @@
             "se_cost": 5.04,
             "mean_cost_frac_of_cap": 0.7152,
             "mean_true_regret": 0.0069,
-            "mean_ms_per_step": 38.59,
+            "mean_ms_per_step": 19.98,
             "median_cost_over_lb": 5.58,
             "regret_curve": [
               0.1164,
@@ -1651,7 +1651,7 @@
             "se_cost": 4.2,
             "mean_cost_frac_of_cap": 0.6515,
             "mean_true_regret": 0.0036,
-            "mean_ms_per_step": 53.34,
+            "mean_ms_per_step": 30.2,
             "median_cost_over_lb": 6.68,
             "regret_curve": [
               0.1345,
@@ -1680,7 +1680,7 @@
             "se_cost": 4.96,
             "mean_cost_frac_of_cap": 0.692,
             "mean_true_regret": 0.0033,
-            "mean_ms_per_step": 56.73,
+            "mean_ms_per_step": 32.09,
             "median_cost_over_lb": 6.29,
             "regret_curve": [
               0.1315,
@@ -1709,7 +1709,7 @@
             "se_cost": 4.72,
             "mean_cost_frac_of_cap": 0.5656,
             "mean_true_regret": 0.0113,
-            "mean_ms_per_step": 101.5,
+            "mean_ms_per_step": 54.35,
             "median_cost_over_lb": 4.49,
             "regret_curve": [
               0.1187,
@@ -1738,7 +1738,7 @@
             "se_cost": 4.44,
             "mean_cost_frac_of_cap": 0.5816,
             "mean_true_regret": 0.0127,
-            "mean_ms_per_step": 113.22,
+            "mean_ms_per_step": 62.0,
             "median_cost_over_lb": 4.68,
             "regret_curve": [
               0.1332,
@@ -1761,74 +1761,74 @@
           },
           "joint_multi_witness": {
             "n_worlds": 60,
-            "cert_rate": 0.9333,
+            "cert_rate": 0.8833,
             "false_cert_rate": 0.0,
-            "mean_cost": 69.27,
-            "se_cost": 3.78,
-            "mean_cost_frac_of_cap": 0.4968,
-            "mean_true_regret": 0.0158,
-            "mean_ms_per_step": 120.55,
-            "median_cost_over_lb": 3.9,
+            "mean_cost": 81.64,
+            "se_cost": 4.48,
+            "mean_cost_frac_of_cap": 0.5855,
+            "mean_true_regret": 0.0116,
+            "mean_ms_per_step": 62.12,
+            "median_cost_over_lb": 3.55,
             "regret_curve": [
-              0.0966,
-              0.0435,
-              0.0219,
-              0.0183,
-              0.0158,
-              0.0158,
-              0.0158
+              0.1346,
+              0.0607,
+              0.042,
+              0.0211,
+              0.016,
+              0.0116,
+              0.0116
             ],
             "cert_curve": [
-              0.0167,
-              0.3,
-              0.6,
-              0.8333,
-              0.9167,
-              0.9167,
-              0.9333
+              0.0333,
+              0.1667,
+              0.4833,
+              0.65,
+              0.7667,
+              0.85,
+              0.8833
             ]
           }
         },
         "paired_joint_mw": {
           "vs_equal": {
-            "cost_saving_pct": 30.54,
-            "ci95_cost_saving_lo": 21.14,
-            "ci95_cost_saving_hi": 39.31,
-            "cert_rate_gain_pp": 18.33,
-            "ci95_cert_gain_lo_pp": 6.67,
-            "ci95_cert_gain_hi_pp": 31.67
+            "cost_saving_pct": 18.13,
+            "ci95_cost_saving_lo": 5.98,
+            "ci95_cost_saving_hi": 29.18,
+            "cert_rate_gain_pp": 13.33,
+            "ci95_cert_gain_lo_pp": 1.63,
+            "ci95_cert_gain_hi_pp": 26.67
           },
           "vs_max_var": {
-            "cost_saving_pct": 23.75,
-            "ci95_cost_saving_lo": 13.57,
-            "ci95_cost_saving_hi": 32.55,
-            "cert_rate_gain_pp": 8.33,
-            "ci95_cert_gain_lo_pp": -3.33,
-            "ci95_cert_gain_hi_pp": 20.0
-          },
-          "vs_outcome_directed": {
-            "cost_saving_pct": 28.22,
-            "ci95_cost_saving_lo": 16.26,
-            "ci95_cost_saving_hi": 37.65,
-            "cert_rate_gain_pp": 18.33,
-            "ci95_cert_gain_lo_pp": 6.67,
-            "ci95_cert_gain_hi_pp": 30.0
-          },
-          "vs_single_witness": {
-            "cost_saving_pct": 12.18,
-            "ci95_cost_saving_lo": 0.25,
-            "ci95_cost_saving_hi": 22.78,
-            "cert_rate_gain_pp": 5.0,
-            "ci95_cert_gain_lo_pp": -5.0,
+            "cost_saving_pct": 10.13,
+            "ci95_cost_saving_lo": -2.7,
+            "ci95_cost_saving_hi": 22.11,
+            "cert_rate_gain_pp": 3.33,
+            "ci95_cert_gain_lo_pp": -8.33,
             "ci95_cert_gain_hi_pp": 15.0
           },
+          "vs_outcome_directed": {
+            "cost_saving_pct": 15.39,
+            "ci95_cost_saving_lo": 3.68,
+            "ci95_cost_saving_hi": 26.39,
+            "cert_rate_gain_pp": 13.33,
+            "ci95_cert_gain_lo_pp": 1.67,
+            "ci95_cert_gain_hi_pp": 25.04
+          },
+          "vs_single_witness": {
+            "cost_saving_pct": -3.51,
+            "ci95_cost_saving_lo": -18.87,
+            "ci95_cost_saving_hi": 8.75,
+            "cert_rate_gain_pp": 0.0,
+            "ci95_cert_gain_lo_pp": -10.0,
+            "ci95_cert_gain_hi_pp": 10.0
+          },
           "vs_topk_witness": {
-            "cost_saving_pct": 14.58,
-            "ci95_cost_saving_lo": 4.75,
-            "ci95_cost_saving_hi": 23.37,
-            "cert_rate_gain_pp": 5.0,
-            "ci95_cert_gain_lo_pp": -3.33,
-            "ci95_cert_gain_hi_pp": 13.33
+            "cost_saving_pct": -0.67,
+            "ci95_cost_saving_lo": -10.03,
+            "ci95_cost_saving_hi": 7.5,
+            "cert_rate_gain_pp": 0.0,
+            "ci95_cert_gain_lo_pp": -6.67,
+            "ci95_cert_gain_hi_pp": 6.67
           }
         }
       },
@@ -1843,7 +1843,7 @@
               "se_cost": 7.99,
               "mean_cost_frac_of_cap": 0.7012,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 36.43,
+              "mean_ms_per_step": 18.72,
               "median_cost_over_lb": 6.44,
               "regret_curve": [
                 0.2079,
@@ -1872,7 +1872,7 @@
               "se_cost": 8.27,
               "mean_cost_frac_of_cap": 0.6513,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 41.41,
+              "mean_ms_per_step": 22.88,
               "median_cost_over_lb": 4.44,
               "regret_curve": [
                 0.1723,
@@ -1901,7 +1901,7 @@
               "se_cost": 7.5,
               "mean_cost_frac_of_cap": 0.8254,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 45.71,
+              "mean_ms_per_step": 25.96,
               "median_cost_over_lb": 6.71,
               "regret_curve": [
                 0.1747,
@@ -1930,7 +1930,7 @@
               "se_cost": 6.68,
               "mean_cost_frac_of_cap": 0.4739,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 78.82,
+              "mean_ms_per_step": 41.67,
               "median_cost_over_lb": 4.96,
               "regret_curve": [
                 0.1906,
@@ -1959,7 +1959,7 @@
               "se_cost": 6.19,
               "mean_cost_frac_of_cap": 0.53,
               "mean_true_regret": 0.0181,
-              "mean_ms_per_step": 59.82,
+              "mean_ms_per_step": 30.8,
               "median_cost_over_lb": 4.68,
               "regret_curve": [
                 0.2318,
@@ -1984,16 +1984,16 @@
               "n_worlds": 20,
               "cert_rate": 0.95,
               "false_cert_rate": 0.0,
-              "mean_cost": 61.15,
-              "se_cost": 5.55,
-              "mean_cost_frac_of_cap": 0.4385,
+              "mean_cost": 75.76,
+              "se_cost": 7.18,
+              "mean_cost_frac_of_cap": 0.5433,
               "mean_true_regret": 0.0181,
-              "mean_ms_per_step": 85.42,
-              "median_cost_over_lb": 2.97,
+              "mean_ms_per_step": 31.9,
+              "median_cost_over_lb": 2.89,
               "regret_curve": [
-                0.1524,
-                0.0181,
-                0.0181,
+                0.2286,
+                0.072,
+                0.0538,
                 0.0181,
                 0.0181,
                 0.0181,
@@ -2001,52 +2001,52 @@
               ],
               "cert_curve": [
                 0.0,
-                0.35,
-                0.8,
-                0.95,
-                0.95,
-                0.95,
+                0.25,
+                0.65,
+                0.7,
+                0.85,
+                0.9,
                 0.95
               ]
             }
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 37.46,
-              "ci95_cost_saving_lo": 19.98,
-              "ci95_cost_saving_hi": 50.63,
+              "cost_saving_pct": 22.52,
+              "ci95_cost_saving_lo": 2.05,
+              "ci95_cost_saving_hi": 37.81,
               "cert_rate_gain_pp": 5.0,
               "ci95_cert_gain_lo_pp": -10.0,
               "ci95_cert_gain_hi_pp": 20.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 32.67,
-              "ci95_cost_saving_lo": 13.22,
-              "ci95_cost_saving_hi": 45.37,
+              "cost_saving_pct": 16.59,
+              "ci95_cost_saving_lo": -3.14,
+              "ci95_cost_saving_hi": 30.61,
               "cert_rate_gain_pp": 20.0,
               "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 40.0
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 46.87,
-              "ci95_cost_saving_lo": 35.28,
-              "ci95_cost_saving_hi": 56.97,
+              "cost_saving_pct": 34.18,
+              "ci95_cost_saving_lo": 19.69,
+              "ci95_cost_saving_hi": 46.89,
               "cert_rate_gain_pp": 40.0,
               "ci95_cert_gain_lo_pp": 20.0,
               "ci95_cert_gain_hi_pp": 60.0
             },
             "vs_single_witness": {
-              "cost_saving_pct": 7.47,
-              "ci95_cost_saving_lo": -13.75,
-              "ci95_cost_saving_hi": 25.3,
+              "cost_saving_pct": -14.64,
+              "ci95_cost_saving_lo": -39.49,
+              "ci95_cost_saving_hi": 7.12,
               "cert_rate_gain_pp": -5.0,
               "ci95_cert_gain_lo_pp": -15.0,
               "ci95_cert_gain_hi_pp": 0.0
             },
             "vs_topk_witness": {
-              "cost_saving_pct": 17.26,
-              "ci95_cost_saving_lo": 5.02,
-              "ci95_cost_saving_hi": 31.04,
+              "cost_saving_pct": -2.51,
+              "ci95_cost_saving_lo": -16.79,
+              "ci95_cost_saving_hi": 10.5,
               "cert_rate_gain_pp": 5.0,
               "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 15.0
@@ -2063,7 +2063,7 @@
               "se_cost": 8.11,
               "mean_cost_frac_of_cap": 0.7796,
               "mean_true_regret": 0.0107,
-              "mean_ms_per_step": 29.84,
+              "mean_ms_per_step": 17.58,
               "median_cost_over_lb": 5.02,
               "regret_curve": [
                 0.086,
@@ -2092,7 +2092,7 @@
               "se_cost": 6.62,
               "mean_cost_frac_of_cap": 0.6703,
               "mean_true_regret": 0.0057,
-              "mean_ms_per_step": 41.69,
+              "mean_ms_per_step": 23.19,
               "median_cost_over_lb": 8.18,
               "regret_curve": [
                 0.1559,
@@ -2121,7 +2121,7 @@
               "se_cost": 7.6,
               "mean_cost_frac_of_cap": 0.6137,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 47.44,
+              "mean_ms_per_step": 25.72,
               "median_cost_over_lb": 5.96,
               "regret_curve": [
                 0.1394,
@@ -2150,7 +2150,7 @@
               "se_cost": 8.86,
               "mean_cost_frac_of_cap": 0.6313,
               "mean_true_regret": 0.0181,
-              "mean_ms_per_step": 83.27,
+              "mean_ms_per_step": 45.12,
               "median_cost_over_lb": 6.39,
               "regret_curve": [
                 0.097,
@@ -2179,7 +2179,7 @@
               "se_cost": 8.51,
               "mean_cost_frac_of_cap": 0.6418,
               "mean_true_regret": 0.0075,
-              "mean_ms_per_step": 70.2,
+              "mean_ms_per_step": 36.42,
               "median_cost_over_lb": 5.47,
               "regret_curve": [
                 0.0924,
@@ -2204,69 +2204,69 @@
               "n_worlds": 20,
               "cert_rate": 0.9,
               "false_cert_rate": 0.0,
-              "mean_cost": 73.63,
-              "se_cost": 6.97,
-              "mean_cost_frac_of_cap": 0.528,
-              "mean_true_regret": 0.0133,
-              "mean_ms_per_step": 79.51,
-              "median_cost_over_lb": 3.9,
+              "mean_cost": 81.17,
+              "se_cost": 8.23,
+              "mean_cost_frac_of_cap": 0.5821,
+              "mean_true_regret": 0.0067,
+              "mean_ms_per_step": 36.05,
+              "median_cost_over_lb": 3.0,
               "regret_curve": [
-                0.0572,
-                0.0613,
-                0.0238,
-                0.0158,
-                0.0133,
-                0.0133,
-                0.0133
+                0.0949,
+                0.0345,
+                0.0295,
+                0.0245,
+                0.0117,
+                0.0067,
+                0.0067
               ],
               "cert_curve": [
-                0.05,
-                0.2,
-                0.45,
-                0.8,
-                0.9,
-                0.9,
+                0.1,
+                0.15,
+                0.4,
+                0.65,
+                0.75,
+                0.85,
                 0.9
               ]
             }
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 32.27,
-              "ci95_cost_saving_lo": 17.4,
-              "ci95_cost_saving_hi": 45.11,
+              "cost_saving_pct": 25.33,
+              "ci95_cost_saving_lo": 4.53,
+              "ci95_cost_saving_hi": 42.17,
               "cert_rate_gain_pp": 25.0,
               "ci95_cert_gain_lo_pp": 0.0,
-              "ci95_cert_gain_hi_pp": 55.0
+              "ci95_cert_gain_hi_pp": 50.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 21.23,
-              "ci95_cost_saving_lo": 2.36,
-              "ci95_cost_saving_hi": 36.02,
+              "cost_saving_pct": 13.16,
+              "ci95_cost_saving_lo": -14.0,
+              "ci95_cost_saving_hi": 34.29,
               "cert_rate_gain_pp": 0.0,
               "ci95_cert_gain_lo_pp": -20.0,
               "ci95_cert_gain_hi_pp": 20.0
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 13.96,
-              "ci95_cost_saving_lo": -11.45,
-              "ci95_cost_saving_hi": 33.89,
+              "cost_saving_pct": 5.14,
+              "ci95_cost_saving_lo": -26.91,
+              "ci95_cost_saving_hi": 27.88,
               "cert_rate_gain_pp": -5.0,
-              "ci95_cert_gain_lo_pp": -15.0,
-              "ci95_cert_gain_hi_pp": 0.0
+              "ci95_cert_gain_lo_pp": -20.0,
+              "ci95_cert_gain_hi_pp": 10.0
             },
             "vs_single_witness": {
-              "cost_saving_pct": 16.37,
-              "ci95_cost_saving_lo": 3.93,
-              "ci95_cost_saving_hi": 27.92,
+              "cost_saving_pct": 7.8,
+              "ci95_cost_saving_lo": -13.92,
+              "ci95_cost_saving_hi": 26.21,
               "cert_rate_gain_pp": 5.0,
               "ci95_cert_gain_lo_pp": -10.0,
               "ci95_cert_gain_hi_pp": 20.0
             },
             "vs_topk_witness": {
-              "cost_saving_pct": 17.73,
-              "ci95_cost_saving_lo": 2.83,
-              "ci95_cost_saving_hi": 30.88,
+              "cost_saving_pct": 9.3,
+              "ci95_cost_saving_lo": -7.22,
+              "ci95_cost_saving_hi": 23.24,
               "cert_rate_gain_pp": 0.0,
               "ci95_cert_gain_lo_pp": -15.0,
               "ci95_cert_gain_hi_pp": 15.0
@@ -2283,7 +2283,7 @@
               "se_cost": 10.0,
               "mean_cost_frac_of_cap": 0.6647,
               "mean_true_regret": 0.01,
-              "mean_ms_per_step": 49.5,
+              "mean_ms_per_step": 23.65,
               "median_cost_over_lb": 2.77,
               "regret_curve": [
                 0.0552,
@@ -2312,7 +2312,7 @@
               "se_cost": 7.15,
               "mean_cost_frac_of_cap": 0.6329,
               "mean_true_regret": 0.005,
-              "mean_ms_per_step": 76.91,
+              "mean_ms_per_step": 44.55,
               "median_cost_over_lb": 5.77,
               "regret_curve": [
                 0.0754,
@@ -2341,7 +2341,7 @@
               "se_cost": 9.33,
               "mean_cost_frac_of_cap": 0.6369,
               "mean_true_regret": 0.01,
-              "mean_ms_per_step": 77.02,
+              "mean_ms_per_step": 44.6,
               "median_cost_over_lb": 7.55,
               "regret_curve": [
                 0.0804,
@@ -2370,7 +2370,7 @@
               "se_cost": 8.41,
               "mean_cost_frac_of_cap": 0.5917,
               "mean_true_regret": 0.0157,
-              "mean_ms_per_step": 142.42,
+              "mean_ms_per_step": 76.26,
               "median_cost_over_lb": 3.97,
               "regret_curve": [
                 0.0684,
@@ -2399,7 +2399,7 @@
               "se_cost": 8.15,
               "mean_cost_frac_of_cap": 0.5729,
               "mean_true_regret": 0.0125,
-              "mean_ms_per_step": 209.63,
+              "mean_ms_per_step": 118.78,
               "median_cost_over_lb": 3.67,
               "regret_curve": [
                 0.0754,
@@ -2422,74 +2422,74 @@
             },
             "joint_multi_witness": {
               "n_worlds": 20,
-              "cert_rate": 0.95,
+              "cert_rate": 0.8,
               "false_cert_rate": 0.0,
-              "mean_cost": 73.03,
-              "se_cost": 6.97,
-              "mean_cost_frac_of_cap": 0.5237,
-              "mean_true_regret": 0.0161,
-              "mean_ms_per_step": 196.72,
-              "median_cost_over_lb": 5.04,
+              "mean_cost": 87.99,
+              "se_cost": 7.98,
+              "mean_cost_frac_of_cap": 0.6311,
+              "mean_true_regret": 0.01,
+              "mean_ms_per_step": 118.41,
+              "median_cost_over_lb": 7.54,
               "regret_curve": [
-                0.0803,
-                0.0511,
-                0.0236,
-                0.0211,
-                0.0161,
-                0.0161,
-                0.0161
+                0.0804,
+                0.0754,
+                0.0426,
+                0.0207,
+                0.0182,
+                0.01,
+                0.01
               ],
               "cert_curve": [
                 0.0,
-                0.35,
-                0.55,
-                0.75,
-                0.9,
-                0.9,
-                0.95
+                0.1,
+                0.4,
+                0.6,
+                0.7,
+                0.8,
+                0.8
               ]
             }
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 21.21,
-              "ci95_cost_saving_lo": -4.27,
-              "ci95_cost_saving_hi": 38.92,
-              "cert_rate_gain_pp": 25.0,
-              "ci95_cert_gain_lo_pp": 10.0,
-              "ci95_cert_gain_hi_pp": 45.0
-            },
-            "vs_max_var": {
-              "cost_saving_pct": 17.24,
-              "ci95_cost_saving_lo": 0.65,
-              "ci95_cost_saving_hi": 32.16,
-              "cert_rate_gain_pp": 5.0,
-              "ci95_cert_gain_lo_pp": -10.0,
-              "ci95_cert_gain_hi_pp": 20.0
-            },
-            "vs_outcome_directed": {
-              "cost_saving_pct": 17.77,
-              "ci95_cost_saving_lo": -10.34,
-              "ci95_cost_saving_hi": 36.43,
-              "cert_rate_gain_pp": 20.0,
-              "ci95_cert_gain_lo_pp": 0.0,
-              "ci95_cert_gain_hi_pp": 45.0
-            },
-            "vs_single_witness": {
-              "cost_saving_pct": 11.49,
-              "ci95_cost_saving_lo": -16.98,
-              "ci95_cost_saving_hi": 33.9,
-              "cert_rate_gain_pp": 15.0,
-              "ci95_cert_gain_lo_pp": -5.0,
+              "cost_saving_pct": 5.07,
+              "ci95_cost_saving_lo": -20.5,
+              "ci95_cost_saving_hi": 24.39,
+              "cert_rate_gain_pp": 10.0,
+              "ci95_cert_gain_lo_pp": -15.0,
               "ci95_cert_gain_hi_pp": 35.0
             },
-            "vs_topk_witness": {
-              "cost_saving_pct": 8.58,
-              "ci95_cost_saving_lo": -12.31,
-              "ci95_cost_saving_hi": 25.81,
-              "cert_rate_gain_pp": 10.0,
-              "ci95_cert_gain_lo_pp": -10.0,
+            "vs_max_var": {
+              "cost_saving_pct": 0.29,
+              "ci95_cost_saving_lo": -24.17,
+              "ci95_cost_saving_hi": 19.18,
+              "cert_rate_gain_pp": -10.0,
+              "ci95_cert_gain_lo_pp": -30.0,
+              "ci95_cert_gain_hi_pp": 10.0
+            },
+            "vs_outcome_directed": {
+              "cost_saving_pct": 0.92,
+              "ci95_cost_saving_lo": -19.7,
+              "ci95_cost_saving_hi": 18.47,
+              "cert_rate_gain_pp": 5.0,
+              "ci95_cert_gain_lo_pp": -15.0,
               "ci95_cert_gain_hi_pp": 30.0
+            },
+            "vs_single_witness": {
+              "cost_saving_pct": -6.65,
+              "ci95_cost_saving_lo": -36.65,
+              "ci95_cost_saving_hi": 16.23,
+              "cert_rate_gain_pp": 0.0,
+              "ci95_cert_gain_lo_pp": -25.0,
+              "ci95_cert_gain_hi_pp": 25.0
+            },
+            "vs_topk_witness": {
+              "cost_saving_pct": -10.15,
+              "ci95_cost_saving_lo": -28.46,
+              "ci95_cost_saving_hi": 3.55,
+              "cert_rate_gain_pp": -5.0,
+              "ci95_cert_gain_lo_pp": -15.0,
+              "ci95_cert_gain_hi_pp": 0.0
             }
           }
         }
@@ -2506,7 +2506,7 @@
             "se_cost": 6.31,
             "mean_cost_frac_of_cap": 0.701,
             "mean_true_regret": 0.0079,
-            "mean_ms_per_step": 38.45,
+            "mean_ms_per_step": 22.18,
             "median_cost_over_lb": 5.77,
             "regret_curve": [
               0.1283,
@@ -2535,7 +2535,7 @@
             "se_cost": 5.48,
             "mean_cost_frac_of_cap": 0.6072,
             "mean_true_regret": 0.0033,
-            "mean_ms_per_step": 46.99,
+            "mean_ms_per_step": 27.96,
             "median_cost_over_lb": 5.87,
             "regret_curve": [
               0.1397,
@@ -2564,7 +2564,7 @@
             "se_cost": 5.59,
             "mean_cost_frac_of_cap": 0.6347,
             "mean_true_regret": 0.0033,
-            "mean_ms_per_step": 54.7,
+            "mean_ms_per_step": 32.6,
             "median_cost_over_lb": 4.94,
             "regret_curve": [
               0.132,
@@ -2593,7 +2593,7 @@
             "se_cost": 5.47,
             "mean_cost_frac_of_cap": 0.5267,
             "mean_true_regret": 0.0213,
-            "mean_ms_per_step": 100.76,
+            "mean_ms_per_step": 60.6,
             "median_cost_over_lb": 5.08,
             "regret_curve": [
               0.1703,
@@ -2622,7 +2622,7 @@
             "se_cost": 4.96,
             "mean_cost_frac_of_cap": 0.4764,
             "mean_true_regret": 0.0028,
-            "mean_ms_per_step": 90.1,
+            "mean_ms_per_step": 54.91,
             "median_cost_over_lb": 4.77,
             "regret_curve": [
               0.1542,
@@ -2645,74 +2645,74 @@
           },
           "joint_multi_witness": {
             "n_worlds": 60,
-            "cert_rate": 0.95,
+            "cert_rate": 0.9333,
             "false_cert_rate": 0.0,
-            "mean_cost": 88.83,
-            "se_cost": 5.17,
-            "mean_cost_frac_of_cap": 0.4807,
+            "mean_cost": 89.53,
+            "se_cost": 4.66,
+            "mean_cost_frac_of_cap": 0.4845,
             "mean_true_regret": 0.0033,
-            "mean_ms_per_step": 94.21,
-            "median_cost_over_lb": 5.42,
+            "mean_ms_per_step": 60.71,
+            "median_cost_over_lb": 4.55,
             "regret_curve": [
-              0.1308,
-              0.0686,
-              0.0406,
-              0.0159,
-              0.0042,
-              0.0042,
+              0.1441,
+              0.0582,
+              0.0254,
+              0.0158,
+              0.0033,
+              0.0033,
               0.0033
             ],
             "cert_curve": [
-              0.0333,
-              0.3167,
-              0.6,
-              0.8,
+              0.0,
+              0.2333,
+              0.5833,
+              0.85,
               0.9,
               0.9333,
-              0.95
+              0.9333
             ]
           }
         },
         "paired_joint_mw": {
           "vs_equal": {
-            "cost_saving_pct": 31.43,
-            "ci95_cost_saving_lo": 22.69,
-            "ci95_cost_saving_hi": 39.47,
-            "cert_rate_gain_pp": 23.33,
-            "ci95_cert_gain_lo_pp": 11.67,
+            "cost_saving_pct": 30.89,
+            "ci95_cost_saving_lo": 20.93,
+            "ci95_cost_saving_hi": 39.26,
+            "cert_rate_gain_pp": 21.67,
+            "ci95_cert_gain_lo_pp": 8.33,
             "ci95_cert_gain_hi_pp": 35.0
           },
           "vs_max_var": {
-            "cost_saving_pct": 20.84,
-            "ci95_cost_saving_lo": 10.94,
-            "ci95_cost_saving_hi": 29.87,
-            "cert_rate_gain_pp": 5.0,
-            "ci95_cert_gain_lo_pp": -1.67,
-            "ci95_cert_gain_hi_pp": 11.67
+            "cost_saving_pct": 20.22,
+            "ci95_cost_saving_lo": 10.3,
+            "ci95_cost_saving_hi": 29.48,
+            "cert_rate_gain_pp": 3.33,
+            "ci95_cert_gain_lo_pp": -6.67,
+            "ci95_cert_gain_hi_pp": 13.33
           },
           "vs_outcome_directed": {
-            "cost_saving_pct": 24.27,
-            "ci95_cost_saving_lo": 15.87,
-            "ci95_cost_saving_hi": 32.07,
-            "cert_rate_gain_pp": 8.33,
-            "ci95_cert_gain_lo_pp": -1.67,
-            "ci95_cert_gain_hi_pp": 18.33
-          },
-          "vs_single_witness": {
-            "cost_saving_pct": 8.74,
-            "ci95_cost_saving_lo": -2.87,
-            "ci95_cost_saving_hi": 19.28,
+            "cost_saving_pct": 23.68,
+            "ci95_cost_saving_lo": 14.7,
+            "ci95_cost_saving_hi": 31.62,
             "cert_rate_gain_pp": 6.67,
             "ci95_cert_gain_lo_pp": -1.67,
             "ci95_cert_gain_hi_pp": 16.67
           },
+          "vs_single_witness": {
+            "cost_saving_pct": 8.03,
+            "ci95_cost_saving_lo": -2.33,
+            "ci95_cost_saving_hi": 17.01,
+            "cert_rate_gain_pp": 5.0,
+            "ci95_cert_gain_lo_pp": -3.33,
+            "ci95_cert_gain_hi_pp": 13.33
+          },
           "vs_topk_witness": {
-            "cost_saving_pct": -0.9,
-            "ci95_cost_saving_lo": -13.14,
-            "ci95_cost_saving_hi": 9.62,
-            "cert_rate_gain_pp": -1.67,
-            "ci95_cert_gain_lo_pp": -8.33,
-            "ci95_cert_gain_hi_pp": 5.0
+            "cost_saving_pct": -1.69,
+            "ci95_cost_saving_lo": -10.4,
+            "ci95_cost_saving_hi": 6.39,
+            "cert_rate_gain_pp": -3.33,
+            "ci95_cert_gain_lo_pp": -10.0,
+            "ci95_cert_gain_hi_pp": 3.33
           }
         }
       },
@@ -2727,7 +2727,7 @@
               "se_cost": 10.2,
               "mean_cost_frac_of_cap": 0.7098,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 40.26,
+              "mean_ms_per_step": 19.37,
               "median_cost_over_lb": 4.1,
               "regret_curve": [
                 0.1227,
@@ -2756,7 +2756,7 @@
               "se_cost": 8.6,
               "mean_cost_frac_of_cap": 0.5584,
               "mean_true_regret": 0.0025,
-              "mean_ms_per_step": 43.59,
+              "mean_ms_per_step": 24.66,
               "median_cost_over_lb": 5.72,
               "regret_curve": [
                 0.1352,
@@ -2785,7 +2785,7 @@
               "se_cost": 9.17,
               "mean_cost_frac_of_cap": 0.7191,
               "mean_true_regret": 0.0025,
-              "mean_ms_per_step": 42.78,
+              "mean_ms_per_step": 26.37,
               "median_cost_over_lb": 4.82,
               "regret_curve": [
                 0.1461,
@@ -2814,7 +2814,7 @@
               "se_cost": 9.27,
               "mean_cost_frac_of_cap": 0.4829,
               "mean_true_regret": 0.0197,
-              "mean_ms_per_step": 97.57,
+              "mean_ms_per_step": 54.13,
               "median_cost_over_lb": 5.27,
               "regret_curve": [
                 0.1567,
@@ -2843,7 +2843,7 @@
               "se_cost": 4.62,
               "mean_cost_frac_of_cap": 0.4056,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 79.85,
+              "mean_ms_per_step": 45.9,
               "median_cost_over_lb": 4.77,
               "regret_curve": [
                 0.0853,
@@ -2866,73 +2866,73 @@
             },
             "joint_multi_witness": {
               "n_worlds": 20,
-              "cert_rate": 1.0,
+              "cert_rate": 0.95,
               "false_cert_rate": 0.0,
-              "mean_cost": 76.42,
-              "se_cost": 7.25,
-              "mean_cost_frac_of_cap": 0.4135,
-              "mean_true_regret": 0.0,
-              "mean_ms_per_step": 93.88,
-              "median_cost_over_lb": 3.81,
+              "mean_cost": 77.27,
+              "se_cost": 6.45,
+              "mean_cost_frac_of_cap": 0.4181,
+              "mean_true_regret": 0.0025,
+              "mean_ms_per_step": 43.49,
+              "median_cost_over_lb": 4.94,
               "regret_curve": [
-                0.0962,
-                0.0443,
-                0.005,
+                0.1061,
+                0.0153,
                 0.0025,
                 0.0025,
                 0.0025,
-                0.0
+                0.0025,
+                0.0025
               ],
               "cert_curve": [
                 0.0,
-                0.45,
+                0.4,
                 0.8,
-                0.9,
                 0.95,
                 0.95,
-                1.0
+                0.95,
+                0.95
               ]
             }
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 41.75,
-              "ci95_cost_saving_lo": 30.65,
-              "ci95_cost_saving_hi": 51.25,
-              "cert_rate_gain_pp": 20.0,
-              "ci95_cert_gain_lo_pp": 5.0,
-              "ci95_cert_gain_hi_pp": 40.0
+              "cost_saving_pct": 41.1,
+              "ci95_cost_saving_lo": 25.36,
+              "ci95_cost_saving_hi": 51.95,
+              "cert_rate_gain_pp": 15.0,
+              "ci95_cert_gain_lo_pp": -5.0,
+              "ci95_cert_gain_hi_pp": 35.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 25.95,
-              "ci95_cost_saving_lo": 11.65,
-              "ci95_cost_saving_hi": 38.91,
+              "cost_saving_pct": 25.12,
+              "ci95_cost_saving_lo": 6.61,
+              "ci95_cost_saving_hi": 39.35,
+              "cert_rate_gain_pp": 0.0,
+              "ci95_cert_gain_lo_pp": -15.0,
+              "ci95_cert_gain_hi_pp": 15.0
+            },
+            "vs_outcome_directed": {
+              "cost_saving_pct": 41.86,
+              "ci95_cost_saving_lo": 29.58,
+              "ci95_cost_saving_hi": 52.0,
+              "cert_rate_gain_pp": 15.0,
+              "ci95_cert_gain_lo_pp": 0.0,
+              "ci95_cert_gain_hi_pp": 30.0
+            },
+            "vs_single_witness": {
+              "cost_saving_pct": 13.41,
+              "ci95_cost_saving_lo": 0.05,
+              "ci95_cost_saving_hi": 23.89,
               "cert_rate_gain_pp": 5.0,
               "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 15.0
             },
-            "vs_outcome_directed": {
-              "cost_saving_pct": 42.5,
-              "ci95_cost_saving_lo": 31.98,
-              "ci95_cost_saving_hi": 51.2,
-              "cert_rate_gain_pp": 20.0,
-              "ci95_cert_gain_lo_pp": 5.0,
-              "ci95_cert_gain_hi_pp": 40.0
-            },
-            "vs_single_witness": {
-              "cost_saving_pct": 14.36,
-              "ci95_cost_saving_lo": -1.68,
-              "ci95_cost_saving_hi": 29.03,
-              "cert_rate_gain_pp": 10.0,
-              "ci95_cert_gain_lo_pp": 0.0,
-              "ci95_cert_gain_hi_pp": 25.0
-            },
             "vs_topk_witness": {
-              "cost_saving_pct": -1.95,
-              "ci95_cost_saving_lo": -24.42,
-              "ci95_cost_saving_hi": 16.34,
-              "cert_rate_gain_pp": 0.0,
-              "ci95_cert_gain_lo_pp": 0.0,
+              "cost_saving_pct": -3.08,
+              "ci95_cost_saving_lo": -16.02,
+              "ci95_cost_saving_hi": 9.67,
+              "cert_rate_gain_pp": -5.0,
+              "ci95_cert_gain_lo_pp": -15.0,
               "ci95_cert_gain_hi_pp": 0.0
             }
           }
@@ -2947,7 +2947,7 @@
               "se_cost": 11.48,
               "mean_cost_frac_of_cap": 0.6915,
               "mean_true_regret": 0.0103,
-              "mean_ms_per_step": 36.29,
+              "mean_ms_per_step": 24.56,
               "median_cost_over_lb": 5.47,
               "regret_curve": [
                 0.1599,
@@ -2976,7 +2976,7 @@
               "se_cost": 11.15,
               "mean_cost_frac_of_cap": 0.6578,
               "mean_true_regret": 0.0075,
-              "mean_ms_per_step": 45.18,
+              "mean_ms_per_step": 25.89,
               "median_cost_over_lb": 5.87,
               "regret_curve": [
                 0.1595,
@@ -3005,7 +3005,7 @@
               "se_cost": 9.14,
               "mean_cost_frac_of_cap": 0.5747,
               "mean_true_regret": 0.005,
-              "mean_ms_per_step": 60.82,
+              "mean_ms_per_step": 34.85,
               "median_cost_over_lb": 5.05,
               "regret_curve": [
                 0.1179,
@@ -3034,7 +3034,7 @@
               "se_cost": 7.94,
               "mean_cost_frac_of_cap": 0.4927,
               "mean_true_regret": 0.02,
-              "mean_ms_per_step": 106.64,
+              "mean_ms_per_step": 65.33,
               "median_cost_over_lb": 4.8,
               "regret_curve": [
                 0.1316,
@@ -3063,7 +3063,7 @@
               "se_cost": 8.01,
               "mean_cost_frac_of_cap": 0.4293,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 87.85,
+              "mean_ms_per_step": 54.4,
               "median_cost_over_lb": 3.27,
               "regret_curve": [
                 0.1809,
@@ -3086,73 +3086,73 @@
             },
             "joint_multi_witness": {
               "n_worlds": 20,
-              "cert_rate": 0.9,
+              "cert_rate": 0.95,
               "false_cert_rate": 0.0,
-              "mean_cost": 82.77,
-              "se_cost": 9.83,
-              "mean_cost_frac_of_cap": 0.4479,
-              "mean_true_regret": 0.0075,
-              "mean_ms_per_step": 93.84,
-              "median_cost_over_lb": 3.31,
+              "mean_cost": 83.45,
+              "se_cost": 8.26,
+              "mean_cost_frac_of_cap": 0.4516,
+              "mean_true_regret": 0.0025,
+              "mean_ms_per_step": 72.94,
+              "median_cost_over_lb": 3.8,
               "regret_curve": [
-                0.1569,
-                0.068,
-                0.0471,
-                0.0075,
-                0.0075,
-                0.0075,
-                0.0075
+                0.1716,
+                0.0955,
+                0.0275,
+                0.0225,
+                0.0025,
+                0.0025,
+                0.0025
               ],
               "cert_curve": [
-                0.1,
-                0.4,
-                0.65,
+                0.0,
+                0.3,
+                0.6,
                 0.85,
-                0.9,
-                0.9,
-                0.9
+                0.95,
+                0.95,
+                0.95
               ]
             }
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 35.23,
-              "ci95_cost_saving_lo": 17.13,
-              "ci95_cost_saving_hi": 49.57,
-              "cert_rate_gain_pp": 20.0,
+              "cost_saving_pct": 34.7,
+              "ci95_cost_saving_lo": 15.43,
+              "ci95_cost_saving_hi": 47.54,
+              "cert_rate_gain_pp": 25.0,
               "ci95_cert_gain_lo_pp": 0.0,
-              "ci95_cert_gain_hi_pp": 40.0
+              "ci95_cert_gain_hi_pp": 50.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 31.91,
-              "ci95_cost_saving_lo": 15.91,
-              "ci95_cost_saving_hi": 44.98,
-              "cert_rate_gain_pp": 10.0,
-              "ci95_cert_gain_lo_pp": -10.0,
-              "ci95_cert_gain_hi_pp": 30.0
+              "cost_saving_pct": 31.35,
+              "ci95_cost_saving_lo": 15.3,
+              "ci95_cost_saving_hi": 44.64,
+              "cert_rate_gain_pp": 15.0,
+              "ci95_cert_gain_lo_pp": -5.0,
+              "ci95_cert_gain_hi_pp": 35.12
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 22.06,
-              "ci95_cost_saving_lo": 10.97,
+              "cost_saving_pct": 21.42,
+              "ci95_cost_saving_lo": 7.07,
               "ci95_cost_saving_hi": 32.97,
-              "cert_rate_gain_pp": -5.0,
+              "cert_rate_gain_pp": 0.0,
               "ci95_cert_gain_lo_pp": -15.0,
-              "ci95_cert_gain_hi_pp": 0.0
+              "ci95_cert_gain_hi_pp": 15.0
             },
             "vs_single_witness": {
-              "cost_saving_pct": 9.09,
-              "ci95_cost_saving_lo": -13.73,
-              "ci95_cost_saving_hi": 26.9,
-              "cert_rate_gain_pp": -5.0,
-              "ci95_cert_gain_lo_pp": -20.0,
-              "ci95_cert_gain_hi_pp": 10.0
+              "cost_saving_pct": 8.34,
+              "ci95_cost_saving_lo": -15.04,
+              "ci95_cost_saving_hi": 25.51,
+              "cert_rate_gain_pp": 0.0,
+              "ci95_cert_gain_lo_pp": -15.0,
+              "ci95_cert_gain_hi_pp": 15.0
             },
             "vs_topk_witness": {
-              "cost_saving_pct": -4.33,
-              "ci95_cost_saving_lo": -25.75,
-              "ci95_cost_saving_hi": 13.57,
-              "cert_rate_gain_pp": -10.0,
-              "ci95_cert_gain_lo_pp": -25.0,
+              "cost_saving_pct": -5.19,
+              "ci95_cost_saving_lo": -25.44,
+              "ci95_cost_saving_hi": 9.79,
+              "cert_rate_gain_pp": -5.0,
+              "ci95_cert_gain_lo_pp": -15.0,
               "ci95_cert_gain_hi_pp": 0.0
             }
           }
@@ -3167,7 +3167,7 @@
               "se_cost": 11.59,
               "mean_cost_frac_of_cap": 0.7017,
               "mean_true_regret": 0.0135,
-              "mean_ms_per_step": 38.8,
+              "mean_ms_per_step": 22.62,
               "median_cost_over_lb": 6.51,
               "regret_curve": [
                 0.1021,
@@ -3196,7 +3196,7 @@
               "se_cost": 8.55,
               "mean_cost_frac_of_cap": 0.6055,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 52.21,
+              "mean_ms_per_step": 33.32,
               "median_cost_over_lb": 7.11,
               "regret_curve": [
                 0.1244,
@@ -3225,7 +3225,7 @@
               "se_cost": 10.17,
               "mean_cost_frac_of_cap": 0.6104,
               "mean_true_regret": 0.0025,
-              "mean_ms_per_step": 60.5,
+              "mean_ms_per_step": 36.57,
               "median_cost_over_lb": 5.84,
               "regret_curve": [
                 0.1319,
@@ -3254,7 +3254,7 @@
               "se_cost": 10.65,
               "mean_cost_frac_of_cap": 0.6047,
               "mean_true_regret": 0.0241,
-              "mean_ms_per_step": 98.07,
+              "mean_ms_per_step": 62.33,
               "median_cost_over_lb": 5.43,
               "regret_curve": [
                 0.2227,
@@ -3283,7 +3283,7 @@
               "se_cost": 10.28,
               "mean_cost_frac_of_cap": 0.5943,
               "mean_true_regret": 0.0085,
-              "mean_ms_per_step": 102.61,
+              "mean_ms_per_step": 64.43,
               "median_cost_over_lb": 5.56,
               "regret_curve": [
                 0.1964,
@@ -3306,74 +3306,74 @@
             },
             "joint_multi_witness": {
               "n_worlds": 20,
-              "cert_rate": 0.95,
+              "cert_rate": 0.9,
               "false_cert_rate": 0.0,
-              "mean_cost": 107.31,
-              "se_cost": 8.47,
-              "mean_cost_frac_of_cap": 0.5807,
-              "mean_true_regret": 0.0025,
-              "mean_ms_per_step": 94.92,
-              "median_cost_over_lb": 8.25,
+              "mean_cost": 107.86,
+              "se_cost": 8.04,
+              "mean_cost_frac_of_cap": 0.5837,
+              "mean_true_regret": 0.005,
+              "mean_ms_per_step": 65.72,
+              "median_cost_over_lb": 6.46,
               "regret_curve": [
-                0.1393,
-                0.0934,
-                0.0698,
-                0.0377,
-                0.0025,
-                0.0025,
-                0.0025
+                0.1544,
+                0.0638,
+                0.0463,
+                0.0223,
+                0.005,
+                0.005,
+                0.005
               ],
               "cert_curve": [
                 0.0,
-                0.1,
+                0.0,
                 0.35,
-                0.65,
-                0.85,
-                0.95,
-                0.95
+                0.75,
+                0.8,
+                0.9,
+                0.9
               ]
             }
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 17.25,
-              "ci95_cost_saving_lo": -0.22,
-              "ci95_cost_saving_hi": 30.15,
-              "cert_rate_gain_pp": 30.0,
-              "ci95_cert_gain_lo_pp": 10.0,
+              "cost_saving_pct": 16.82,
+              "ci95_cost_saving_lo": -3.81,
+              "ci95_cost_saving_hi": 32.07,
+              "cert_rate_gain_pp": 25.0,
+              "ci95_cert_gain_lo_pp": 5.0,
               "ci95_cert_gain_hi_pp": 50.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 4.09,
-              "ci95_cost_saving_lo": -13.09,
-              "ci95_cost_saving_hi": 19.51,
-              "cert_rate_gain_pp": 0.0,
-              "ci95_cert_gain_lo_pp": 0.0,
-              "ci95_cert_gain_hi_pp": 0.0
+              "cost_saving_pct": 3.6,
+              "ci95_cost_saving_lo": -14.85,
+              "ci95_cost_saving_hi": 19.24,
+              "cert_rate_gain_pp": -5.0,
+              "ci95_cert_gain_lo_pp": -20.0,
+              "ci95_cert_gain_hi_pp": 10.0
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 4.86,
-              "ci95_cost_saving_lo": -15.42,
-              "ci95_cost_saving_hi": 22.09,
+              "cost_saving_pct": 4.38,
+              "ci95_cost_saving_lo": -15.14,
+              "ci95_cost_saving_hi": 21.7,
+              "cert_rate_gain_pp": 5.0,
+              "ci95_cert_gain_lo_pp": -10.0,
+              "ci95_cert_gain_hi_pp": 25.0
+            },
+            "vs_single_witness": {
+              "cost_saving_pct": 3.48,
+              "ci95_cost_saving_lo": -14.7,
+              "ci95_cost_saving_hi": 19.58,
               "cert_rate_gain_pp": 10.0,
               "ci95_cert_gain_lo_pp": -10.0,
               "ci95_cert_gain_hi_pp": 30.0
             },
-            "vs_single_witness": {
-              "cost_saving_pct": 3.97,
-              "ci95_cost_saving_lo": -17.63,
-              "ci95_cost_saving_hi": 23.22,
-              "cert_rate_gain_pp": 15.0,
-              "ci95_cert_gain_lo_pp": 0.0,
-              "ci95_cert_gain_hi_pp": 30.0
-            },
             "vs_topk_witness": {
-              "cost_saving_pct": 2.29,
-              "ci95_cost_saving_lo": -18.26,
-              "ci95_cost_saving_hi": 19.41,
-              "cert_rate_gain_pp": 5.0,
-              "ci95_cert_gain_lo_pp": -10.0,
-              "ci95_cert_gain_hi_pp": 20.0
+              "cost_saving_pct": 1.79,
+              "ci95_cost_saving_lo": -12.83,
+              "ci95_cost_saving_hi": 13.68,
+              "cert_rate_gain_pp": 0.0,
+              "ci95_cert_gain_lo_pp": -15.0,
+              "ci95_cert_gain_hi_pp": 15.0
             }
           }
         }
@@ -3390,7 +3390,7 @@
             "se_cost": 5.15,
             "mean_cost_frac_of_cap": 0.7089,
             "mean_true_regret": 0.0104,
-            "mean_ms_per_step": 39.07,
+            "mean_ms_per_step": 18.22,
             "median_cost_over_lb": 6.9,
             "regret_curve": [
               0.0915,
@@ -3419,7 +3419,7 @@
             "se_cost": 4.13,
             "mean_cost_frac_of_cap": 0.706,
             "mean_true_regret": 0.0091,
-            "mean_ms_per_step": 43.29,
+            "mean_ms_per_step": 23.49,
             "median_cost_over_lb": 7.12,
             "regret_curve": [
               0.1244,
@@ -3448,7 +3448,7 @@
             "se_cost": 4.01,
             "mean_cost_frac_of_cap": 0.6562,
             "mean_true_regret": 0.0033,
-            "mean_ms_per_step": 58.91,
+            "mean_ms_per_step": 31.68,
             "median_cost_over_lb": 4.66,
             "regret_curve": [
               0.1218,
@@ -3477,7 +3477,7 @@
             "se_cost": 4.38,
             "mean_cost_frac_of_cap": 0.6255,
             "mean_true_regret": 0.0167,
-            "mean_ms_per_step": 93.06,
+            "mean_ms_per_step": 51.77,
             "median_cost_over_lb": 5.24,
             "regret_curve": [
               0.139,
@@ -3506,7 +3506,7 @@
             "se_cost": 4.26,
             "mean_cost_frac_of_cap": 0.5638,
             "mean_true_regret": 0.0126,
-            "mean_ms_per_step": 91.23,
+            "mean_ms_per_step": 50.9,
             "median_cost_over_lb": 4.62,
             "regret_curve": [
               0.0958,
@@ -3529,74 +3529,74 @@
           },
           "joint_multi_witness": {
             "n_worlds": 60,
-            "cert_rate": 0.95,
+            "cert_rate": 0.9,
             "false_cert_rate": 0.0,
-            "mean_cost": 75.52,
-            "se_cost": 3.5,
-            "mean_cost_frac_of_cap": 0.5416,
-            "mean_true_regret": 0.007,
-            "mean_ms_per_step": 99.76,
-            "median_cost_over_lb": 4.64,
+            "mean_cost": 79.99,
+            "se_cost": 3.79,
+            "mean_cost_frac_of_cap": 0.5736,
+            "mean_true_regret": 0.0052,
+            "mean_ms_per_step": 52.84,
+            "median_cost_over_lb": 5.14,
             "regret_curve": [
-              0.1152,
-              0.0459,
-              0.0324,
-              0.0166,
-              0.0078,
-              0.007,
-              0.007
+              0.1049,
+              0.0666,
+              0.0535,
+              0.0186,
+              0.0089,
+              0.006,
+              0.0052
             ],
             "cert_curve": [
               0.0167,
-              0.15,
+              0.1667,
               0.4333,
-              0.7167,
-              0.9167,
-              0.95,
-              0.95
+              0.6667,
+              0.8667,
+              0.9,
+              0.9
             ]
           }
         },
         "paired_joint_mw": {
           "vs_equal": {
-            "cost_saving_pct": 23.6,
-            "ci95_cost_saving_lo": 13.47,
-            "ci95_cost_saving_hi": 31.94,
-            "cert_rate_gain_pp": 21.67,
-            "ci95_cert_gain_lo_pp": 10.0,
-            "ci95_cert_gain_hi_pp": 33.33
+            "cost_saving_pct": 19.08,
+            "ci95_cost_saving_lo": 7.37,
+            "ci95_cost_saving_hi": 28.65,
+            "cert_rate_gain_pp": 16.67,
+            "ci95_cert_gain_lo_pp": 3.33,
+            "ci95_cert_gain_hi_pp": 28.33
           },
           "vs_max_var": {
-            "cost_saving_pct": 23.29,
-            "ci95_cost_saving_lo": 15.96,
-            "ci95_cost_saving_hi": 30.41,
-            "cert_rate_gain_pp": 13.33,
-            "ci95_cert_gain_lo_pp": 1.67,
-            "ci95_cert_gain_hi_pp": 25.0
+            "cost_saving_pct": 18.75,
+            "ci95_cost_saving_lo": 9.62,
+            "ci95_cost_saving_hi": 26.9,
+            "cert_rate_gain_pp": 8.33,
+            "ci95_cert_gain_lo_pp": -3.33,
+            "ci95_cert_gain_hi_pp": 20.0
           },
           "vs_outcome_directed": {
-            "cost_saving_pct": 17.46,
-            "ci95_cost_saving_lo": 7.64,
-            "ci95_cost_saving_hi": 26.16,
-            "cert_rate_gain_pp": 5.0,
-            "ci95_cert_gain_lo_pp": -5.0,
-            "ci95_cert_gain_hi_pp": 13.33
+            "cost_saving_pct": 12.58,
+            "ci95_cost_saving_lo": 2.04,
+            "ci95_cost_saving_hi": 22.24,
+            "cert_rate_gain_pp": 0.0,
+            "ci95_cert_gain_lo_pp": -11.67,
+            "ci95_cert_gain_hi_pp": 10.0
           },
           "vs_single_witness": {
-            "cost_saving_pct": 13.41,
-            "ci95_cost_saving_lo": 2.16,
-            "ci95_cost_saving_hi": 23.51,
-            "cert_rate_gain_pp": 13.33,
-            "ci95_cert_gain_lo_pp": 3.33,
-            "ci95_cert_gain_hi_pp": 25.0
+            "cost_saving_pct": 8.29,
+            "ci95_cost_saving_lo": -2.79,
+            "ci95_cost_saving_hi": 17.91,
+            "cert_rate_gain_pp": 8.33,
+            "ci95_cert_gain_lo_pp": -3.33,
+            "ci95_cert_gain_hi_pp": 20.0
           },
           "vs_topk_witness": {
-            "cost_saving_pct": 3.94,
-            "ci95_cost_saving_lo": -5.96,
-            "ci95_cost_saving_hi": 14.12,
-            "cert_rate_gain_pp": 10.0,
-            "ci95_cert_gain_lo_pp": 3.33,
-            "ci95_cert_gain_hi_pp": 18.33
+            "cost_saving_pct": -1.74,
+            "ci95_cost_saving_lo": -10.47,
+            "ci95_cost_saving_hi": 6.52,
+            "cert_rate_gain_pp": 5.0,
+            "ci95_cert_gain_lo_pp": -3.33,
+            "ci95_cert_gain_hi_pp": 13.33
           }
         }
       },
@@ -3611,7 +3611,7 @@
               "se_cost": 8.55,
               "mean_cost_frac_of_cap": 0.7627,
               "mean_true_regret": 0.0125,
-              "mean_ms_per_step": 30.65,
+              "mean_ms_per_step": 17.23,
               "median_cost_over_lb": 8.1,
               "regret_curve": [
                 0.0987,
@@ -3640,7 +3640,7 @@
               "se_cost": 5.89,
               "mean_cost_frac_of_cap": 0.7294,
               "mean_true_regret": 0.0075,
-              "mean_ms_per_step": 38.55,
+              "mean_ms_per_step": 22.87,
               "median_cost_over_lb": 7.95,
               "regret_curve": [
                 0.1272,
@@ -3669,7 +3669,7 @@
               "se_cost": 7.75,
               "mean_cost_frac_of_cap": 0.7063,
               "mean_true_regret": 0.0075,
-              "mean_ms_per_step": 56.39,
+              "mean_ms_per_step": 32.7,
               "median_cost_over_lb": 6.26,
               "regret_curve": [
                 0.16,
@@ -3698,7 +3698,7 @@
               "se_cost": 8.7,
               "mean_cost_frac_of_cap": 0.6499,
               "mean_true_regret": 0.0299,
-              "mean_ms_per_step": 80.98,
+              "mean_ms_per_step": 48.71,
               "median_cost_over_lb": null,
               "regret_curve": [
                 0.134,
@@ -3727,7 +3727,7 @@
               "se_cost": 7.24,
               "mean_cost_frac_of_cap": 0.547,
               "mean_true_regret": 0.0174,
-              "mean_ms_per_step": 64.33,
+              "mean_ms_per_step": 38.9,
               "median_cost_over_lb": 4.07,
               "regret_curve": [
                 0.1043,
@@ -3752,27 +3752,27 @@
               "n_worlds": 20,
               "cert_rate": 0.95,
               "false_cert_rate": 0.0,
-              "mean_cost": 68.19,
-              "se_cost": 5.83,
-              "mean_cost_frac_of_cap": 0.489,
-              "mean_true_regret": 0.005,
-              "mean_ms_per_step": 73.09,
-              "median_cost_over_lb": 3.89,
+              "mean_cost": 70.36,
+              "se_cost": 6.2,
+              "mean_cost_frac_of_cap": 0.5046,
+              "mean_true_regret": 0.0025,
+              "mean_ms_per_step": 44.88,
+              "median_cost_over_lb": 4.57,
               "regret_curve": [
-                0.0732,
-                0.0266,
-                0.0132,
-                0.005,
-                0.005,
-                0.005,
-                0.005
+                0.1032,
+                0.0564,
+                0.0514,
+                0.0134,
+                0.0025,
+                0.0025,
+                0.0025
               ],
               "cert_curve": [
                 0.05,
-                0.2,
-                0.5,
+                0.25,
+                0.6,
+                0.8,
                 0.9,
-                0.95,
                 0.95,
                 0.95
               ]
@@ -3780,41 +3780,41 @@
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 35.88,
-              "ci95_cost_saving_lo": 21.76,
-              "ci95_cost_saving_hi": 46.89,
+              "cost_saving_pct": 33.83,
+              "ci95_cost_saving_lo": 19.67,
+              "ci95_cost_saving_hi": 45.44,
               "cert_rate_gain_pp": 30.0,
               "ci95_cert_gain_lo_pp": 10.0,
               "ci95_cert_gain_hi_pp": 50.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 32.96,
-              "ci95_cost_saving_lo": 20.47,
-              "ci95_cost_saving_hi": 44.49,
+              "cost_saving_pct": 30.82,
+              "ci95_cost_saving_lo": 16.81,
+              "ci95_cost_saving_hi": 42.17,
               "cert_rate_gain_pp": 5.0,
               "ci95_cert_gain_lo_pp": -10.0,
               "ci95_cert_gain_hi_pp": 25.0
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 30.77,
-              "ci95_cost_saving_lo": 16.8,
-              "ci95_cost_saving_hi": 42.56,
+              "cost_saving_pct": 28.56,
+              "ci95_cost_saving_lo": 9.65,
+              "ci95_cost_saving_hi": 43.48,
               "cert_rate_gain_pp": 10.0,
               "ci95_cert_gain_lo_pp": -10.0,
               "ci95_cert_gain_hi_pp": 30.0
             },
             "vs_single_witness": {
-              "cost_saving_pct": 24.75,
-              "ci95_cost_saving_lo": 6.69,
-              "ci95_cost_saving_hi": 38.0,
+              "cost_saving_pct": 22.35,
+              "ci95_cost_saving_lo": 5.79,
+              "ci95_cost_saving_hi": 36.15,
               "cert_rate_gain_pp": 20.0,
               "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 40.0
             },
             "vs_topk_witness": {
-              "cost_saving_pct": 10.6,
-              "ci95_cost_saving_lo": -4.6,
-              "ci95_cost_saving_hi": 23.54,
+              "cost_saving_pct": 7.75,
+              "ci95_cost_saving_lo": -3.41,
+              "ci95_cost_saving_hi": 17.93,
               "cert_rate_gain_pp": 10.0,
               "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 25.0
@@ -3831,7 +3831,7 @@
               "se_cost": 9.3,
               "mean_cost_frac_of_cap": 0.6037,
               "mean_true_regret": 0.0085,
-              "mean_ms_per_step": 51.77,
+              "mean_ms_per_step": 20.53,
               "median_cost_over_lb": 6.9,
               "regret_curve": [
                 0.0846,
@@ -3860,7 +3860,7 @@
               "se_cost": 7.51,
               "mean_cost_frac_of_cap": 0.7199,
               "mean_true_regret": 0.0148,
-              "mean_ms_per_step": 48.36,
+              "mean_ms_per_step": 23.24,
               "median_cost_over_lb": 5.71,
               "regret_curve": [
                 0.12,
@@ -3889,7 +3889,7 @@
               "se_cost": 6.62,
               "mean_cost_frac_of_cap": 0.5895,
               "mean_true_regret": 0.0025,
-              "mean_ms_per_step": 75.5,
+              "mean_ms_per_step": 36.29,
               "median_cost_over_lb": 4.73,
               "regret_curve": [
                 0.1086,
@@ -3918,7 +3918,7 @@
               "se_cost": 6.74,
               "mean_cost_frac_of_cap": 0.6066,
               "mean_true_regret": 0.0128,
-              "mean_ms_per_step": 107.53,
+              "mean_ms_per_step": 54.06,
               "median_cost_over_lb": 4.41,
               "regret_curve": [
                 0.1388,
@@ -3947,7 +3947,7 @@
               "se_cost": 8.26,
               "mean_cost_frac_of_cap": 0.5862,
               "mean_true_regret": 0.0154,
-              "mean_ms_per_step": 130.16,
+              "mean_ms_per_step": 66.62,
               "median_cost_over_lb": 3.91,
               "regret_curve": [
                 0.0786,
@@ -3972,27 +3972,27 @@
               "n_worlds": 20,
               "cert_rate": 0.9,
               "false_cert_rate": 0.0,
-              "mean_cost": 84.35,
-              "se_cost": 6.42,
-              "mean_cost_frac_of_cap": 0.6049,
-              "mean_true_regret": 0.0135,
-              "mean_ms_per_step": 141.76,
-              "median_cost_over_lb": 6.72,
+              "mean_cost": 82.19,
+              "se_cost": 6.91,
+              "mean_cost_frac_of_cap": 0.5894,
+              "mean_true_regret": 0.008,
+              "mean_ms_per_step": 62.03,
+              "median_cost_over_lb": 5.14,
               "regret_curve": [
-                0.1392,
-                0.0673,
-                0.0527,
-                0.0322,
-                0.0135,
-                0.0135,
-                0.0135
+                0.1099,
+                0.0688,
+                0.0629,
+                0.0296,
+                0.0168,
+                0.008,
+                0.008
               ],
               "cert_curve": [
                 0.0,
-                0.1,
-                0.3,
-                0.5,
-                0.9,
+                0.15,
+                0.4,
+                0.55,
+                0.85,
                 0.9,
                 0.9
               ]
@@ -4000,41 +4000,41 @@
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": -0.2,
-              "ci95_cost_saving_lo": -27.26,
-              "ci95_cost_saving_hi": 18.96,
+              "cost_saving_pct": 2.36,
+              "ci95_cost_saving_lo": -26.48,
+              "ci95_cost_saving_hi": 23.15,
               "cert_rate_gain_pp": 5.0,
               "ci95_cert_gain_lo_pp": -10.0,
-              "ci95_cert_gain_hi_pp": 25.0
+              "ci95_cert_gain_hi_pp": 20.12
             },
             "vs_max_var": {
-              "cost_saving_pct": 15.98,
-              "ci95_cost_saving_lo": 3.13,
-              "ci95_cost_saving_hi": 25.73,
+              "cost_saving_pct": 18.13,
+              "ci95_cost_saving_lo": 0.34,
+              "ci95_cost_saving_hi": 32.8,
               "cert_rate_gain_pp": 10.0,
               "ci95_cert_gain_lo_pp": -15.0,
               "ci95_cert_gain_hi_pp": 35.0
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": -2.62,
-              "ci95_cost_saving_lo": -25.78,
-              "ci95_cost_saving_hi": 14.91,
+              "cost_saving_pct": 0.01,
+              "ci95_cost_saving_lo": -21.02,
+              "ci95_cost_saving_hi": 17.37,
               "cert_rate_gain_pp": -5.0,
-              "ci95_cert_gain_lo_pp": -20.0,
+              "ci95_cert_gain_lo_pp": -25.0,
               "ci95_cert_gain_hi_pp": 10.0
             },
             "vs_single_witness": {
-              "cost_saving_pct": 0.29,
-              "ci95_cost_saving_lo": -22.09,
-              "ci95_cost_saving_hi": 19.05,
+              "cost_saving_pct": 2.84,
+              "ci95_cost_saving_lo": -14.77,
+              "ci95_cost_saving_hi": 15.98,
               "cert_rate_gain_pp": 0.0,
               "ci95_cert_gain_lo_pp": -15.0,
               "ci95_cert_gain_hi_pp": 15.0
             },
             "vs_topk_witness": {
-              "cost_saving_pct": -3.19,
-              "ci95_cost_saving_lo": -21.55,
-              "ci95_cost_saving_hi": 11.41,
+              "cost_saving_pct": -0.54,
+              "ci95_cost_saving_lo": -17.05,
+              "ci95_cost_saving_hi": 13.53,
               "cert_rate_gain_pp": 10.0,
               "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 25.0
@@ -4051,7 +4051,7 @@
               "se_cost": 8.38,
               "mean_cost_frac_of_cap": 0.7603,
               "mean_true_regret": 0.0103,
-              "mean_ms_per_step": 34.8,
+              "mean_ms_per_step": 16.9,
               "median_cost_over_lb": 4.31,
               "regret_curve": [
                 0.0911,
@@ -4080,7 +4080,7 @@
               "se_cost": 8.1,
               "mean_cost_frac_of_cap": 0.6687,
               "mean_true_regret": 0.005,
-              "mean_ms_per_step": 42.95,
+              "mean_ms_per_step": 24.36,
               "median_cost_over_lb": 7.43,
               "regret_curve": [
                 0.126,
@@ -4109,7 +4109,7 @@
               "se_cost": 6.23,
               "mean_cost_frac_of_cap": 0.6727,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 44.83,
+              "mean_ms_per_step": 26.06,
               "median_cost_over_lb": 4.02,
               "regret_curve": [
                 0.0969,
@@ -4138,7 +4138,7 @@
               "se_cost": 7.51,
               "mean_cost_frac_of_cap": 0.6199,
               "mean_true_regret": 0.0075,
-              "mean_ms_per_step": 90.66,
+              "mean_ms_per_step": 52.54,
               "median_cost_over_lb": 5.53,
               "regret_curve": [
                 0.1441,
@@ -4167,7 +4167,7 @@
               "se_cost": 6.91,
               "mean_cost_frac_of_cap": 0.5582,
               "mean_true_regret": 0.005,
-              "mean_ms_per_step": 79.21,
+              "mean_ms_per_step": 47.18,
               "median_cost_over_lb": 5.83,
               "regret_curve": [
                 0.1044,
@@ -4190,74 +4190,74 @@
             },
             "joint_multi_witness": {
               "n_worlds": 20,
-              "cert_rate": 1.0,
+              "cert_rate": 0.85,
               "false_cert_rate": 0.0,
-              "mean_cost": 74.03,
-              "se_cost": 5.64,
-              "mean_cost_frac_of_cap": 0.5309,
-              "mean_true_regret": 0.0025,
-              "mean_ms_per_step": 84.44,
-              "median_cost_over_lb": 4.64,
+              "mean_cost": 87.42,
+              "se_cost": 6.29,
+              "mean_cost_frac_of_cap": 0.6269,
+              "mean_true_regret": 0.005,
+              "mean_ms_per_step": 51.62,
+              "median_cost_over_lb": 5.46,
               "regret_curve": [
-                0.1333,
-                0.0438,
-                0.0314,
+                0.1016,
+                0.0745,
+                0.0462,
                 0.0128,
-                0.005,
-                0.0025,
-                0.0025
+                0.0075,
+                0.0075,
+                0.005
               ],
               "cert_curve": [
                 0.0,
-                0.15,
-                0.5,
-                0.75,
-                0.9,
-                1.0,
-                1.0
+                0.1,
+                0.3,
+                0.65,
+                0.85,
+                0.85,
+                0.85
               ]
             }
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 30.17,
-              "ci95_cost_saving_lo": 18.27,
-              "ci95_cost_saving_hi": 39.94,
-              "cert_rate_gain_pp": 30.0,
-              "ci95_cert_gain_lo_pp": 10.0,
-              "ci95_cert_gain_hi_pp": 50.0
-            },
-            "vs_max_var": {
-              "cost_saving_pct": 20.61,
-              "ci95_cost_saving_lo": 5.17,
-              "ci95_cost_saving_hi": 33.92,
-              "cert_rate_gain_pp": 25.0,
-              "ci95_cert_gain_lo_pp": 10.0,
-              "ci95_cert_gain_hi_pp": 45.0
-            },
-            "vs_outcome_directed": {
-              "cost_saving_pct": 21.08,
-              "ci95_cost_saving_lo": 10.18,
-              "ci95_cost_saving_hi": 30.41,
-              "cert_rate_gain_pp": 10.0,
-              "ci95_cert_gain_lo_pp": 0.0,
-              "ci95_cert_gain_hi_pp": 25.0
-            },
-            "vs_single_witness": {
-              "cost_saving_pct": 14.35,
-              "ci95_cost_saving_lo": -6.04,
-              "ci95_cost_saving_hi": 29.5,
-              "cert_rate_gain_pp": 20.0,
-              "ci95_cert_gain_lo_pp": 5.0,
+              "cost_saving_pct": 17.55,
+              "ci95_cost_saving_lo": -2.0,
+              "ci95_cost_saving_hi": 32.88,
+              "cert_rate_gain_pp": 15.0,
+              "ci95_cert_gain_lo_pp": -10.0,
               "ci95_cert_gain_hi_pp": 40.0
             },
-            "vs_topk_witness": {
-              "cost_saving_pct": 4.89,
-              "ci95_cost_saving_lo": -17.39,
-              "ci95_cost_saving_hi": 23.28,
+            "vs_max_var": {
+              "cost_saving_pct": 6.25,
+              "ci95_cost_saving_lo": -12.03,
+              "ci95_cost_saving_hi": 20.65,
               "cert_rate_gain_pp": 10.0,
-              "ci95_cert_gain_lo_pp": 0.0,
+              "ci95_cert_gain_lo_pp": -15.0,
+              "ci95_cert_gain_hi_pp": 35.0
+            },
+            "vs_outcome_directed": {
+              "cost_saving_pct": 6.81,
+              "ci95_cost_saving_lo": -8.28,
+              "ci95_cost_saving_hi": 19.58,
+              "cert_rate_gain_pp": -5.0,
+              "ci95_cert_gain_lo_pp": -25.0,
+              "ci95_cert_gain_hi_pp": 15.0
+            },
+            "vs_single_witness": {
+              "cost_saving_pct": -1.13,
+              "ci95_cost_saving_lo": -24.06,
+              "ci95_cost_saving_hi": 17.1,
+              "cert_rate_gain_pp": 5.0,
+              "ci95_cert_gain_lo_pp": -15.0,
               "ci95_cert_gain_hi_pp": 25.0
+            },
+            "vs_topk_witness": {
+              "cost_saving_pct": -12.31,
+              "ci95_cost_saving_lo": -32.91,
+              "ci95_cost_saving_hi": 3.8,
+              "cert_rate_gain_pp": -5.0,
+              "ci95_cert_gain_lo_pp": -25.0,
+              "ci95_cert_gain_hi_pp": 10.0
             }
           }
         }
@@ -4274,7 +4274,7 @@
             "se_cost": 8.09,
             "mean_cost_frac_of_cap": 0.7004,
             "mean_true_regret": 0.0203,
-            "mean_ms_per_step": 37.86,
+            "mean_ms_per_step": 19.98,
             "median_cost_over_lb": 4.4,
             "regret_curve": [
               0.1136,
@@ -4303,7 +4303,7 @@
             "se_cost": 6.72,
             "mean_cost_frac_of_cap": 0.6921,
             "mean_true_regret": 0.0084,
-            "mean_ms_per_step": 48.4,
+            "mean_ms_per_step": 27.78,
             "median_cost_over_lb": 3.7,
             "regret_curve": [
               0.1224,
@@ -4332,7 +4332,7 @@
             "se_cost": 6.45,
             "mean_cost_frac_of_cap": 0.6493,
             "mean_true_regret": 0.0017,
-            "mean_ms_per_step": 47.61,
+            "mean_ms_per_step": 27.32,
             "median_cost_over_lb": 4.24,
             "regret_curve": [
               0.1219,
@@ -4361,7 +4361,7 @@
             "se_cost": 7.24,
             "mean_cost_frac_of_cap": 0.5733,
             "mean_true_regret": 0.0133,
-            "mean_ms_per_step": 130.49,
+            "mean_ms_per_step": 78.85,
             "median_cost_over_lb": 4.28,
             "regret_curve": [
               0.1354,
@@ -4390,7 +4390,7 @@
             "se_cost": 6.61,
             "mean_cost_frac_of_cap": 0.5245,
             "mean_true_regret": 0.0108,
-            "mean_ms_per_step": 120.44,
+            "mean_ms_per_step": 77.69,
             "median_cost_over_lb": 4.73,
             "regret_curve": [
               0.1625,
@@ -4413,73 +4413,73 @@
           },
           "joint_multi_witness": {
             "n_worlds": 60,
-            "cert_rate": 0.85,
+            "cert_rate": 0.8833,
             "false_cert_rate": 0.0,
-            "mean_cost": 118.57,
-            "se_cost": 6.52,
-            "mean_cost_frac_of_cap": 0.5669,
-            "mean_true_regret": 0.0123,
-            "mean_ms_per_step": 118.35,
-            "median_cost_over_lb": 4.96,
+            "mean_cost": 109.58,
+            "se_cost": 6.75,
+            "mean_cost_frac_of_cap": 0.5239,
+            "mean_true_regret": 0.0108,
+            "mean_ms_per_step": 87.92,
+            "median_cost_over_lb": 5.7,
             "regret_curve": [
-              0.1409,
-              0.0451,
-              0.0263,
-              0.0206,
-              0.0181,
-              0.0142,
-              0.0123
+              0.1091,
+              0.0396,
+              0.0179,
+              0.0186,
+              0.0117,
+              0.0108,
+              0.0108
             ],
             "cert_curve": [
-              0.0,
-              0.1833,
-              0.5333,
-              0.7,
+              0.0333,
+              0.25,
+              0.5833,
+              0.7667,
               0.7833,
-              0.8333,
-              0.85
+              0.8833,
+              0.8833
             ]
           }
         },
         "paired_joint_mw": {
           "vs_equal": {
-            "cost_saving_pct": 19.07,
-            "ci95_cost_saving_lo": 7.43,
-            "ci95_cost_saving_hi": 29.43,
-            "cert_rate_gain_pp": 18.33,
-            "ci95_cert_gain_lo_pp": 4.96,
-            "ci95_cert_gain_hi_pp": 33.33
+            "cost_saving_pct": 25.2,
+            "ci95_cost_saving_lo": 14.27,
+            "ci95_cost_saving_hi": 34.85,
+            "cert_rate_gain_pp": 21.67,
+            "ci95_cert_gain_lo_pp": 6.67,
+            "ci95_cert_gain_hi_pp": 36.67
           },
           "vs_max_var": {
-            "cost_saving_pct": 18.09,
-            "ci95_cost_saving_lo": 7.79,
-            "ci95_cost_saving_hi": 28.26,
-            "cert_rate_gain_pp": 8.33,
-            "ci95_cert_gain_lo_pp": -6.67,
-            "ci95_cert_gain_hi_pp": 23.33
+            "cost_saving_pct": 24.31,
+            "ci95_cost_saving_lo": 14.72,
+            "ci95_cost_saving_hi": 33.78,
+            "cert_rate_gain_pp": 11.67,
+            "ci95_cert_gain_lo_pp": -3.33,
+            "ci95_cert_gain_hi_pp": 26.67
           },
           "vs_outcome_directed": {
-            "cost_saving_pct": 12.69,
-            "ci95_cost_saving_lo": 2.65,
-            "ci95_cost_saving_hi": 22.67,
-            "cert_rate_gain_pp": 1.67,
-            "ci95_cert_gain_lo_pp": -11.67,
-            "ci95_cert_gain_hi_pp": 15.0
+            "cost_saving_pct": 19.31,
+            "ci95_cost_saving_lo": 7.75,
+            "ci95_cost_saving_hi": 30.28,
+            "cert_rate_gain_pp": 5.0,
+            "ci95_cert_gain_lo_pp": -6.67,
+            "ci95_cert_gain_hi_pp": 18.33
           },
           "vs_single_witness": {
-            "cost_saving_pct": 1.12,
-            "ci95_cost_saving_lo": -9.59,
-            "ci95_cost_saving_hi": 10.89,
-            "cert_rate_gain_pp": 1.67,
-            "ci95_cert_gain_lo_pp": -10.0,
-            "ci95_cert_gain_hi_pp": 11.67
+            "cost_saving_pct": 8.62,
+            "ci95_cost_saving_lo": -3.77,
+            "ci95_cost_saving_hi": 18.85,
+            "cert_rate_gain_pp": 5.0,
+            "ci95_cert_gain_lo_pp": -3.33,
+            "ci95_cert_gain_hi_pp": 13.33
           },
           "vs_topk_witness": {
-            "cost_saving_pct": -8.09,
-            "ci95_cost_saving_lo": -21.52,
-            "ci95_cost_saving_hi": 3.69,
-            "cert_rate_gain_pp": -3.33,
-            "ci95_cert_gain_lo_pp": -13.33,
+            "cost_saving_pct": 0.11,
+            "ci95_cost_saving_lo": -10.01,
+            "ci95_cost_saving_hi": 8.91,
+            "cert_rate_gain_pp": 0.0,
+            "ci95_cert_gain_lo_pp": -8.33,
             "ci95_cert_gain_hi_pp": 8.33
           }
         }
@@ -4495,7 +4495,7 @@
               "se_cost": 11.19,
               "mean_cost_frac_of_cap": 0.5298,
               "mean_true_regret": 0.0075,
-              "mean_ms_per_step": 38.2,
+              "mean_ms_per_step": 21.08,
               "median_cost_over_lb": 3.87,
               "regret_curve": [
                 0.0728,
@@ -4524,7 +4524,7 @@
               "se_cost": 10.03,
               "mean_cost_frac_of_cap": 0.5095,
               "mean_true_regret": 0.0075,
-              "mean_ms_per_step": 48.64,
+              "mean_ms_per_step": 30.75,
               "median_cost_over_lb": 3.12,
               "regret_curve": [
                 0.0789,
@@ -4553,7 +4553,7 @@
               "se_cost": 11.56,
               "mean_cost_frac_of_cap": 0.5847,
               "mean_true_regret": 0.0025,
-              "mean_ms_per_step": 41.06,
+              "mean_ms_per_step": 25.66,
               "median_cost_over_lb": 4.81,
               "regret_curve": [
                 0.0583,
@@ -4582,7 +4582,7 @@
               "se_cost": 10.61,
               "mean_cost_frac_of_cap": 0.4434,
               "mean_true_regret": 0.01,
-              "mean_ms_per_step": 69.93,
+              "mean_ms_per_step": 46.31,
               "median_cost_over_lb": 3.21,
               "regret_curve": [
                 0.0915,
@@ -4611,7 +4611,7 @@
               "se_cost": 8.02,
               "mean_cost_frac_of_cap": 0.4079,
               "mean_true_regret": 0.0025,
-              "mean_ms_per_step": 67.04,
+              "mean_ms_per_step": 45.54,
               "median_cost_over_lb": 4.8,
               "regret_curve": [
                 0.0871,
@@ -4634,73 +4634,73 @@
             },
             "joint_multi_witness": {
               "n_worlds": 20,
-              "cert_rate": 0.9,
+              "cert_rate": 1.0,
               "false_cert_rate": 0.0,
-              "mean_cost": 100.96,
-              "se_cost": 11.03,
-              "mean_cost_frac_of_cap": 0.4827,
-              "mean_true_regret": 0.01,
-              "mean_ms_per_step": 68.54,
-              "median_cost_over_lb": 3.13,
+              "mean_cost": 80.14,
+              "se_cost": 7.75,
+              "mean_cost_frac_of_cap": 0.3832,
+              "mean_true_regret": 0.0025,
+              "mean_ms_per_step": 44.39,
+              "median_cost_over_lb": 3.11,
               "regret_curve": [
-                0.0522,
-                0.0225,
-                0.02,
-                0.02,
-                0.0175,
+                0.0561,
                 0.0125,
-                0.01
+                0.005,
+                0.0025,
+                0.0025,
+                0.0025,
+                0.0025
               ],
               "cert_curve": [
-                0.0,
+                0.1,
                 0.4,
-                0.6,
                 0.75,
-                0.8,
                 0.9,
-                0.9
+                0.95,
+                1.0,
+                1.0
               ]
             }
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 8.9,
-              "ci95_cost_saving_lo": -21.25,
-              "ci95_cost_saving_hi": 30.91,
-              "cert_rate_gain_pp": -10.0,
-              "ci95_cert_gain_lo_pp": -25.0,
+              "cost_saving_pct": 27.68,
+              "ci95_cost_saving_lo": 10.85,
+              "ci95_cost_saving_hi": 41.4,
+              "cert_rate_gain_pp": 0.0,
+              "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 0.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 5.27,
-              "ci95_cost_saving_lo": -18.89,
-              "ci95_cost_saving_hi": 25.43,
-              "cert_rate_gain_pp": 0.0,
-              "ci95_cert_gain_lo_pp": -20.0,
-              "ci95_cert_gain_hi_pp": 20.0
-            },
-            "vs_outcome_directed": {
-              "cost_saving_pct": 17.44,
-              "ci95_cost_saving_lo": -4.44,
-              "ci95_cost_saving_hi": 36.23,
-              "cert_rate_gain_pp": 5.0,
-              "ci95_cert_gain_lo_pp": -15.0,
+              "cost_saving_pct": 24.8,
+              "ci95_cost_saving_lo": 6.08,
+              "ci95_cost_saving_hi": 39.09,
+              "cert_rate_gain_pp": 10.0,
+              "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 25.0
             },
+            "vs_outcome_directed": {
+              "cost_saving_pct": 34.46,
+              "ci95_cost_saving_lo": 15.63,
+              "ci95_cost_saving_hi": 49.46,
+              "cert_rate_gain_pp": 15.0,
+              "ci95_cert_gain_lo_pp": 0.0,
+              "ci95_cert_gain_hi_pp": 30.0
+            },
             "vs_single_witness": {
-              "cost_saving_pct": -8.85,
-              "ci95_cost_saving_lo": -32.51,
-              "ci95_cost_saving_hi": 8.77,
-              "cert_rate_gain_pp": 0.0,
-              "ci95_cert_gain_lo_pp": -15.0,
-              "ci95_cert_gain_hi_pp": 15.0
+              "cost_saving_pct": 13.6,
+              "ci95_cost_saving_lo": -10.29,
+              "ci95_cost_saving_hi": 31.15,
+              "cert_rate_gain_pp": 10.0,
+              "ci95_cert_gain_lo_pp": 0.0,
+              "ci95_cert_gain_hi_pp": 25.0
             },
             "vs_topk_witness": {
-              "cost_saving_pct": -18.33,
-              "ci95_cost_saving_lo": -51.21,
-              "ci95_cost_saving_hi": 7.29,
-              "cert_rate_gain_pp": -10.0,
-              "ci95_cert_gain_lo_pp": -25.0,
+              "cost_saving_pct": 6.07,
+              "ci95_cost_saving_lo": -14.02,
+              "ci95_cost_saving_hi": 22.31,
+              "cert_rate_gain_pp": 0.0,
+              "ci95_cert_gain_lo_pp": 0.0,
               "ci95_cert_gain_hi_pp": 0.0
             }
           }
@@ -4715,7 +4715,7 @@
               "se_cost": 14.57,
               "mean_cost_frac_of_cap": 0.7587,
               "mean_true_regret": 0.0135,
-              "mean_ms_per_step": 36.0,
+              "mean_ms_per_step": 19.1,
               "median_cost_over_lb": 4.94,
               "regret_curve": [
                 0.1238,
@@ -4744,7 +4744,7 @@
               "se_cost": 9.65,
               "mean_cost_frac_of_cap": 0.8141,
               "mean_true_regret": 0.0128,
-              "mean_ms_per_step": 43.11,
+              "mean_ms_per_step": 25.39,
               "median_cost_over_lb": 8.53,
               "regret_curve": [
                 0.172,
@@ -4773,7 +4773,7 @@
               "se_cost": 10.03,
               "mean_cost_frac_of_cap": 0.6628,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 44.28,
+              "mean_ms_per_step": 26.67,
               "median_cost_over_lb": 4.19,
               "regret_curve": [
                 0.17,
@@ -4802,7 +4802,7 @@
               "se_cost": 12.82,
               "mean_cost_frac_of_cap": 0.623,
               "mean_true_regret": 0.0124,
-              "mean_ms_per_step": 63.8,
+              "mean_ms_per_step": 42.54,
               "median_cost_over_lb": 4.79,
               "regret_curve": [
                 0.1942,
@@ -4831,7 +4831,7 @@
               "se_cost": 11.52,
               "mean_cost_frac_of_cap": 0.5607,
               "mean_true_regret": 0.0124,
-              "mean_ms_per_step": 79.48,
+              "mean_ms_per_step": 47.66,
               "median_cost_over_lb": 5.52,
               "regret_curve": [
                 0.1713,
@@ -4854,74 +4854,74 @@
             },
             "joint_multi_witness": {
               "n_worlds": 20,
-              "cert_rate": 0.85,
+              "cert_rate": 1.0,
               "false_cert_rate": 0.0,
-              "mean_cost": 122.41,
-              "se_cost": 10.35,
-              "mean_cost_frac_of_cap": 0.5853,
-              "mean_true_regret": 0.0069,
-              "mean_ms_per_step": 89.7,
-              "median_cost_over_lb": 5.24,
+              "mean_cost": 111.11,
+              "se_cost": 8.8,
+              "mean_cost_frac_of_cap": 0.5312,
+              "mean_true_regret": 0.0025,
+              "mean_ms_per_step": 45.85,
+              "median_cost_over_lb": 5.93,
               "regret_curve": [
-                0.1743,
-                0.077,
-                0.0305,
-                0.0162,
-                0.0137,
-                0.0069,
-                0.0069
+                0.1544,
+                0.0688,
+                0.0135,
+                0.005,
+                0.005,
+                0.0025,
+                0.0025
               ],
               "cert_curve": [
                 0.0,
-                0.05,
+                0.15,
                 0.55,
-                0.75,
-                0.8,
                 0.85,
-                0.85
+                0.85,
+                1.0,
+                1.0
               ]
             }
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 22.86,
-              "ci95_cost_saving_lo": 1.85,
-              "ci95_cost_saving_hi": 37.31,
-              "cert_rate_gain_pp": 35.0,
-              "ci95_cert_gain_lo_pp": 10.0,
-              "ci95_cert_gain_hi_pp": 60.0
+              "cost_saving_pct": 29.99,
+              "ci95_cost_saving_lo": 12.11,
+              "ci95_cost_saving_hi": 44.3,
+              "cert_rate_gain_pp": 50.0,
+              "ci95_cert_gain_lo_pp": 30.0,
+              "ci95_cert_gain_hi_pp": 70.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 28.11,
-              "ci95_cost_saving_lo": 10.63,
-              "ci95_cost_saving_hi": 41.34,
-              "cert_rate_gain_pp": 20.0,
-              "ci95_cert_gain_lo_pp": -5.0,
-              "ci95_cert_gain_hi_pp": 45.0
+              "cost_saving_pct": 34.75,
+              "ci95_cost_saving_lo": 22.35,
+              "ci95_cost_saving_hi": 45.54,
+              "cert_rate_gain_pp": 35.0,
+              "ci95_cert_gain_lo_pp": 15.0,
+              "ci95_cert_gain_hi_pp": 55.0
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 11.7,
-              "ci95_cost_saving_lo": -5.58,
-              "ci95_cost_saving_hi": 26.33,
-              "cert_rate_gain_pp": 0.0,
-              "ci95_cert_gain_lo_pp": -20.0,
-              "ci95_cert_gain_hi_pp": 20.0
+              "cost_saving_pct": 19.85,
+              "ci95_cost_saving_lo": 2.83,
+              "ci95_cost_saving_hi": 34.86,
+              "cert_rate_gain_pp": 15.0,
+              "ci95_cert_gain_lo_pp": 0.0,
+              "ci95_cert_gain_hi_pp": 30.0
             },
             "vs_single_witness": {
-              "cost_saving_pct": 6.05,
-              "ci95_cost_saving_lo": -14.34,
-              "ci95_cost_saving_hi": 23.02,
-              "cert_rate_gain_pp": 0.0,
-              "ci95_cert_gain_lo_pp": -25.0,
-              "ci95_cert_gain_hi_pp": 25.0
+              "cost_saving_pct": 14.72,
+              "ci95_cost_saving_lo": -10.28,
+              "ci95_cost_saving_hi": 33.47,
+              "cert_rate_gain_pp": 15.0,
+              "ci95_cert_gain_lo_pp": 0.0,
+              "ci95_cert_gain_hi_pp": 30.0
             },
             "vs_topk_witness": {
-              "cost_saving_pct": -4.38,
-              "ci95_cost_saving_lo": -32.05,
-              "ci95_cost_saving_hi": 16.82,
-              "cert_rate_gain_pp": 0.0,
-              "ci95_cert_gain_lo_pp": -20.0,
-              "ci95_cert_gain_hi_pp": 20.0
+              "cost_saving_pct": 5.26,
+              "ci95_cost_saving_lo": -12.39,
+              "ci95_cost_saving_hi": 19.97,
+              "cert_rate_gain_pp": 15.0,
+              "ci95_cert_gain_lo_pp": 0.0,
+              "ci95_cert_gain_hi_pp": 30.0
             }
           }
         },
@@ -4935,7 +4935,7 @@
               "se_cost": 13.0,
               "mean_cost_frac_of_cap": 0.8127,
               "mean_true_regret": 0.0397,
-              "mean_ms_per_step": 39.4,
+              "mean_ms_per_step": 19.77,
               "median_cost_over_lb": 6.17,
               "regret_curve": [
                 0.1441,
@@ -4964,7 +4964,7 @@
               "se_cost": 10.37,
               "mean_cost_frac_of_cap": 0.7528,
               "mean_true_regret": 0.005,
-              "mean_ms_per_step": 53.46,
+              "mean_ms_per_step": 27.2,
               "median_cost_over_lb": 5.82,
               "regret_curve": [
                 0.1164,
@@ -4993,7 +4993,7 @@
               "se_cost": 11.73,
               "mean_cost_frac_of_cap": 0.7004,
               "mean_true_regret": 0.0025,
-              "mean_ms_per_step": 57.51,
+              "mean_ms_per_step": 29.62,
               "median_cost_over_lb": 2.98,
               "regret_curve": [
                 0.1373,
@@ -5022,7 +5022,7 @@
               "se_cost": 12.35,
               "mean_cost_frac_of_cap": 0.6536,
               "mean_true_regret": 0.0174,
-              "mean_ms_per_step": 257.74,
+              "mean_ms_per_step": 147.71,
               "median_cost_over_lb": 5.21,
               "regret_curve": [
                 0.1204,
@@ -5051,7 +5051,7 @@
               "se_cost": 12.69,
               "mean_cost_frac_of_cap": 0.6048,
               "mean_true_regret": 0.0174,
-              "mean_ms_per_step": 214.79,
+              "mean_ms_per_step": 139.86,
               "median_cost_over_lb": 4.31,
               "regret_curve": [
                 0.229,
@@ -5074,74 +5074,74 @@
             },
             "joint_multi_witness": {
               "n_worlds": 20,
-              "cert_rate": 0.8,
+              "cert_rate": 0.65,
               "false_cert_rate": 0.0,
-              "mean_cost": 132.34,
-              "se_cost": 11.84,
-              "mean_cost_frac_of_cap": 0.6327,
-              "mean_true_regret": 0.02,
-              "mean_ms_per_step": 196.81,
-              "median_cost_over_lb": 6.36,
+              "mean_cost": 137.48,
+              "se_cost": 14.16,
+              "mean_cost_frac_of_cap": 0.6573,
+              "mean_true_regret": 0.0275,
+              "mean_ms_per_step": 173.52,
+              "median_cost_over_lb": 5.61,
               "regret_curve": [
-                0.1962,
-                0.0357,
-                0.0282,
-                0.0257,
-                0.0232,
-                0.0232,
-                0.02
+                0.1167,
+                0.0376,
+                0.0351,
+                0.0482,
+                0.0275,
+                0.0275,
+                0.0275
               ],
               "cert_curve": [
                 0.0,
-                0.1,
+                0.2,
                 0.45,
-                0.6,
-                0.75,
-                0.75,
-                0.8
+                0.55,
+                0.55,
+                0.65,
+                0.65
               ]
             }
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 22.15,
-              "ci95_cost_saving_lo": 4.55,
-              "ci95_cost_saving_hi": 36.85,
-              "cert_rate_gain_pp": 30.0,
-              "ci95_cert_gain_lo_pp": 0.0,
-              "ci95_cert_gain_hi_pp": 55.0
+              "cost_saving_pct": 19.12,
+              "ci95_cost_saving_lo": -2.57,
+              "ci95_cost_saving_hi": 36.65,
+              "cert_rate_gain_pp": 15.0,
+              "ci95_cert_gain_lo_pp": -20.0,
+              "ci95_cert_gain_hi_pp": 50.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 15.95,
-              "ci95_cost_saving_lo": -1.51,
-              "ci95_cost_saving_hi": 30.95,
-              "cert_rate_gain_pp": 5.0,
-              "ci95_cert_gain_lo_pp": -25.0,
-              "ci95_cert_gain_hi_pp": 30.12
+              "cost_saving_pct": 12.68,
+              "ci95_cost_saving_lo": -8.83,
+              "ci95_cost_saving_hi": 30.32,
+              "cert_rate_gain_pp": -10.0,
+              "ci95_cert_gain_lo_pp": -45.0,
+              "ci95_cert_gain_hi_pp": 20.0
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 9.66,
-              "ci95_cost_saving_lo": -9.68,
-              "ci95_cost_saving_hi": 26.27,
-              "cert_rate_gain_pp": 0.0,
-              "ci95_cert_gain_lo_pp": -25.0,
-              "ci95_cert_gain_hi_pp": 25.0
+              "cost_saving_pct": 6.15,
+              "ci95_cost_saving_lo": -19.91,
+              "ci95_cost_saving_hi": 27.96,
+              "cert_rate_gain_pp": -15.0,
+              "ci95_cert_gain_lo_pp": -45.0,
+              "ci95_cert_gain_hi_pp": 15.0
             },
             "vs_single_witness": {
-              "cost_saving_pct": 3.19,
-              "ci95_cost_saving_lo": -12.52,
-              "ci95_cost_saving_hi": 16.79,
-              "cert_rate_gain_pp": 5.0,
-              "ci95_cert_gain_lo_pp": -10.0,
-              "ci95_cert_gain_hi_pp": 25.0
+              "cost_saving_pct": -0.57,
+              "ci95_cost_saving_lo": -14.39,
+              "ci95_cost_saving_hi": 12.94,
+              "cert_rate_gain_pp": -10.0,
+              "ci95_cert_gain_lo_pp": -25.0,
+              "ci95_cert_gain_hi_pp": 0.0
             },
             "vs_topk_witness": {
-              "cost_saving_pct": -4.62,
-              "ci95_cost_saving_lo": -16.28,
-              "ci95_cost_saving_hi": 6.5,
-              "cert_rate_gain_pp": 0.0,
-              "ci95_cert_gain_lo_pp": -20.0,
-              "ci95_cert_gain_hi_pp": 20.0
+              "cost_saving_pct": -8.68,
+              "ci95_cost_saving_lo": -25.43,
+              "ci95_cost_saving_hi": 3.4,
+              "cert_rate_gain_pp": -15.0,
+              "ci95_cert_gain_lo_pp": -30.0,
+              "ci95_cert_gain_hi_pp": 0.0
             }
           }
         }
@@ -5158,7 +5158,7 @@
             "se_cost": 14.31,
             "mean_cost_frac_of_cap": 0.5715,
             "mean_true_regret": 0.0075,
-            "mean_ms_per_step": 31.24,
+            "mean_ms_per_step": 22.62,
             "median_cost_over_lb": 2.92,
             "regret_curve": [
               0.072,
@@ -5187,7 +5187,7 @@
             "se_cost": 13.88,
             "mean_cost_frac_of_cap": 0.5337,
             "mean_true_regret": 0.0175,
-            "mean_ms_per_step": 39.72,
+            "mean_ms_per_step": 29.76,
             "median_cost_over_lb": 4.98,
             "regret_curve": [
               0.1056,
@@ -5216,7 +5216,7 @@
             "se_cost": 22.45,
             "mean_cost_frac_of_cap": 0.5611,
             "mean_true_regret": 0.0136,
-            "mean_ms_per_step": 42.13,
+            "mean_ms_per_step": 30.82,
             "median_cost_over_lb": 4.15,
             "regret_curve": [
               0.1075,
@@ -5245,7 +5245,7 @@
             "se_cost": 25.96,
             "mean_cost_frac_of_cap": 0.5891,
             "mean_true_regret": 0.0164,
-            "mean_ms_per_step": 103.4,
+            "mean_ms_per_step": 65.88,
             "median_cost_over_lb": 4.46,
             "regret_curve": [
               0.138,
@@ -5274,7 +5274,7 @@
             "se_cost": 21.89,
             "mean_cost_frac_of_cap": 0.4894,
             "mean_true_regret": 0.006,
-            "mean_ms_per_step": 85.1,
+            "mean_ms_per_step": 59.05,
             "median_cost_over_lb": 3.81,
             "regret_curve": [
               0.0896,
@@ -5297,74 +5297,74 @@
           },
           "joint_multi_witness": {
             "n_worlds": 60,
-            "cert_rate": 0.9333,
+            "cert_rate": 0.9,
             "false_cert_rate": 0.0,
-            "mean_cost": 145.35,
-            "se_cost": 20.47,
-            "mean_cost_frac_of_cap": 0.4952,
-            "mean_true_regret": 0.0096,
-            "mean_ms_per_step": 98.88,
-            "median_cost_over_lb": 4.31,
+            "mean_cost": 158.18,
+            "se_cost": 21.88,
+            "mean_cost_frac_of_cap": 0.5247,
+            "mean_true_regret": 0.0112,
+            "mean_ms_per_step": 63.16,
+            "median_cost_over_lb": 4.05,
             "regret_curve": [
-              0.1184,
-              0.0523,
-              0.0286,
-              0.0139,
-              0.0123,
-              0.0096,
-              0.0096
+              0.0941,
+              0.0577,
+              0.0271,
+              0.0159,
+              0.0112,
+              0.0112,
+              0.0112
             ],
             "cert_curve": [
-              0.05,
-              0.3167,
+              0.0,
+              0.2833,
               0.6,
-              0.7167,
+              0.7333,
+              0.8333,
               0.8833,
-              0.9333,
-              0.9333
+              0.9
             ]
           }
         },
         "paired_joint_mw": {
           "vs_equal": {
-            "cost_saving_pct": -4.46,
-            "ci95_cost_saving_lo": -26.99,
-            "ci95_cost_saving_hi": 15.52,
-            "cert_rate_gain_pp": 25.0,
-            "ci95_cert_gain_lo_pp": 11.67,
-            "ci95_cert_gain_hi_pp": 38.33
+            "cost_saving_pct": -13.69,
+            "ci95_cost_saving_lo": -34.52,
+            "ci95_cost_saving_hi": 3.99,
+            "cert_rate_gain_pp": 21.67,
+            "ci95_cert_gain_lo_pp": 6.67,
+            "ci95_cert_gain_hi_pp": 35.0
           },
           "vs_max_var": {
-            "cost_saving_pct": -6.16,
-            "ci95_cost_saving_lo": -26.1,
-            "ci95_cost_saving_hi": 12.1,
-            "cert_rate_gain_pp": 28.33,
-            "ci95_cert_gain_lo_pp": 15.0,
-            "ci95_cert_gain_hi_pp": 43.33
+            "cost_saving_pct": -15.54,
+            "ci95_cost_saving_lo": -36.69,
+            "ci95_cost_saving_hi": 2.93,
+            "cert_rate_gain_pp": 25.0,
+            "ci95_cert_gain_lo_pp": 10.0,
+            "ci95_cert_gain_hi_pp": 38.37
           },
           "vs_outcome_directed": {
-            "cost_saving_pct": 11.21,
-            "ci95_cost_saving_lo": -12.16,
-            "ci95_cost_saving_hi": 30.25,
-            "cert_rate_gain_pp": 15.0,
-            "ci95_cert_gain_lo_pp": 4.96,
-            "ci95_cert_gain_hi_pp": 26.67
+            "cost_saving_pct": 3.37,
+            "ci95_cost_saving_lo": -17.95,
+            "ci95_cost_saving_hi": 18.87,
+            "cert_rate_gain_pp": 11.67,
+            "ci95_cert_gain_lo_pp": -1.67,
+            "ci95_cert_gain_hi_pp": 25.0
           },
           "vs_single_witness": {
-            "cost_saving_pct": 21.62,
-            "ci95_cost_saving_lo": 6.59,
-            "ci95_cost_saving_hi": 35.22,
-            "cert_rate_gain_pp": 10.0,
-            "ci95_cert_gain_lo_pp": 0.0,
-            "ci95_cert_gain_hi_pp": 20.0
+            "cost_saving_pct": 14.69,
+            "ci95_cost_saving_lo": -5.99,
+            "ci95_cost_saving_hi": 30.43,
+            "cert_rate_gain_pp": 6.67,
+            "ci95_cert_gain_lo_pp": -5.0,
+            "ci95_cert_gain_hi_pp": 16.67
           },
           "vs_topk_witness": {
-            "cost_saving_pct": -0.07,
-            "ci95_cost_saving_lo": -23.98,
-            "ci95_cost_saving_hi": 19.51,
-            "cert_rate_gain_pp": 1.67,
-            "ci95_cert_gain_lo_pp": -6.67,
-            "ci95_cert_gain_hi_pp": 10.0
+            "cost_saving_pct": -8.91,
+            "ci95_cost_saving_lo": -32.43,
+            "ci95_cost_saving_hi": 9.86,
+            "cert_rate_gain_pp": -1.67,
+            "ci95_cert_gain_lo_pp": -10.0,
+            "ci95_cert_gain_hi_pp": 6.67
           }
         }
       },
@@ -5379,7 +5379,7 @@
               "se_cost": 2.75,
               "mean_cost_frac_of_cap": 0.6743,
               "mean_true_regret": 0.005,
-              "mean_ms_per_step": 31.97,
+              "mean_ms_per_step": 22.94,
               "median_cost_over_lb": 7.7,
               "regret_curve": [
                 0.071,
@@ -5408,7 +5408,7 @@
               "se_cost": 1.9,
               "mean_cost_frac_of_cap": 0.5085,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 48.75,
+              "mean_ms_per_step": 41.84,
               "median_cost_over_lb": 4.98,
               "regret_curve": [
                 0.1352,
@@ -5437,7 +5437,7 @@
               "se_cost": 2.66,
               "mean_cost_frac_of_cap": 0.5539,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 43.07,
+              "mean_ms_per_step": 34.31,
               "median_cost_over_lb": 3.99,
               "regret_curve": [
                 0.0586,
@@ -5466,7 +5466,7 @@
               "se_cost": 2.97,
               "mean_cost_frac_of_cap": 0.5205,
               "mean_true_regret": 0.01,
-              "mean_ms_per_step": 180.1,
+              "mean_ms_per_step": 103.85,
               "median_cost_over_lb": 5.71,
               "regret_curve": [
                 0.1346,
@@ -5495,7 +5495,7 @@
               "se_cost": 2.87,
               "mean_cost_frac_of_cap": 0.4996,
               "mean_true_regret": 0.0075,
-              "mean_ms_per_step": 121.44,
+              "mean_ms_per_step": 73.06,
               "median_cost_over_lb": 7.41,
               "regret_curve": [
                 0.0473,
@@ -5520,27 +5520,27 @@
               "n_worlds": 20,
               "cert_rate": 0.9,
               "false_cert_rate": 0.0,
-              "mean_cost": 24.46,
-              "se_cost": 2.72,
-              "mean_cost_frac_of_cap": 0.5065,
-              "mean_true_regret": 0.0105,
-              "mean_ms_per_step": 150.45,
-              "median_cost_over_lb": 6.56,
+              "mean_cost": 22.34,
+              "se_cost": 2.5,
+              "mean_cost_frac_of_cap": 0.4625,
+              "mean_true_regret": 0.0075,
+              "mean_ms_per_step": 91.74,
+              "median_cost_over_lb": 5.89,
               "regret_curve": [
-                0.1205,
-                0.0283,
-                0.0324,
-                0.0155,
-                0.013,
-                0.0105,
-                0.0105
+                0.061,
+                0.0589,
+                0.0153,
+                0.01,
+                0.0075,
+                0.0075,
+                0.0075
               ],
               "cert_curve": [
-                0.05,
+                0.0,
                 0.35,
-                0.6,
-                0.65,
-                0.85,
+                0.75,
+                0.8,
+                0.9,
                 0.9,
                 0.9
               ]
@@ -5548,44 +5548,44 @@
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 24.88,
-              "ci95_cost_saving_lo": 7.67,
-              "ci95_cost_saving_hi": 40.97,
+              "cost_saving_pct": 31.41,
+              "ci95_cost_saving_lo": 6.09,
+              "ci95_cost_saving_hi": 47.86,
               "cert_rate_gain_pp": 15.0,
-              "ci95_cert_gain_lo_pp": -5.0,
-              "ci95_cert_gain_hi_pp": 35.0
+              "ci95_cert_gain_lo_pp": -10.0,
+              "ci95_cert_gain_hi_pp": 40.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 0.39,
-              "ci95_cost_saving_lo": -23.75,
-              "ci95_cost_saving_hi": 19.41,
+              "cost_saving_pct": 9.04,
+              "ci95_cost_saving_lo": -17.43,
+              "ci95_cost_saving_hi": 29.44,
               "cert_rate_gain_pp": -10.0,
               "ci95_cert_gain_lo_pp": -25.0,
               "ci95_cert_gain_hi_pp": 0.0
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 8.56,
-              "ci95_cost_saving_lo": -23.36,
-              "ci95_cost_saving_hi": 32.39,
+              "cost_saving_pct": 16.5,
+              "ci95_cost_saving_lo": -14.2,
+              "ci95_cost_saving_hi": 37.79,
               "cert_rate_gain_pp": 5.0,
-              "ci95_cert_gain_lo_pp": -10.0,
-              "ci95_cert_gain_hi_pp": 20.0
+              "ci95_cert_gain_lo_pp": -20.0,
+              "ci95_cert_gain_hi_pp": 25.0
             },
             "vs_single_witness": {
-              "cost_saving_pct": 2.68,
-              "ci95_cost_saving_lo": -19.99,
-              "ci95_cost_saving_hi": 19.61,
+              "cost_saving_pct": 11.14,
+              "ci95_cost_saving_lo": -14.95,
+              "ci95_cost_saving_hi": 29.82,
               "cert_rate_gain_pp": 5.0,
               "ci95_cert_gain_lo_pp": -10.0,
               "ci95_cert_gain_hi_pp": 20.0
             },
             "vs_topk_witness": {
-              "cost_saving_pct": -1.39,
-              "ci95_cost_saving_lo": -38.91,
-              "ci95_cost_saving_hi": 26.11,
+              "cost_saving_pct": 7.42,
+              "ci95_cost_saving_lo": -3.21,
+              "ci95_cost_saving_hi": 16.21,
               "cert_rate_gain_pp": 5.0,
-              "ci95_cert_gain_lo_pp": -15.0,
-              "ci95_cert_gain_hi_pp": 30.0
+              "ci95_cert_gain_lo_pp": 0.0,
+              "ci95_cert_gain_hi_pp": 15.0
             }
           }
         },
@@ -5599,7 +5599,7 @@
               "se_cost": 10.96,
               "mean_cost_frac_of_cap": 0.6509,
               "mean_true_regret": 0.005,
-              "mean_ms_per_step": 28.2,
+              "mean_ms_per_step": 20.8,
               "median_cost_over_lb": 2.84,
               "regret_curve": [
                 0.0818,
@@ -5628,7 +5628,7 @@
               "se_cost": 8.41,
               "mean_cost_frac_of_cap": 0.7181,
               "mean_true_regret": 0.0192,
-              "mean_ms_per_step": 37.89,
+              "mean_ms_per_step": 25.2,
               "median_cost_over_lb": 5.14,
               "regret_curve": [
                 0.0963,
@@ -5657,7 +5657,7 @@
               "se_cost": 11.63,
               "mean_cost_frac_of_cap": 0.618,
               "mean_true_regret": 0.0075,
-              "mean_ms_per_step": 45.79,
+              "mean_ms_per_step": 33.57,
               "median_cost_over_lb": 3.26,
               "regret_curve": [
                 0.1314,
@@ -5686,7 +5686,7 @@
               "se_cost": 9.25,
               "mean_cost_frac_of_cap": 0.6466,
               "mean_true_regret": 0.008,
-              "mean_ms_per_step": 72.62,
+              "mean_ms_per_step": 51.58,
               "median_cost_over_lb": 3.72,
               "regret_curve": [
                 0.1563,
@@ -5715,7 +5715,7 @@
               "se_cost": 8.3,
               "mean_cost_frac_of_cap": 0.5041,
               "mean_true_regret": 0.0025,
-              "mean_ms_per_step": 77.55,
+              "mean_ms_per_step": 59.54,
               "median_cost_over_lb": 3.38,
               "regret_curve": [
                 0.1453,
@@ -5738,74 +5738,74 @@
             },
             "joint_multi_witness": {
               "n_worlds": 20,
-              "cert_rate": 0.95,
+              "cert_rate": 0.85,
               "false_cert_rate": 0.0,
-              "mean_cost": 90.36,
-              "se_cost": 7.86,
-              "mean_cost_frac_of_cap": 0.5184,
-              "mean_true_regret": 0.0077,
-              "mean_ms_per_step": 92.09,
-              "median_cost_over_lb": 4.13,
+              "mean_cost": 107.62,
+              "se_cost": 9.94,
+              "mean_cost_frac_of_cap": 0.6175,
+              "mean_true_regret": 0.0186,
+              "mean_ms_per_step": 60.08,
+              "median_cost_over_lb": 4.21,
               "regret_curve": [
-                0.1506,
-                0.0757,
-                0.0283,
-                0.0102,
-                0.0077,
-                0.0077,
-                0.0077
+                0.1368,
+                0.0661,
+                0.0313,
+                0.0211,
+                0.0186,
+                0.0186,
+                0.0186
               ],
               "cert_curve": [
                 0.0,
                 0.15,
-                0.55,
+                0.4,
+                0.6,
                 0.75,
-                0.9,
-                0.95,
-                0.95
+                0.8,
+                0.85
               ]
             }
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 20.35,
-              "ci95_cost_saving_lo": -2.07,
-              "ci95_cost_saving_hi": 37.49,
-              "cert_rate_gain_pp": 10.0,
-              "ci95_cert_gain_lo_pp": -5.0,
-              "ci95_cert_gain_hi_pp": 30.0
+              "cost_saving_pct": 5.13,
+              "ci95_cost_saving_lo": -18.52,
+              "ci95_cost_saving_hi": 22.57,
+              "cert_rate_gain_pp": 0.0,
+              "ci95_cert_gain_lo_pp": -25.0,
+              "ci95_cert_gain_hi_pp": 25.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 27.81,
-              "ci95_cost_saving_lo": 9.8,
-              "ci95_cost_saving_hi": 41.43,
-              "cert_rate_gain_pp": 25.0,
-              "ci95_cert_gain_lo_pp": 0.0,
-              "ci95_cert_gain_hi_pp": 50.0
+              "cost_saving_pct": 14.02,
+              "ci95_cost_saving_lo": -6.46,
+              "ci95_cost_saving_hi": 29.4,
+              "cert_rate_gain_pp": 15.0,
+              "ci95_cert_gain_lo_pp": -10.0,
+              "ci95_cert_gain_hi_pp": 40.0
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 16.1,
-              "ci95_cost_saving_lo": -11.16,
-              "ci95_cost_saving_hi": 35.96,
-              "cert_rate_gain_pp": 15.0,
-              "ci95_cert_gain_lo_pp": -5.0,
-              "ci95_cert_gain_hi_pp": 35.0
-            },
-            "vs_single_witness": {
-              "cost_saving_pct": 19.83,
-              "ci95_cost_saving_lo": 6.67,
-              "ci95_cost_saving_hi": 32.24,
-              "cert_rate_gain_pp": 10.0,
-              "ci95_cert_gain_lo_pp": -10.0,
+              "cost_saving_pct": 0.08,
+              "ci95_cost_saving_lo": -35.77,
+              "ci95_cost_saving_hi": 25.06,
+              "cert_rate_gain_pp": 5.0,
+              "ci95_cert_gain_lo_pp": -20.0,
               "ci95_cert_gain_hi_pp": 30.0
             },
-            "vs_topk_witness": {
-              "cost_saving_pct": -2.84,
-              "ci95_cost_saving_lo": -24.03,
-              "ci95_cost_saving_hi": 14.93,
+            "vs_single_witness": {
+              "cost_saving_pct": 4.51,
+              "ci95_cost_saving_lo": -18.49,
+              "ci95_cost_saving_hi": 24.54,
               "cert_rate_gain_pp": 0.0,
-              "ci95_cert_gain_lo_pp": -15.0,
-              "ci95_cert_gain_hi_pp": 15.0
+              "ci95_cert_gain_lo_pp": -20.0,
+              "ci95_cert_gain_hi_pp": 20.0
+            },
+            "vs_topk_witness": {
+              "cost_saving_pct": -22.48,
+              "ci95_cost_saving_lo": -48.67,
+              "ci95_cost_saving_hi": -2.13,
+              "cert_rate_gain_pp": -10.0,
+              "ci95_cert_gain_lo_pp": -30.0,
+              "ci95_cert_gain_hi_pp": 10.0
             }
           }
         },
@@ -5819,7 +5819,7 @@
               "se_cost": 15.09,
               "mean_cost_frac_of_cap": 0.3893,
               "mean_true_regret": 0.0125,
-              "mean_ms_per_step": 33.54,
+              "mean_ms_per_step": 24.14,
               "median_cost_over_lb": 2.92,
               "regret_curve": [
                 0.0632,
@@ -5848,7 +5848,7 @@
               "se_cost": 15.4,
               "mean_cost_frac_of_cap": 0.3744,
               "mean_true_regret": 0.0331,
-              "mean_ms_per_step": 32.53,
+              "mean_ms_per_step": 22.23,
               "median_cost_over_lb": null,
               "regret_curve": [
                 0.0852,
@@ -5877,7 +5877,7 @@
               "se_cost": 37.95,
               "mean_cost_frac_of_cap": 0.5115,
               "mean_true_regret": 0.0334,
-              "mean_ms_per_step": 37.53,
+              "mean_ms_per_step": 24.58,
               "median_cost_over_lb": 4.95,
               "regret_curve": [
                 0.1326,
@@ -5906,7 +5906,7 @@
               "se_cost": 41.18,
               "mean_cost_frac_of_cap": 0.6002,
               "mean_true_regret": 0.0314,
-              "mean_ms_per_step": 57.47,
+              "mean_ms_per_step": 42.21,
               "median_cost_over_lb": 5.39,
               "regret_curve": [
                 0.1233,
@@ -5935,7 +5935,7 @@
               "se_cost": 41.99,
               "mean_cost_frac_of_cap": 0.4643,
               "mean_true_regret": 0.0081,
-              "mean_ms_per_step": 56.31,
+              "mean_ms_per_step": 44.56,
               "median_cost_over_lb": 3.91,
               "regret_curve": [
                 0.0764,
@@ -5960,27 +5960,27 @@
               "n_worlds": 20,
               "cert_rate": 0.95,
               "false_cert_rate": 0.0,
-              "mean_cost": 321.21,
-              "se_cost": 35.74,
-              "mean_cost_frac_of_cap": 0.4607,
-              "mean_true_regret": 0.0106,
-              "mean_ms_per_step": 54.12,
-              "median_cost_over_lb": 4.74,
+              "mean_cost": 344.58,
+              "se_cost": 37.71,
+              "mean_cost_frac_of_cap": 0.4942,
+              "mean_true_regret": 0.0075,
+              "mean_ms_per_step": 37.67,
+              "median_cost_over_lb": 3.89,
               "regret_curve": [
-                0.084,
-                0.0528,
-                0.0251,
-                0.016,
-                0.016,
-                0.0106,
-                0.0106
+                0.0847,
+                0.0481,
+                0.0347,
+                0.0166,
+                0.0075,
+                0.0075,
+                0.0075
               ],
               "cert_curve": [
-                0.1,
-                0.45,
+                0.0,
+                0.35,
                 0.65,
-                0.75,
-                0.9,
+                0.8,
+                0.85,
                 0.95,
                 0.95
               ]
@@ -5988,44 +5988,44 @@
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": -18.35,
-              "ci95_cost_saving_lo": -52.04,
-              "ci95_cost_saving_hi": 8.41,
+              "cost_saving_pct": -26.96,
+              "ci95_cost_saving_lo": -53.81,
+              "ci95_cost_saving_hi": -1.61,
               "cert_rate_gain_pp": 50.0,
               "ci95_cert_gain_lo_pp": 30.0,
               "ci95_cert_gain_hi_pp": 70.0
             },
             "vs_max_var": {
-              "cost_saving_pct": -23.07,
-              "ci95_cost_saving_lo": -50.28,
-              "ci95_cost_saving_hi": 1.9,
+              "cost_saving_pct": -32.02,
+              "ci95_cost_saving_lo": -62.06,
+              "ci95_cost_saving_hi": -5.65,
               "cert_rate_gain_pp": 70.0,
               "ci95_cert_gain_lo_pp": 50.0,
               "ci95_cert_gain_hi_pp": 90.0
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 9.93,
-              "ci95_cost_saving_lo": -21.34,
-              "ci95_cost_saving_hi": 34.1,
+              "cost_saving_pct": 3.38,
+              "ci95_cost_saving_lo": -24.28,
+              "ci95_cost_saving_hi": 23.1,
               "cert_rate_gain_pp": 25.0,
               "ci95_cert_gain_lo_pp": 5.0,
               "ci95_cert_gain_hi_pp": 45.0
             },
             "vs_single_witness": {
-              "cost_saving_pct": 23.24,
-              "ci95_cost_saving_lo": 3.52,
-              "ci95_cost_saving_hi": 39.58,
+              "cost_saving_pct": 17.65,
+              "ci95_cost_saving_lo": -9.05,
+              "ci95_cost_saving_hi": 37.02,
               "cert_rate_gain_pp": 15.0,
-              "ci95_cert_gain_lo_pp": 0.0,
-              "ci95_cert_gain_hi_pp": 30.0
+              "ci95_cert_gain_lo_pp": -5.0,
+              "ci95_cert_gain_hi_pp": 35.0
             },
             "vs_topk_witness": {
-              "cost_saving_pct": 0.78,
-              "ci95_cost_saving_lo": -32.06,
-              "ci95_cost_saving_hi": 25.51,
+              "cost_saving_pct": -6.44,
+              "ci95_cost_saving_lo": -40.41,
+              "ci95_cost_saving_hi": 17.24,
               "cert_rate_gain_pp": 0.0,
-              "ci95_cert_gain_lo_pp": 0.0,
-              "ci95_cert_gain_hi_pp": 0.0
+              "ci95_cert_gain_lo_pp": -15.0,
+              "ci95_cert_gain_hi_pp": 15.0
             }
           }
         }
@@ -6042,7 +6042,7 @@
             "se_cost": 5.69,
             "mean_cost_frac_of_cap": 0.6685,
             "mean_true_regret": 0.0081,
-            "mean_ms_per_step": 29.16,
+            "mean_ms_per_step": 20.05,
             "median_cost_over_lb": 3.88,
             "regret_curve": [
               0.0975,
@@ -6071,7 +6071,7 @@
             "se_cost": 4.69,
             "mean_cost_frac_of_cap": 0.5971,
             "mean_true_regret": 0.0064,
-            "mean_ms_per_step": 34.07,
+            "mean_ms_per_step": 25.98,
             "median_cost_over_lb": 4.81,
             "regret_curve": [
               0.115,
@@ -6100,7 +6100,7 @@
             "se_cost": 4.34,
             "mean_cost_frac_of_cap": 0.5858,
             "mean_true_regret": 0.0017,
-            "mean_ms_per_step": 43.54,
+            "mean_ms_per_step": 32.81,
             "median_cost_over_lb": 6.02,
             "regret_curve": [
               0.118,
@@ -6129,7 +6129,7 @@
             "se_cost": 4.5,
             "mean_cost_frac_of_cap": 0.5653,
             "mean_true_regret": 0.0093,
-            "mean_ms_per_step": 94.27,
+            "mean_ms_per_step": 76.11,
             "median_cost_over_lb": 3.71,
             "regret_curve": [
               0.1346,
@@ -6158,7 +6158,7 @@
             "se_cost": 4.5,
             "mean_cost_frac_of_cap": 0.4568,
             "mean_true_regret": 0.0043,
-            "mean_ms_per_step": 68.65,
+            "mean_ms_per_step": 55.49,
             "median_cost_over_lb": 2.94,
             "regret_curve": [
               0.1009,
@@ -6181,74 +6181,74 @@
           },
           "joint_multi_witness": {
             "n_worlds": 60,
-            "cert_rate": 0.85,
+            "cert_rate": 0.9333,
             "false_cert_rate": 0.0,
-            "mean_cost": 70.89,
-            "se_cost": 4.74,
-            "mean_cost_frac_of_cap": 0.4938,
-            "mean_true_regret": 0.0129,
-            "mean_ms_per_step": 73.53,
-            "median_cost_over_lb": 4.38,
+            "mean_cost": 68.55,
+            "se_cost": 4.31,
+            "mean_cost_frac_of_cap": 0.4767,
+            "mean_true_regret": 0.0051,
+            "mean_ms_per_step": 58.69,
+            "median_cost_over_lb": 4.27,
             "regret_curve": [
-              0.1266,
-              0.0303,
-              0.0171,
-              0.0146,
-              0.0146,
-              0.0146,
-              0.0129
+              0.085,
+              0.0357,
+              0.0184,
+              0.0087,
+              0.007,
+              0.007,
+              0.0051
             ],
             "cert_curve": [
               0.0667,
-              0.35,
+              0.3833,
               0.6333,
               0.7833,
-              0.8333,
-              0.85,
-              0.85
+              0.8833,
+              0.9333,
+              0.9333
             ]
           }
         },
         "paired_joint_mw": {
           "vs_equal": {
-            "cost_saving_pct": 26.34,
-            "ci95_cost_saving_lo": 15.45,
-            "ci95_cost_saving_hi": 36.1,
-            "cert_rate_gain_pp": 6.67,
-            "ci95_cert_gain_lo_pp": -6.67,
-            "ci95_cert_gain_hi_pp": 20.0
+            "cost_saving_pct": 28.78,
+            "ci95_cost_saving_lo": 16.7,
+            "ci95_cost_saving_hi": 38.61,
+            "cert_rate_gain_pp": 15.0,
+            "ci95_cert_gain_lo_pp": 1.67,
+            "ci95_cert_gain_hi_pp": 28.33
           },
           "vs_max_var": {
-            "cost_saving_pct": 17.42,
-            "ci95_cost_saving_lo": 5.18,
-            "ci95_cost_saving_hi": 27.31,
-            "cert_rate_gain_pp": 1.67,
-            "ci95_cert_gain_lo_pp": -10.0,
-            "ci95_cert_gain_hi_pp": 13.33
+            "cost_saving_pct": 20.15,
+            "ci95_cost_saving_lo": 6.38,
+            "ci95_cost_saving_hi": 30.98,
+            "cert_rate_gain_pp": 10.0,
+            "ci95_cert_gain_lo_pp": -1.67,
+            "ci95_cert_gain_hi_pp": 20.0
           },
           "vs_outcome_directed": {
-            "cost_saving_pct": 15.34,
-            "ci95_cost_saving_lo": 2.71,
-            "ci95_cost_saving_hi": 26.35,
-            "cert_rate_gain_pp": -5.0,
-            "ci95_cert_gain_lo_pp": -16.67,
-            "ci95_cert_gain_hi_pp": 5.0
+            "cost_saving_pct": 18.14,
+            "ci95_cost_saving_lo": 5.26,
+            "ci95_cost_saving_hi": 29.8,
+            "cert_rate_gain_pp": 3.33,
+            "ci95_cert_gain_lo_pp": -6.67,
+            "ci95_cert_gain_hi_pp": 13.33
           },
           "vs_single_witness": {
-            "cost_saving_pct": 12.32,
-            "ci95_cost_saving_lo": 0.4,
-            "ci95_cost_saving_hi": 23.73,
-            "cert_rate_gain_pp": 0.0,
-            "ci95_cert_gain_lo_pp": -10.0,
-            "ci95_cert_gain_hi_pp": 10.0
+            "cost_saving_pct": 15.22,
+            "ci95_cost_saving_lo": 1.38,
+            "ci95_cost_saving_hi": 26.66,
+            "cert_rate_gain_pp": 8.33,
+            "ci95_cert_gain_lo_pp": -3.33,
+            "ci95_cert_gain_hi_pp": 18.33
           },
           "vs_topk_witness": {
-            "cost_saving_pct": -7.98,
-            "ci95_cost_saving_lo": -25.98,
-            "ci95_cost_saving_hi": 7.46,
-            "cert_rate_gain_pp": -6.67,
-            "ci95_cert_gain_lo_pp": -15.04,
-            "ci95_cert_gain_hi_pp": 1.67
+            "cost_saving_pct": -4.4,
+            "ci95_cost_saving_lo": -17.76,
+            "ci95_cost_saving_hi": 7.64,
+            "cert_rate_gain_pp": 1.67,
+            "ci95_cert_gain_lo_pp": -5.0,
+            "ci95_cert_gain_hi_pp": 10.0
           }
         }
       },
@@ -6263,7 +6263,7 @@
               "se_cost": 9.12,
               "mean_cost_frac_of_cap": 0.7175,
               "mean_true_regret": 0.0089,
-              "mean_ms_per_step": 24.92,
+              "mean_ms_per_step": 14.58,
               "median_cost_over_lb": 3.88,
               "regret_curve": [
                 0.1196,
@@ -6292,7 +6292,7 @@
               "se_cost": 7.93,
               "mean_cost_frac_of_cap": 0.574,
               "mean_true_regret": 0.0089,
-              "mean_ms_per_step": 38.03,
+              "mean_ms_per_step": 25.46,
               "median_cost_over_lb": 5.09,
               "regret_curve": [
                 0.0477,
@@ -6321,7 +6321,7 @@
               "se_cost": 7.37,
               "mean_cost_frac_of_cap": 0.6161,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 42.79,
+              "mean_ms_per_step": 31.1,
               "median_cost_over_lb": 7.39,
               "regret_curve": [
                 0.1035,
@@ -6350,7 +6350,7 @@
               "se_cost": 8.66,
               "mean_cost_frac_of_cap": 0.6302,
               "mean_true_regret": 0.0153,
-              "mean_ms_per_step": 118.23,
+              "mean_ms_per_step": 93.05,
               "median_cost_over_lb": 3.62,
               "regret_curve": [
                 0.1162,
@@ -6379,7 +6379,7 @@
               "se_cost": 9.29,
               "mean_cost_frac_of_cap": 0.454,
               "mean_true_regret": 0.0075,
-              "mean_ms_per_step": 81.14,
+              "mean_ms_per_step": 65.91,
               "median_cost_over_lb": 3.19,
               "regret_curve": [
                 0.0466,
@@ -6402,74 +6402,74 @@
             },
             "joint_multi_witness": {
               "n_worlds": 20,
-              "cert_rate": 0.8,
+              "cert_rate": 0.9,
               "false_cert_rate": 0.0,
-              "mean_cost": 68.1,
-              "se_cost": 9.06,
-              "mean_cost_frac_of_cap": 0.4884,
-              "mean_true_regret": 0.0075,
-              "mean_ms_per_step": 84.72,
-              "median_cost_over_lb": 3.8,
+              "mean_cost": 69.0,
+              "se_cost": 7.75,
+              "mean_cost_frac_of_cap": 0.4948,
+              "mean_true_regret": 0.005,
+              "mean_ms_per_step": 65.87,
+              "median_cost_over_lb": 6.05,
               "regret_curve": [
-                0.0768,
-                0.026,
-                0.0125,
-                0.01,
-                0.01,
-                0.01,
-                0.0075
+                0.0833,
+                0.0387,
+                0.0128,
+                0.0103,
+                0.005,
+                0.005,
+                0.005
               ],
               "cert_curve": [
                 0.15,
-                0.4,
-                0.65,
+                0.3,
+                0.5,
                 0.8,
-                0.8,
-                0.8,
-                0.8
+                0.85,
+                0.9,
+                0.9
               ]
             }
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 31.94,
-              "ci95_cost_saving_lo": 8.8,
-              "ci95_cost_saving_hi": 49.65,
-              "cert_rate_gain_pp": 5.0,
-              "ci95_cert_gain_lo_pp": -20.0,
-              "ci95_cert_gain_hi_pp": 30.0
+              "cost_saving_pct": 31.04,
+              "ci95_cost_saving_lo": 9.65,
+              "ci95_cost_saving_hi": 47.62,
+              "cert_rate_gain_pp": 15.0,
+              "ci95_cert_gain_lo_pp": -10.0,
+              "ci95_cert_gain_hi_pp": 40.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 14.92,
-              "ci95_cost_saving_lo": -9.35,
-              "ci95_cost_saving_hi": 33.89,
-              "cert_rate_gain_pp": -5.0,
-              "ci95_cert_gain_lo_pp": -25.0,
-              "ci95_cert_gain_hi_pp": 15.0
+              "cost_saving_pct": 13.79,
+              "ci95_cost_saving_lo": -6.22,
+              "ci95_cost_saving_hi": 29.76,
+              "cert_rate_gain_pp": 5.0,
+              "ci95_cert_gain_lo_pp": -10.0,
+              "ci95_cert_gain_hi_pp": 20.0
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 20.74,
-              "ci95_cost_saving_lo": 0.45,
-              "ci95_cost_saving_hi": 38.77,
-              "cert_rate_gain_pp": -15.0,
-              "ci95_cert_gain_lo_pp": -35.0,
-              "ci95_cert_gain_hi_pp": 5.0
+              "cost_saving_pct": 19.69,
+              "ci95_cost_saving_lo": -0.16,
+              "ci95_cost_saving_hi": 35.98,
+              "cert_rate_gain_pp": -5.0,
+              "ci95_cert_gain_lo_pp": -20.0,
+              "ci95_cert_gain_hi_pp": 10.0
             },
             "vs_single_witness": {
-              "cost_saving_pct": 22.5,
-              "ci95_cost_saving_lo": 1.94,
-              "ci95_cost_saving_hi": 40.62,
-              "cert_rate_gain_pp": 5.0,
-              "ci95_cert_gain_lo_pp": -15.0,
-              "ci95_cert_gain_hi_pp": 25.0
+              "cost_saving_pct": 21.48,
+              "ci95_cost_saving_lo": 2.27,
+              "ci95_cost_saving_hi": 37.14,
+              "cert_rate_gain_pp": 15.0,
+              "ci95_cert_gain_lo_pp": -5.0,
+              "ci95_cert_gain_hi_pp": 35.0
             },
             "vs_topk_witness": {
-              "cost_saving_pct": -7.58,
-              "ci95_cost_saving_lo": -33.03,
-              "ci95_cost_saving_hi": 12.52,
-              "cert_rate_gain_pp": 0.0,
-              "ci95_cert_gain_lo_pp": -15.0,
-              "ci95_cert_gain_hi_pp": 15.0
+              "cost_saving_pct": -9.0,
+              "ci95_cost_saving_lo": -37.58,
+              "ci95_cost_saving_hi": 11.13,
+              "cert_rate_gain_pp": 10.0,
+              "ci95_cert_gain_lo_pp": 0.0,
+              "ci95_cert_gain_hi_pp": 25.0
             }
           }
         },
@@ -6483,7 +6483,7 @@
               "se_cost": 9.51,
               "mean_cost_frac_of_cap": 0.5376,
               "mean_true_regret": 0.0078,
-              "mean_ms_per_step": 32.86,
+              "mean_ms_per_step": 24.11,
               "median_cost_over_lb": 3.47,
               "regret_curve": [
                 0.074,
@@ -6512,7 +6512,7 @@
               "se_cost": 8.27,
               "mean_cost_frac_of_cap": 0.5752,
               "mean_true_regret": 0.0078,
-              "mean_ms_per_step": 29.27,
+              "mean_ms_per_step": 24.36,
               "median_cost_over_lb": 4.18,
               "regret_curve": [
                 0.128,
@@ -6541,7 +6541,7 @@
               "se_cost": 8.28,
               "mean_cost_frac_of_cap": 0.6308,
               "mean_true_regret": 0.0025,
-              "mean_ms_per_step": 37.42,
+              "mean_ms_per_step": 27.77,
               "median_cost_over_lb": 7.21,
               "regret_curve": [
                 0.1316,
@@ -6570,7 +6570,7 @@
               "se_cost": 8.52,
               "mean_cost_frac_of_cap": 0.5616,
               "mean_true_regret": 0.0075,
-              "mean_ms_per_step": 58.82,
+              "mean_ms_per_step": 49.1,
               "median_cost_over_lb": 2.7,
               "regret_curve": [
                 0.1333,
@@ -6599,7 +6599,7 @@
               "se_cost": 6.71,
               "mean_cost_frac_of_cap": 0.4299,
               "mean_true_regret": 0.0053,
-              "mean_ms_per_step": 45.78,
+              "mean_ms_per_step": 37.61,
               "median_cost_over_lb": 2.75,
               "regret_curve": [
                 0.107,
@@ -6622,74 +6622,74 @@
             },
             "joint_multi_witness": {
               "n_worlds": 20,
-              "cert_rate": 0.85,
+              "cert_rate": 1.0,
               "false_cert_rate": 0.0,
-              "mean_cost": 68.15,
-              "se_cost": 8.31,
-              "mean_cost_frac_of_cap": 0.4888,
-              "mean_true_regret": 0.021,
-              "mean_ms_per_step": 58.87,
-              "median_cost_over_lb": 3.14,
+              "mean_cost": 58.65,
+              "se_cost": 6.63,
+              "mean_cost_frac_of_cap": 0.4206,
+              "mean_true_regret": 0.0028,
+              "mean_ms_per_step": 39.19,
+              "median_cost_over_lb": 2.95,
               "regret_curve": [
-                0.1426,
-                0.0367,
-                0.0235,
-                0.021,
-                0.021,
-                0.021,
-                0.021
+                0.0719,
+                0.0103,
+                0.0053,
+                0.0028,
+                0.0028,
+                0.0028,
+                0.0028
               ],
               "cert_curve": [
-                0.05,
-                0.4,
-                0.65,
+                0.0,
+                0.6,
                 0.75,
-                0.85,
-                0.85,
-                0.85
+                0.8,
+                0.9,
+                1.0,
+                1.0
               ]
             }
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 9.08,
-              "ci95_cost_saving_lo": -6.55,
-              "ci95_cost_saving_hi": 22.97,
-              "cert_rate_gain_pp": -5.0,
-              "ci95_cert_gain_lo_pp": -20.0,
-              "ci95_cert_gain_hi_pp": 10.0
+              "cost_saving_pct": 21.76,
+              "ci95_cost_saving_lo": -4.37,
+              "ci95_cost_saving_hi": 40.28,
+              "cert_rate_gain_pp": 10.0,
+              "ci95_cert_gain_lo_pp": 0.0,
+              "ci95_cert_gain_hi_pp": 25.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 15.03,
-              "ci95_cost_saving_lo": -5.27,
-              "ci95_cost_saving_hi": 32.2,
-              "cert_rate_gain_pp": 0.0,
-              "ci95_cert_gain_lo_pp": -20.0,
-              "ci95_cert_gain_hi_pp": 20.0
+              "cost_saving_pct": 26.88,
+              "ci95_cost_saving_lo": 8.88,
+              "ci95_cost_saving_hi": 42.89,
+              "cert_rate_gain_pp": 15.0,
+              "ci95_cert_gain_lo_pp": 0.0,
+              "ci95_cert_gain_hi_pp": 35.0
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 22.52,
-              "ci95_cost_saving_lo": 5.74,
-              "ci95_cost_saving_hi": 37.73,
-              "cert_rate_gain_pp": 5.0,
-              "ci95_cert_gain_lo_pp": -10.0,
-              "ci95_cert_gain_hi_pp": 20.0
+              "cost_saving_pct": 33.33,
+              "ci95_cost_saving_lo": 8.88,
+              "ci95_cost_saving_hi": 51.81,
+              "cert_rate_gain_pp": 20.0,
+              "ci95_cert_gain_lo_pp": 5.0,
+              "ci95_cert_gain_hi_pp": 40.0
             },
             "vs_single_witness": {
-              "cost_saving_pct": 12.97,
-              "ci95_cost_saving_lo": -3.24,
-              "ci95_cost_saving_hi": 26.83,
-              "cert_rate_gain_pp": 0.0,
-              "ci95_cert_gain_lo_pp": -15.0,
-              "ci95_cert_gain_hi_pp": 15.0
+              "cost_saving_pct": 25.11,
+              "ci95_cost_saving_lo": 4.28,
+              "ci95_cost_saving_hi": 42.59,
+              "cert_rate_gain_pp": 15.0,
+              "ci95_cert_gain_lo_pp": 0.0,
+              "ci95_cert_gain_hi_pp": 30.0
             },
             "vs_topk_witness": {
-              "cost_saving_pct": -13.69,
-              "ci95_cost_saving_lo": -55.83,
-              "ci95_cost_saving_hi": 18.35,
-              "cert_rate_gain_pp": -10.0,
-              "ci95_cert_gain_lo_pp": -30.0,
-              "ci95_cert_gain_hi_pp": 10.0
+              "cost_saving_pct": 2.17,
+              "ci95_cost_saving_lo": -21.95,
+              "ci95_cost_saving_hi": 23.22,
+              "cert_rate_gain_pp": 5.0,
+              "ci95_cert_gain_lo_pp": 0.0,
+              "ci95_cert_gain_hi_pp": 15.0
             }
           }
         },
@@ -6703,7 +6703,7 @@
               "se_cost": 9.36,
               "mean_cost_frac_of_cap": 0.7503,
               "mean_true_regret": 0.0075,
-              "mean_ms_per_step": 29.69,
+              "mean_ms_per_step": 21.47,
               "median_cost_over_lb": 7.39,
               "regret_curve": [
                 0.0989,
@@ -6732,7 +6732,7 @@
               "se_cost": 7.94,
               "mean_cost_frac_of_cap": 0.642,
               "mean_true_regret": 0.0025,
-              "mean_ms_per_step": 34.91,
+              "mean_ms_per_step": 28.14,
               "median_cost_over_lb": 6.51,
               "regret_curve": [
                 0.1692,
@@ -6761,7 +6761,7 @@
               "se_cost": 7.03,
               "mean_cost_frac_of_cap": 0.5104,
               "mean_true_regret": 0.0025,
-              "mean_ms_per_step": 50.42,
+              "mean_ms_per_step": 39.55,
               "median_cost_over_lb": 5.72,
               "regret_curve": [
                 0.1189,
@@ -6790,7 +6790,7 @@
               "se_cost": 6.05,
               "mean_cost_frac_of_cap": 0.504,
               "mean_true_regret": 0.005,
-              "mean_ms_per_step": 105.75,
+              "mean_ms_per_step": 86.17,
               "median_cost_over_lb": 6.28,
               "regret_curve": [
                 0.1545,
@@ -6819,7 +6819,7 @@
               "se_cost": 7.2,
               "mean_cost_frac_of_cap": 0.4865,
               "mean_true_regret": 0.0,
-              "mean_ms_per_step": 79.02,
+              "mean_ms_per_step": 62.95,
               "median_cost_over_lb": 4.59,
               "regret_curve": [
                 0.1492,
@@ -6844,27 +6844,27 @@
               "n_worlds": 20,
               "cert_rate": 0.9,
               "false_cert_rate": 0.0,
-              "mean_cost": 76.43,
-              "se_cost": 7.47,
-              "mean_cost_frac_of_cap": 0.5044,
-              "mean_true_regret": 0.0103,
-              "mean_ms_per_step": 77.01,
-              "median_cost_over_lb": 4.65,
+              "mean_cost": 77.99,
+              "se_cost": 7.68,
+              "mean_cost_frac_of_cap": 0.5146,
+              "mean_true_regret": 0.0075,
+              "mean_ms_per_step": 70.99,
+              "median_cost_over_lb": 5.0,
               "regret_curve": [
-                0.1603,
-                0.0283,
-                0.0153,
-                0.0128,
-                0.0128,
-                0.0128,
-                0.0103
+                0.0998,
+                0.0581,
+                0.0372,
+                0.0131,
+                0.0131,
+                0.0131,
+                0.0075
               ],
               "cert_curve": [
-                0.0,
+                0.05,
                 0.25,
-                0.6,
-                0.8,
-                0.85,
+                0.65,
+                0.75,
+                0.9,
                 0.9,
                 0.9
               ]
@@ -6872,41 +6872,41 @@
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 32.78,
-              "ci95_cost_saving_lo": 12.49,
-              "ci95_cost_saving_hi": 46.06,
+              "cost_saving_pct": 31.41,
+              "ci95_cost_saving_lo": 12.73,
+              "ci95_cost_saving_hi": 45.55,
               "cert_rate_gain_pp": 20.0,
               "ci95_cert_gain_lo_pp": -5.0,
               "ci95_cert_gain_hi_pp": 45.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 21.44,
-              "ci95_cost_saving_lo": 2.32,
-              "ci95_cost_saving_hi": 37.74,
+              "cost_saving_pct": 19.84,
+              "ci95_cost_saving_lo": -9.28,
+              "ci95_cost_saving_hi": 40.21,
               "cert_rate_gain_pp": 10.0,
-              "ci95_cert_gain_lo_pp": -10.0,
-              "ci95_cert_gain_hi_pp": 30.0
+              "ci95_cert_gain_lo_pp": -15.0,
+              "ci95_cert_gain_hi_pp": 35.0
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 1.18,
-              "ci95_cost_saving_lo": -29.3,
-              "ci95_cost_saving_hi": 23.73,
+              "cost_saving_pct": -0.83,
+              "ci95_cost_saving_lo": -27.59,
+              "ci95_cost_saving_hi": 20.12,
               "cert_rate_gain_pp": -5.0,
-              "ci95_cert_gain_lo_pp": -25.0,
+              "ci95_cert_gain_lo_pp": -20.0,
               "ci95_cert_gain_hi_pp": 10.0
             },
             "vs_single_witness": {
-              "cost_saving_pct": -0.07,
-              "ci95_cost_saving_lo": -26.93,
-              "ci95_cost_saving_hi": 20.43,
+              "cost_saving_pct": -2.11,
+              "ci95_cost_saving_lo": -27.47,
+              "ci95_cost_saving_hi": 18.69,
               "cert_rate_gain_pp": -5.0,
-              "ci95_cert_gain_lo_pp": -25.0,
+              "ci95_cert_gain_lo_pp": -20.12,
               "ci95_cert_gain_hi_pp": 10.0
             },
             "vs_topk_witness": {
-              "cost_saving_pct": -3.68,
-              "ci95_cost_saving_lo": -35.09,
-              "ci95_cost_saving_hi": 16.82,
+              "cost_saving_pct": -5.79,
+              "ci95_cost_saving_lo": -30.12,
+              "ci95_cost_saving_hi": 12.31,
               "cert_rate_gain_pp": -10.0,
               "ci95_cert_gain_lo_pp": -25.0,
               "ci95_cert_gain_hi_pp": 0.0
@@ -6926,7 +6926,7 @@
             "se_cost": 5.6,
             "mean_cost_frac_of_cap": 0.8679,
             "mean_true_regret": 0.0332,
-            "mean_ms_per_step": 26.06,
+            "mean_ms_per_step": 18.66,
             "median_cost_over_lb": null,
             "regret_curve": [
               0.1173,
@@ -6955,7 +6955,7 @@
             "se_cost": 7.28,
             "mean_cost_frac_of_cap": 0.7894,
             "mean_true_regret": 0.0276,
-            "mean_ms_per_step": 31.83,
+            "mean_ms_per_step": 22.02,
             "median_cost_over_lb": null,
             "regret_curve": [
               0.0719,
@@ -6984,7 +6984,7 @@
             "se_cost": 6.48,
             "mean_cost_frac_of_cap": 0.8234,
             "mean_true_regret": 0.0189,
-            "mean_ms_per_step": 31.66,
+            "mean_ms_per_step": 21.34,
             "median_cost_over_lb": null,
             "regret_curve": [
               0.1216,
@@ -7013,7 +7013,7 @@
             "se_cost": 7.61,
             "mean_cost_frac_of_cap": 0.7556,
             "mean_true_regret": 0.0129,
-            "mean_ms_per_step": 42.1,
+            "mean_ms_per_step": 28.84,
             "median_cost_over_lb": null,
             "regret_curve": [
               0.0824,
@@ -7042,7 +7042,7 @@
             "se_cost": 7.84,
             "mean_cost_frac_of_cap": 0.7229,
             "mean_true_regret": 0.0092,
-            "mean_ms_per_step": 45.7,
+            "mean_ms_per_step": 30.45,
             "median_cost_over_lb": null,
             "regret_curve": [
               0.1068,
@@ -7065,111 +7065,111 @@
           },
           "joint_multi_witness": {
             "n_worlds": 60,
-            "cert_rate": 0.5,
+            "cert_rate": 0.5667,
             "false_cert_rate": 0.0,
-            "mean_cost": 135.79,
-            "se_cost": 7.65,
-            "mean_cost_frac_of_cap": 0.7348,
-            "mean_true_regret": 0.0135,
-            "mean_ms_per_step": 50.6,
+            "mean_cost": 131.26,
+            "se_cost": 7.39,
+            "mean_cost_frac_of_cap": 0.7103,
+            "mean_true_regret": 0.0101,
+            "mean_ms_per_step": 30.21,
             "median_cost_over_lb": null,
             "regret_curve": [
-              0.093,
-              0.0469,
-              0.0265,
-              0.0232,
-              0.0271,
-              0.0203,
-              0.0135
+              0.0962,
+              0.0395,
+              0.0241,
+              0.0207,
+              0.0174,
+              0.0098,
+              0.0101
             ],
             "cert_curve": [
               0.05,
-              0.1833,
-              0.3,
+              0.1167,
               0.3333,
               0.4333,
               0.4833,
-              0.5
+              0.5333,
+              0.5667
             ]
           },
           "markov_misspecified": {
             "n_worlds": 60,
-            "cert_rate": 0.75,
-            "false_cert_rate": 0.2667,
-            "mean_cost": 111.32,
-            "se_cost": 7.37,
-            "mean_cost_frac_of_cap": 0.6024,
-            "mean_true_regret": 0.2226,
-            "mean_ms_per_step": 52.45,
+            "cert_rate": 0.7333,
+            "false_cert_rate": 0.25,
+            "mean_cost": 114.26,
+            "se_cost": 7.32,
+            "mean_cost_frac_of_cap": 0.6183,
+            "mean_true_regret": 0.2133,
+            "mean_ms_per_step": 36.4,
             "median_cost_over_lb": null,
             "regret_curve": [
-              0.2796,
-              0.2106,
-              0.232,
-              0.2257,
-              0.2112,
-              0.205,
-              0.2226
+              0.263,
+              0.2563,
+              0.2048,
+              0.217,
+              0.2376,
+              0.2266,
+              0.2133
             ],
             "cert_curve": [
-              0.05,
-              0.2667,
-              0.4667,
-              0.55,
-              0.65,
-              0.7167,
-              0.75
+              0.0667,
+              0.2167,
+              0.45,
+              0.5333,
+              0.6167,
+              0.6833,
+              0.7333
             ]
           }
         },
         "paired_joint_mw": {
           "vs_equal": {
-            "cost_saving_pct": 15.33,
-            "ci95_cost_saving_lo": 6.84,
-            "ci95_cost_saving_hi": 24.04,
-            "cert_rate_gain_pp": 18.33,
-            "ci95_cert_gain_lo_pp": 6.63,
-            "ci95_cert_gain_hi_pp": 31.67
+            "cost_saving_pct": 18.16,
+            "ci95_cost_saving_lo": 11.43,
+            "ci95_cost_saving_hi": 25.67,
+            "cert_rate_gain_pp": 25.0,
+            "ci95_cert_gain_lo_pp": 15.0,
+            "ci95_cert_gain_hi_pp": 36.67
           },
           "vs_max_var": {
-            "cost_saving_pct": 6.92,
-            "ci95_cost_saving_lo": -0.17,
-            "ci95_cost_saving_hi": 14.09,
-            "cert_rate_gain_pp": 11.67,
-            "ci95_cert_gain_lo_pp": 0.0,
-            "ci95_cert_gain_hi_pp": 23.33
+            "cost_saving_pct": 10.02,
+            "ci95_cost_saving_lo": 3.04,
+            "ci95_cost_saving_hi": 16.79,
+            "cert_rate_gain_pp": 18.33,
+            "ci95_cert_gain_lo_pp": 8.33,
+            "ci95_cert_gain_hi_pp": 28.33
           },
           "vs_outcome_directed": {
-            "cost_saving_pct": 10.75,
-            "ci95_cost_saving_lo": 3.17,
-            "ci95_cost_saving_hi": 19.01,
-            "cert_rate_gain_pp": 10.0,
-            "ci95_cert_gain_lo_pp": 0.0,
-            "ci95_cert_gain_hi_pp": 21.67
+            "cost_saving_pct": 13.73,
+            "ci95_cost_saving_lo": 6.68,
+            "ci95_cost_saving_hi": 21.22,
+            "cert_rate_gain_pp": 16.67,
+            "ci95_cert_gain_lo_pp": 6.67,
+            "ci95_cert_gain_hi_pp": 28.33
           },
           "vs_single_witness": {
-            "cost_saving_pct": 2.75,
-            "ci95_cost_saving_lo": -4.03,
-            "ci95_cost_saving_hi": 9.46,
+            "cost_saving_pct": 6.0,
+            "ci95_cost_saving_lo": -0.72,
+            "ci95_cost_saving_hi": 12.52,
+            "cert_rate_gain_pp": 10.0,
+            "ci95_cert_gain_lo_pp": 0.0,
+            "ci95_cert_gain_hi_pp": 20.0
+          },
+          "vs_topk_witness": {
+            "cost_saving_pct": 1.74,
+            "ci95_cost_saving_lo": -5.05,
+            "ci95_cost_saving_hi": 8.05,
             "cert_rate_gain_pp": 3.33,
             "ci95_cert_gain_lo_pp": -6.67,
             "ci95_cert_gain_hi_pp": 13.33
           },
-          "vs_topk_witness": {
-            "cost_saving_pct": -1.65,
-            "ci95_cost_saving_lo": -9.16,
-            "ci95_cost_saving_hi": 4.81,
-            "cert_rate_gain_pp": -3.33,
-            "ci95_cert_gain_lo_pp": -13.33,
-            "ci95_cert_gain_hi_pp": 6.67
-          },
           "vs_markov_misspecified": {
-            "cost_saving_pct": -21.98,
-            "ci95_cost_saving_lo": -43.66,
-            "ci95_cost_saving_hi": -2.45,
-            "cert_rate_gain_pp": -25.0,
-            "ci95_cert_gain_lo_pp": -41.67,
-            "ci95_cert_gain_hi_pp": -8.33
+            "cost_saving_pct": -14.88,
+            "ci95_cost_saving_lo": -36.37,
+            "ci95_cost_saving_hi": 4.09,
+            "cert_rate_gain_pp": -16.67,
+            "ci95_cert_gain_lo_pp": -35.0,
+            "ci95_cert_gain_hi_pp": 1.67
           }
         }
       },
@@ -7184,7 +7184,7 @@
               "se_cost": 7.68,
               "mean_cost_frac_of_cap": 0.8575,
               "mean_true_regret": 0.0386,
-              "mean_ms_per_step": 27.36,
+              "mean_ms_per_step": 20.72,
               "median_cost_over_lb": null,
               "regret_curve": [
                 0.0897,
@@ -7213,7 +7213,7 @@
               "se_cost": 9.05,
               "mean_cost_frac_of_cap": 0.8219,
               "mean_true_regret": 0.037,
-              "mean_ms_per_step": 31.04,
+              "mean_ms_per_step": 21.59,
               "median_cost_over_lb": null,
               "regret_curve": [
                 0.086,
@@ -7242,7 +7242,7 @@
               "se_cost": 9.51,
               "mean_cost_frac_of_cap": 0.7987,
               "mean_true_regret": 0.0113,
-              "mean_ms_per_step": 35.91,
+              "mean_ms_per_step": 23.39,
               "median_cost_over_lb": null,
               "regret_curve": [
                 0.1421,
@@ -7271,7 +7271,7 @@
               "se_cost": 10.74,
               "mean_cost_frac_of_cap": 0.7236,
               "mean_true_regret": 0.0158,
-              "mean_ms_per_step": 40.71,
+              "mean_ms_per_step": 27.82,
               "median_cost_over_lb": null,
               "regret_curve": [
                 0.0796,
@@ -7300,7 +7300,7 @@
               "se_cost": 11.19,
               "mean_cost_frac_of_cap": 0.7243,
               "mean_true_regret": 0.0063,
-              "mean_ms_per_step": 49.55,
+              "mean_ms_per_step": 32.79,
               "median_cost_over_lb": null,
               "regret_curve": [
                 0.1131,
@@ -7323,111 +7323,111 @@
             },
             "joint_multi_witness": {
               "n_worlds": 30,
-              "cert_rate": 0.4667,
+              "cert_rate": 0.5667,
               "false_cert_rate": 0.0,
-              "mean_cost": 140.32,
-              "se_cost": 10.85,
-              "mean_cost_frac_of_cap": 0.7593,
-              "mean_true_regret": 0.0153,
-              "mean_ms_per_step": 52.76,
+              "mean_cost": 128.21,
+              "se_cost": 10.46,
+              "mean_cost_frac_of_cap": 0.6938,
+              "mean_true_regret": 0.0112,
+              "mean_ms_per_step": 31.53,
               "median_cost_over_lb": null,
               "regret_curve": [
-                0.1297,
-                0.0683,
-                0.0372,
-                0.0365,
-                0.0368,
-                0.0334,
-                0.0153
+                0.1228,
+                0.0376,
+                0.0261,
+                0.0208,
+                0.015,
+                0.0107,
+                0.0112
               ],
               "cert_curve": [
                 0.0667,
-                0.1667,
-                0.2333,
-                0.3,
-                0.4,
-                0.4333,
-                0.4667
+                0.1,
+                0.3333,
+                0.4667,
+                0.5333,
+                0.5667,
+                0.5667
               ]
             },
             "markov_misspecified": {
               "n_worlds": 30,
-              "cert_rate": 0.7333,
-              "false_cert_rate": 0.1,
-              "mean_cost": 107.44,
-              "se_cost": 10.54,
-              "mean_cost_frac_of_cap": 0.5814,
-              "mean_true_regret": 0.0699,
-              "mean_ms_per_step": 53.69,
+              "cert_rate": 0.6667,
+              "false_cert_rate": 0.0667,
+              "mean_cost": 114.93,
+              "se_cost": 11.42,
+              "mean_cost_frac_of_cap": 0.6219,
+              "mean_true_regret": 0.0874,
+              "mean_ms_per_step": 33.24,
               "median_cost_over_lb": null,
               "regret_curve": [
-                0.1514,
-                0.1,
-                0.1192,
-                0.1048,
-                0.0757,
-                0.0723,
-                0.0699
+                0.1637,
+                0.124,
+                0.1006,
+                0.0806,
+                0.1065,
+                0.0988,
+                0.0874
               ],
               "cert_curve": [
                 0.1,
-                0.2333,
-                0.5333,
-                0.5667,
-                0.7,
-                0.7333,
-                0.7333
+                0.2667,
+                0.4667,
+                0.5,
+                0.6,
+                0.6,
+                0.6667
               ]
             }
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 11.46,
-              "ci95_cost_saving_lo": -3.51,
-              "ci95_cost_saving_hi": 24.91,
-              "cert_rate_gain_pp": 13.33,
-              "ci95_cert_gain_lo_pp": -6.67,
-              "ci95_cert_gain_hi_pp": 33.33
+              "cost_saving_pct": 19.09,
+              "ci95_cost_saving_lo": 8.06,
+              "ci95_cost_saving_hi": 30.05,
+              "cert_rate_gain_pp": 23.33,
+              "ci95_cert_gain_lo_pp": 10.0,
+              "ci95_cert_gain_hi_pp": 40.0
             },
             "vs_max_var": {
-              "cost_saving_pct": 7.62,
-              "ci95_cost_saving_lo": -0.95,
-              "ci95_cost_saving_hi": 16.54,
-              "cert_rate_gain_pp": 6.67,
-              "ci95_cert_gain_lo_pp": -10.0,
-              "ci95_cert_gain_hi_pp": 26.67
+              "cost_saving_pct": 15.59,
+              "ci95_cost_saving_lo": 8.18,
+              "ci95_cost_saving_hi": 23.68,
+              "cert_rate_gain_pp": 16.67,
+              "ci95_cert_gain_lo_pp": 3.33,
+              "ci95_cert_gain_hi_pp": 30.0
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 4.93,
-              "ci95_cost_saving_lo": -7.15,
-              "ci95_cost_saving_hi": 15.88,
-              "cert_rate_gain_pp": -3.33,
-              "ci95_cert_gain_lo_pp": -20.0,
-              "ci95_cert_gain_hi_pp": 10.0
+              "cost_saving_pct": 13.13,
+              "ci95_cost_saving_lo": 3.25,
+              "ci95_cost_saving_hi": 22.61,
+              "cert_rate_gain_pp": 6.67,
+              "ci95_cert_gain_lo_pp": -6.67,
+              "ci95_cert_gain_hi_pp": 20.0
             },
             "vs_single_witness": {
-              "cost_saving_pct": -4.93,
-              "ci95_cost_saving_lo": -14.79,
-              "ci95_cost_saving_hi": 3.47,
-              "cert_rate_gain_pp": -10.0,
-              "ci95_cert_gain_lo_pp": -26.67,
-              "ci95_cert_gain_hi_pp": 3.33
-            },
-            "vs_topk_witness": {
-              "cost_saving_pct": -4.83,
-              "ci95_cost_saving_lo": -18.65,
-              "ci95_cost_saving_hi": 6.62,
-              "cert_rate_gain_pp": -6.67,
-              "ci95_cert_gain_lo_pp": -26.67,
+              "cost_saving_pct": 4.12,
+              "ci95_cost_saving_lo": -6.33,
+              "ci95_cost_saving_hi": 13.86,
+              "cert_rate_gain_pp": 0.0,
+              "ci95_cert_gain_lo_pp": -10.0,
               "ci95_cert_gain_hi_pp": 10.0
             },
+            "vs_topk_witness": {
+              "cost_saving_pct": 4.21,
+              "ci95_cost_saving_lo": -7.79,
+              "ci95_cost_saving_hi": 13.74,
+              "cert_rate_gain_pp": 3.33,
+              "ci95_cert_gain_lo_pp": -10.0,
+              "ci95_cert_gain_hi_pp": 16.67
+            },
             "vs_markov_misspecified": {
-              "cost_saving_pct": -30.6,
-              "ci95_cost_saving_lo": -65.07,
-              "ci95_cost_saving_hi": -5.2,
-              "cert_rate_gain_pp": -26.67,
-              "ci95_cert_gain_lo_pp": -50.0,
-              "ci95_cert_gain_hi_pp": -3.33
+              "cost_saving_pct": -11.56,
+              "ci95_cost_saving_lo": -44.96,
+              "ci95_cost_saving_hi": 12.46,
+              "cert_rate_gain_pp": -10.0,
+              "ci95_cert_gain_lo_pp": -33.33,
+              "ci95_cert_gain_hi_pp": 13.33
             }
           }
         },
@@ -7441,7 +7441,7 @@
               "se_cost": 8.28,
               "mean_cost_frac_of_cap": 0.8782,
               "mean_true_regret": 0.0277,
-              "mean_ms_per_step": 24.76,
+              "mean_ms_per_step": 16.61,
               "median_cost_over_lb": null,
               "regret_curve": [
                 0.1449,
@@ -7470,7 +7470,7 @@
               "se_cost": 11.45,
               "mean_cost_frac_of_cap": 0.7569,
               "mean_true_regret": 0.0182,
-              "mean_ms_per_step": 32.61,
+              "mean_ms_per_step": 22.46,
               "median_cost_over_lb": null,
               "regret_curve": [
                 0.0579,
@@ -7499,7 +7499,7 @@
               "se_cost": 8.89,
               "mean_cost_frac_of_cap": 0.8481,
               "mean_true_regret": 0.0266,
-              "mean_ms_per_step": 27.41,
+              "mean_ms_per_step": 19.29,
               "median_cost_over_lb": null,
               "regret_curve": [
                 0.1011,
@@ -7528,7 +7528,7 @@
               "se_cost": 10.87,
               "mean_cost_frac_of_cap": 0.7876,
               "mean_true_regret": 0.0099,
-              "mean_ms_per_step": 43.49,
+              "mean_ms_per_step": 29.86,
               "median_cost_over_lb": null,
               "regret_curve": [
                 0.0853,
@@ -7557,7 +7557,7 @@
               "se_cost": 11.17,
               "mean_cost_frac_of_cap": 0.7215,
               "mean_true_regret": 0.0121,
-              "mean_ms_per_step": 41.86,
+              "mean_ms_per_step": 28.12,
               "median_cost_over_lb": null,
               "regret_curve": [
                 0.1006,
@@ -7580,110 +7580,110 @@
             },
             "joint_multi_witness": {
               "n_worlds": 30,
-              "cert_rate": 0.5333,
+              "cert_rate": 0.5667,
               "false_cert_rate": 0.0,
-              "mean_cost": 131.27,
-              "se_cost": 10.9,
-              "mean_cost_frac_of_cap": 0.7103,
-              "mean_true_regret": 0.0117,
-              "mean_ms_per_step": 48.44,
+              "mean_cost": 134.31,
+              "se_cost": 10.58,
+              "mean_cost_frac_of_cap": 0.7268,
+              "mean_true_regret": 0.009,
+              "mean_ms_per_step": 28.88,
               "median_cost_over_lb": null,
               "regret_curve": [
-                0.0564,
-                0.0254,
-                0.0158,
-                0.0099,
-                0.0174,
-                0.0072,
-                0.0117
+                0.0696,
+                0.0414,
+                0.0221,
+                0.0206,
+                0.0198,
+                0.009,
+                0.009
               ],
               "cert_curve": [
                 0.0333,
-                0.2,
-                0.3667,
-                0.3667,
-                0.4667,
-                0.5333,
-                0.5333
+                0.1333,
+                0.3333,
+                0.4,
+                0.4333,
+                0.5,
+                0.5667
               ]
             },
             "markov_misspecified": {
               "n_worlds": 30,
-              "cert_rate": 0.7667,
+              "cert_rate": 0.8,
               "false_cert_rate": 0.4333,
-              "mean_cost": 115.21,
-              "se_cost": 10.44,
-              "mean_cost_frac_of_cap": 0.6234,
-              "mean_true_regret": 0.3752,
-              "mean_ms_per_step": 51.21,
+              "mean_cost": 113.59,
+              "se_cost": 9.35,
+              "mean_cost_frac_of_cap": 0.6146,
+              "mean_true_regret": 0.3392,
+              "mean_ms_per_step": 39.56,
               "median_cost_over_lb": null,
               "regret_curve": [
-                0.4079,
-                0.3213,
-                0.3448,
-                0.3466,
-                0.3466,
-                0.3377,
-                0.3752
+                0.3623,
+                0.3886,
+                0.309,
+                0.3534,
+                0.3686,
+                0.3544,
+                0.3392
               ],
               "cert_curve": [
-                0.0,
-                0.3,
-                0.4,
-                0.5333,
-                0.6,
-                0.7,
-                0.7667
+                0.0333,
+                0.1667,
+                0.4333,
+                0.5667,
+                0.6333,
+                0.7667,
+                0.8
               ]
             }
           },
           "paired_joint_mw": {
             "vs_equal": {
-              "cost_saving_pct": 19.12,
-              "ci95_cost_saving_lo": 9.48,
-              "ci95_cost_saving_hi": 30.03,
-              "cert_rate_gain_pp": 23.33,
-              "ci95_cert_gain_lo_pp": 10.0,
-              "ci95_cert_gain_hi_pp": 40.0
+              "cost_saving_pct": 17.24,
+              "ci95_cost_saving_lo": 8.5,
+              "ci95_cost_saving_hi": 26.57,
+              "cert_rate_gain_pp": 26.67,
+              "ci95_cert_gain_lo_pp": 13.33,
+              "ci95_cert_gain_hi_pp": 43.33
             },
             "vs_max_var": {
-              "cost_saving_pct": 6.16,
-              "ci95_cost_saving_lo": -6.87,
-              "ci95_cost_saving_hi": 17.97,
-              "cert_rate_gain_pp": 16.67,
-              "ci95_cert_gain_lo_pp": 3.33,
-              "ci95_cert_gain_hi_pp": 30.0
+              "cost_saving_pct": 3.98,
+              "ci95_cost_saving_lo": -9.65,
+              "ci95_cost_saving_hi": 15.16,
+              "cert_rate_gain_pp": 20.0,
+              "ci95_cert_gain_lo_pp": 6.67,
+              "ci95_cert_gain_hi_pp": 33.33
             },
             "vs_outcome_directed": {
-              "cost_saving_pct": 16.24,
-              "ci95_cost_saving_lo": 7.04,
-              "ci95_cost_saving_hi": 26.45,
-              "cert_rate_gain_pp": 23.33,
+              "cost_saving_pct": 14.3,
+              "ci95_cost_saving_lo": 4.23,
+              "ci95_cost_saving_hi": 24.98,
+              "cert_rate_gain_pp": 26.67,
               "ci95_cert_gain_lo_pp": 10.0,
-              "ci95_cert_gain_hi_pp": 40.0
+              "ci95_cert_gain_hi_pp": 43.33
             },
             "vs_single_witness": {
-              "cost_saving_pct": 9.82,
-              "ci95_cost_saving_lo": 1.25,
-              "ci95_cost_saving_hi": 19.57,
-              "cert_rate_gain_pp": 16.67,
+              "cost_saving_pct": 7.73,
+              "ci95_cost_saving_lo": -0.95,
+              "ci95_cost_saving_hi": 16.27,
+              "cert_rate_gain_pp": 20.0,
               "ci95_cert_gain_lo_pp": 3.33,
-              "ci95_cert_gain_hi_pp": 30.0
+              "ci95_cert_gain_hi_pp": 36.67
             },
             "vs_topk_witness": {
-              "cost_saving_pct": 1.55,
-              "ci95_cost_saving_lo": -4.61,
-              "ci95_cost_saving_hi": 7.19,
-              "cert_rate_gain_pp": 0.0,
-              "ci95_cert_gain_lo_pp": 0.0,
-              "ci95_cert_gain_hi_pp": 0.0
+              "cost_saving_pct": -0.74,
+              "ci95_cost_saving_lo": -6.6,
+              "ci95_cost_saving_hi": 5.19,
+              "cert_rate_gain_pp": 3.33,
+              "ci95_cert_gain_lo_pp": -10.0,
+              "ci95_cert_gain_hi_pp": 16.67
             },
             "vs_markov_misspecified": {
-              "cost_saving_pct": -13.94,
-              "ci95_cost_saving_lo": -43.86,
-              "ci95_cost_saving_hi": 9.88,
+              "cost_saving_pct": -18.24,
+              "ci95_cost_saving_lo": -48.66,
+              "ci95_cost_saving_hi": 6.53,
               "cert_rate_gain_pp": -23.33,
-              "ci95_cert_gain_lo_pp": -43.33,
+              "ci95_cert_gain_lo_pp": -46.67,
               "ci95_cert_gain_hi_pp": 0.0
             }
           }
