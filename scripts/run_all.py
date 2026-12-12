@@ -66,6 +66,7 @@ def main() -> None:
         ("ablation", "factorial_ablation.json", "fiscal_nonmarkov.factorial_ablation", "run_factorial_ablation"),
         ("freq", "frequentist_closed_loop.json", "fiscal_nonmarkov.frequentist_closed_loop", "run_frequentist_closed_loop_benchmark"),
         ("rigorous_replay", "rigorous_archival_replay.json", "fiscal_nonmarkov.rigorous_archival_replay", "run_rigorous_archival_replay"),
+        ("archival_sens", "archival_sensitivity.json", "fiscal_nonmarkov.archival_sensitivity", "run_archival_sensitivity_suite"),
         ("valid_108d", "valid_108d_stopping.json", "fiscal_nonmarkov.valid_108d_stopping", "run_valid_108d_stopping_benchmark"),
         ("solver_verif", "solver_verification.json", "fiscal_nonmarkov.solver_verification", "run_solver_verification_suite"),
         ("geom_adapt", "geometry_adaptive.json", "fiscal_nonmarkov.geometry_adaptive", "run_geometry_adaptive_suite"),

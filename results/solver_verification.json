@@ -1,8 +1,18 @@
 {
+  "verification_protocol": {
+    "count_floor_charged_to_budget": true,
+    "closed_perspective_zero_counts": true,
+    "active_support_equality_repair_and_fp_pad": true,
+    "unregularized_kelley_dual_eq": true,
+    "strict_alt_cuts_and_farkas_empty_checks": true,
+    "constructive_obs_equiv_lp_check": true
+  },
   "n_design_instances_verified": 50,
   "n_certified_optimal": 50,
   "n_primal_verified": 50,
-  "max_primal_eq_err_across_50": 6.661338147750939e-14,
+  "max_raw_eq_err_across_50": 1.8050838601624264e-13,
+  "max_primal_eq_err_across_50": 3.3306690738754696e-16,
+  "max_fp_pad_across_50": 1.3698433565344514e-12,
   "directed_gaps_vs_certified_lb_50_instances": {
     "global_cutting_plane_pct": {
       "median": 0.0801,
@@ -112,29 +122,37 @@
   "directed_kelley_lb_audit": {
     "n_worlds": 30,
     "n_certified_brackets": 29,
+    "n_verified_obs_equiv": 1,
+    "n_upper_bound_only": 0,
+    "n_unresolved": 0,
     "median_rate_bracket_gap_pct": 1.7584,
-    "max_rate_bracket_gap_pct": 9.0203,
+    "max_rate_bracket_gap_pct": 9.0183,
+    "max_unreg_dual_eq_err": 2.220446049250313e-16,
+    "min_primal_cut_strict_margin": 1.4999995689990442e-09,
     "all_T_lb_le_T_ub": true
   },
   "hard_numerical_stress_suite": {
     "nearly_singular_kappa_1e6": {
       "cond_Phi": 1000000.0000039765,
-      "status": "certified_optimal",
+      "status": "unresolved",
       "primal_verified": true,
-      "certified_gap_pct": 0.136,
+      "max_repaired_eq_err": 6.485367798347852e-13,
+      "certified_gap_pct": 50.0,
       "safe_outcome": true
     },
     "large_bias_zeta_0.85": {
       "status": "certified_optimal",
       "primal_verified": true,
+      "max_repaired_eq_err": 1.3877787807814457e-16,
       "certified_gap_pct": 0.08
     },
     "redundant_40_probes": {
       "n_probes": 52,
       "status": "certified_optimal",
       "primal_verified": true,
+      "max_repaired_eq_err": 2.220446049250313e-16,
       "certified_gap_pct": 0.08,
-      "runtime_ms": 2869.69
+      "runtime_ms": 2424.79
     },
     "infeasible_contrast": {
       "status": "infeasible_contrast",
@@ -142,8 +160,9 @@
     },
     "near_irreducible_bias_floor": {
       "status": "certified_optimal",
-      "t_lb_certified": 0.53199,
-      "t_ub_certified": 0.53242,
+      "n_existing_zero": true,
+      "t_lb_certified": 0.53209,
+      "t_ub_certified": 0.53252,
       "certified_gap_pct": 0.08
     },
     "injected_solver_failures": {
@@ -152,5 +171,5 @@
       "zero_false_feasibility_on_failure": true
     }
   },
-  "total_runtime_s": 43.74
+  "total_runtime_s": 59.52
 }

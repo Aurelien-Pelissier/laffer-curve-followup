@@ -65,6 +65,25 @@ def _paired_bootstrap_ci(
     return float(pt), float(lo), float(hi)
 
 
+def _paired_bootstrap_diff_ci(
+    ref_vals: np.ndarray,
+    base_vals: np.ndarray,
+    *,
+    scale: float = 1.0,
+    n_boot: int = 2000,
+    seed: int = 7102,
+) -> tuple[float, float, float]:
+    """Paired bootstrap 95% CI for scaled mean difference scale * mean(ref - base)."""
+    diffs = scale * (np.asarray(ref_vals, dtype=float) - np.asarray(base_vals, dtype=float))
+    n = len(diffs)
+    pt = float(np.mean(diffs))
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, n, size=(n_boot, n))
+    b_means = np.mean(diffs[idx], axis=1)
+    lo, hi = np.percentile(b_means, [2.5, 97.5])
+    return pt, float(lo), float(hi)
+
+
 # ---------------------------------------------------------------------------
 # 1. Geometry-Adaptive Acquisition Selector
 # ---------------------------------------------------------------------------
@@ -386,11 +405,117 @@ def _eval_world_with_adaptive(args: tuple[dict[str, Any], list[str], int, float 
             "certified": certified,
             "false_cert": false_cert,
             "cost": float(st.total_cost if certified else max_budget),
+            "actual_cost": float(st.total_cost),
+            "max_budget": float(max_budget),
+            "cert_cost": float(st.total_cost) if certified else float("inf"),
+            "cert_budget_frac": float(st.total_cost / max(max_budget, 1e-12)) if certified else float("inf"),
             "true_regret": true_reg,
             "ms_per_step": 1000.0 * (time.perf_counter() - t0) / max(step, 1),
             "mw_frac": float(mw_steps / max(mw_steps + sw_steps, 1)) if strat == "geometry_adaptive" else None,
         }
     return out
+
+
+def _compute_budget_completion_curves(
+    runs: list[dict[str, Any]],
+    strategies: list[str],
+    *,
+    ref: str = "geometry_adaptive",
+) -> dict[str, Any]:
+    """Compute strict below-cap expenditure-completion curves (normalized budget
+    fraction grid & absolute cost grid) AND matched-certification budget comparisons
+    with paired bootstrap 95% CIs!
+    """
+    frac_grid = [0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 1.00]
+    abs_grid = [50.0, 100.0, 150.0, 200.0, 250.0, 300.0, 350.0, 400.0, 450.0, 500.0, 550.0, 600.0, 650.0, 700.0]
+    match_targets = [0.20, 0.30, 0.40, 0.50, 0.55]
+
+    by_frac: dict[str, list[float]] = {}
+    by_abs: dict[str, list[float]] = {}
+    cert_fracs_map: dict[str, np.ndarray] = {}
+    cert_costs_map: dict[str, np.ndarray] = {}
+
+    for s in strategies:
+        cf = np.array([r[s]["cert_budget_frac"] for r in runs], dtype=float)
+        cc = np.array([r[s]["cert_cost"] for r in runs], dtype=float)
+        cert_fracs_map[s] = cf
+        cert_costs_map[s] = cc
+        by_frac[s] = [round(float(np.mean(cf <= f + 1e-12)), 4) for f in frac_grid]
+        by_abs[s] = [round(float(np.mean(cc <= b + 1e-9)), 4) for b in abs_grid]
+
+    # Matched-certification budget thresholds: exact quantile of cert_cost / cert_budget_frac
+    # at target completion level q (the minimum strict cap at which strategy achieves >= q completion!)
+    matched: dict[str, Any] = {}
+    n = len(runs)
+    rng = np.random.default_rng(7401)
+    boot_idx = rng.integers(0, n, size=(2000, n))
+
+    def _threshold_at_q(arr: np.ndarray, q: float) -> float | None:
+        fin = np.sort(arr)
+        k_req = int(np.ceil(q * len(arr))) - 1
+        if k_req < 0:
+            return 0.0
+        if k_req >= len(fin) or not np.isfinite(fin[k_req]):
+            return None
+        return float(fin[k_req])
+
+    for q in match_targets:
+        q_key = f"cert_{int(round(100 * q))}pct"
+        row_q: dict[str, Any] = {"target_cert_rate": q, "budget_frac_required": {}, "abs_cost_required": {}, "paired_ref_saving_at_matched_cert": {}}
+        for s in strategies:
+            tf = _threshold_at_q(cert_fracs_map[s], q)
+            tc = _threshold_at_q(cert_costs_map[s], q)
+            row_q["budget_frac_required"][s] = round(tf, 4) if tf is not None else None
+            row_q["abs_cost_required"][s] = round(tc, 2) if tc is not None else None
+
+        # Paired bootstrap 95% CI on matched-cert cost saving vs single_witness & joint_multi_witness
+        ref_cc = cert_costs_map[ref]
+        ref_t = _threshold_at_q(ref_cc, q)
+        for comp in ("single_witness", "joint_multi_witness", "max_var", "g_optimal_design"):
+            if comp not in strategies or comp == ref:
+                continue
+            comp_cc = cert_costs_map[comp]
+            comp_t = _threshold_at_q(comp_cc, q)
+            if ref_t is None or comp_t is None or comp_t <= 1e-12:
+                row_q["paired_ref_saving_at_matched_cert"][f"vs_{comp}"] = None
+                continue
+            pt_sav = 100.0 * (1.0 - ref_t / comp_t)
+            b_savs = []
+            k_req = int(np.ceil(q * n)) - 1
+            for bi in range(boot_idx.shape[0]):
+                sub = boot_idx[bi]
+                r_s = np.sort(ref_cc[sub])[k_req]
+                c_s = np.sort(comp_cc[sub])[k_req]
+                if np.isfinite(r_s) and np.isfinite(c_s) and c_s > 1e-12:
+                    b_savs.append(100.0 * (1.0 - r_s / c_s))
+            if len(b_savs) >= 200:
+                lo, hi = np.percentile(b_savs, [2.5, 97.5])
+                row_q["paired_ref_saving_at_matched_cert"][f"vs_{comp}"] = {
+                    "ref_cost": round(ref_t, 2),
+                    "comp_cost": round(comp_t, 2),
+                    "saving_pct": round(float(pt_sav), 2),
+                    "ci95_lo": round(float(lo), 2),
+                    "ci95_hi": round(float(hi), 2),
+                    "boot_valid_frac": round(len(b_savs) / float(boot_idx.shape[0]), 3),
+                }
+            else:
+                row_q["paired_ref_saving_at_matched_cert"][f"vs_{comp}"] = {
+                    "ref_cost": round(ref_t, 2),
+                    "comp_cost": round(comp_t, 2),
+                    "saving_pct": round(float(pt_sav), 2),
+                    "ci95_lo": None,
+                    "ci95_hi": None,
+                    "boot_valid_frac": round(len(b_savs) / float(boot_idx.shape[0]), 3),
+                }
+        matched[q_key] = row_q
+
+    return {
+        "budget_frac_grid": frac_grid,
+        "completion_by_budget_frac": by_frac,
+        "abs_cost_grid": abs_grid,
+        "completion_by_abs_cost": by_abs,
+        "matched_certification_comparison": matched,
+    }
 
 
 def _summarize_runs(runs: list[dict[str, Any]], strategies: list[str], ref: str = "geometry_adaptive") -> dict[str, Any]:
@@ -399,6 +524,7 @@ def _summarize_runs(runs: list[dict[str, Any]], strategies: list[str], ref: str 
         certs = np.array([r[s]["certified"] for r in runs], dtype=float)
         fcs = np.array([r[s]["false_cert"] for r in runs], dtype=float)
         cs = np.array([r[s]["cost"] for r in runs], dtype=float)
+        act_cs = np.array([r[s]["actual_cost"] for r in runs], dtype=float)
         regs = np.array([r[s]["true_regret"] for r in runs], dtype=float)
         ms = np.array([r[s]["ms_per_step"] for r in runs], dtype=float)
         d_s: dict[str, Any] = {
@@ -407,7 +533,10 @@ def _summarize_runs(runs: list[dict[str, Any]], strategies: list[str], ref: str 
             "false_cert_rate": round(float(np.mean(fcs)), 4),
             "mean_cost": round(float(np.mean(cs)), 2),
             "se_cost": round(float(np.std(cs, ddof=1) / np.sqrt(len(cs))), 2),
+            "mean_actual_cost": round(float(np.mean(act_cs)), 2),
+            "se_actual_cost": round(float(np.std(act_cs, ddof=1) / np.sqrt(len(act_cs))), 2),
             "mean_true_regret": round(float(np.mean(regs)), 4),
+            "se_true_regret": round(float(np.std(regs, ddof=1) / np.sqrt(len(regs))), 4),
             "mean_ms_per_step": round(float(np.mean(ms)), 2),
         }
         if s == "geometry_adaptive":
@@ -417,23 +546,72 @@ def _summarize_runs(runs: list[dict[str, Any]], strategies: list[str], ref: str 
 
     paired: dict[str, Any] = {}
     ref_c = np.array([r[ref]["cost"] for r in runs], dtype=float)
+    ref_act = np.array([r[ref]["actual_cost"] for r in runs], dtype=float)
     ref_cert = np.array([r[ref]["certified"] for r in runs], dtype=float)
+    ref_reg = np.array([r[ref]["true_regret"] for r in runs], dtype=float)
     for s in strategies:
         if s == ref:
             continue
         base_c = np.array([r[s]["cost"] for r in runs], dtype=float)
+        base_act = np.array([r[s]["actual_cost"] for r in runs], dtype=float)
         base_cert = np.array([r[s]["certified"] for r in runs], dtype=float)
+        base_reg = np.array([r[s]["true_regret"] for r in runs], dtype=float)
         sav, lo, hi = _paired_bootstrap_ci(ref_c, base_c, n_boot=2000, seed=7101)
+        cdiff, clo, chi = _paired_bootstrap_diff_ci(ref_c, base_c, scale=1.0, n_boot=2000, seed=7103)
+        act_sav, act_lo, act_hi = _paired_bootstrap_ci(ref_act, base_act, n_boot=2000, seed=7104)
+        cert_d, cert_lo, cert_hi = _paired_bootstrap_diff_ci(ref_cert, base_cert, scale=100.0, n_boot=2000, seed=7105)
+        reg_d, reg_lo, reg_hi = _paired_bootstrap_diff_ci(ref_reg, base_reg, scale=1.0, n_boot=2000, seed=7106)
         paired[f"vs_{s}"] = {
             "cost_saving_pct": round(sav, 2),
             "ci95_lo": round(lo, 2),
             "ci95_hi": round(hi, 2),
-            "cert_diff_pp": round(100.0 * float(np.mean(ref_cert - base_cert)), 2),
+            "cost_diff_abs": round(cdiff, 2),
+            "cost_diff_ci95_lo": round(clo, 2),
+            "cost_diff_ci95_hi": round(chi, 2),
+            "actual_cost_saving_pct": round(act_sav, 2),
+            "actual_ci95_lo": round(act_lo, 2),
+            "actual_ci95_hi": round(act_hi, 2),
+            "cert_diff_pp": round(cert_d, 2),
+            "cert_diff_ci95_lo": round(cert_lo, 2),
+            "cert_diff_ci95_hi": round(cert_hi, 2),
+            "regret_diff": round(reg_d, 4),
+            "regret_diff_ci95_lo": round(reg_lo, 4),
+            "regret_diff_ci95_hi": round(reg_hi, 4),
         }
-    return {"by_strategy": by_s, "paired_vs_ref": paired}
+
+    # Also include paired JMW vs single_witness for direct 3-way comparison
+    paired_jmw_vs_sw: dict[str, Any] = {}
+    if "joint_multi_witness" in strategies and "single_witness" in strategies:
+        jc = np.array([r["joint_multi_witness"]["cost"] for r in runs], dtype=float)
+        sc = np.array([r["single_witness"]["cost"] for r in runs], dtype=float)
+        jcert = np.array([r["joint_multi_witness"]["certified"] for r in runs], dtype=float)
+        scert = np.array([r["single_witness"]["certified"] for r in runs], dtype=float)
+        jreg = np.array([r["joint_multi_witness"]["true_regret"] for r in runs], dtype=float)
+        sreg = np.array([r["single_witness"]["true_regret"] for r in runs], dtype=float)
+        sav, lo, hi = _paired_bootstrap_ci(jc, sc, n_boot=2000, seed=7111)
+        cert_d, cert_lo, cert_hi = _paired_bootstrap_diff_ci(jcert, scert, scale=100.0, n_boot=2000, seed=7112)
+        reg_d, reg_lo, reg_hi = _paired_bootstrap_diff_ci(jreg, sreg, scale=1.0, n_boot=2000, seed=7113)
+        paired_jmw_vs_sw = {
+            "cost_saving_pct": round(sav, 2),
+            "ci95_lo": round(lo, 2),
+            "ci95_hi": round(hi, 2),
+            "cert_diff_pp": round(cert_d, 2),
+            "cert_diff_ci95_lo": round(cert_lo, 2),
+            "cert_diff_ci95_hi": round(cert_hi, 2),
+            "regret_diff": round(reg_d, 4),
+            "regret_diff_ci95_lo": round(reg_lo, 4),
+            "regret_diff_ci95_hi": round(reg_hi, 4),
+        }
+
+    return {
+        "by_strategy": by_s,
+        "paired_vs_ref": paired,
+        "paired_jmw_vs_sw": paired_jmw_vs_sw,
+        "expenditure_completion_curves": _compute_budget_completion_curves(runs, strategies, ref=ref),
+    }
 
 
-def run_geometry_adaptive_suite() -> dict[str, Any]:
+def run_geometry_adaptive_suite(*, reuse_disentangled: bool = False) -> dict[str, Any]:
     """Run Item 5:
       1. 360 completely fresh held-out worlds across all 6 independent probe-geometry families.
       2. Three disentangled physical factor sweeps (alignment, cost ratio, noise ratio).
@@ -472,108 +650,120 @@ def run_geometry_adaptive_suite() -> dict[str, Any]:
         by_family[fam] = _summarize_runs(sub, strats_6, ref="geometry_adaptive")
     pooled_360 = _summarize_runs(runs_a, strats_6, ref="geometry_adaptive")
 
-    # Part B: Three Disentangled Physical Factor Sweeps
-    strats_d = ["max_var", "single_witness", "joint_multi_witness", "geometry_adaptive"]
-    k_grid = [2, 4, 6]
-    n_rep_d = 18
-    fixed_cap = 540.0
+    out_path = RESULTS_DIR / "geometry_adaptive.json"
+    if reuse_disentangled and out_path.exists():
+        prev = json.loads(out_path.read_text())
+        disentangled = prev["disentangled_phase_diagrams"]
+        n_disentangled = int(prev["protocol"]["n_disentangled_worlds"])
+    else:
+        # Part B: Three Disentangled Physical Factor Sweeps
+        strats_d = ["max_var", "single_witness", "joint_multi_witness", "geometry_adaptive"]
+        k_grid = [2, 4, 6]
+        n_rep_d = 18
+        fixed_cap = 540.0
 
-    align_grid = [1, 2, 3, 4]
-    cost_grid = [0.25, 0.50, 0.85, 1.35]
-    noise_grid = [0.55, 0.90, 1.30, 1.80]
+        align_grid = [1, 2, 3, 4]
+        cost_grid = [0.25, 0.50, 0.85, 1.35]
+        noise_grid = [0.55, 0.90, 1.30, 1.80]
 
-    tasks_s1, meta_s1 = [], []
-    for ai, am in enumerate(align_grid):
-        for ki, kb in enumerate(k_grid):
-            for r in range(n_rep_d):
-                sd = 840000 + ai * 1000 + ki * 100 + r
-                w = _make_disentangled_world(sd, k_bind=kb, alignment_m=am, cost_ratio=0.60, noise_ratio=1.00)
-                tasks_s1.append((w, strats_d, sd * 13 + 3, fixed_cap))
-                meta_s1.append((ai, ki))
+        tasks_s1, meta_s1 = [], []
+        for ai, am in enumerate(align_grid):
+            for ki, kb in enumerate(k_grid):
+                for r in range(n_rep_d):
+                    sd = 840000 + ai * 1000 + ki * 100 + r
+                    w = _make_disentangled_world(sd, k_bind=kb, alignment_m=am, cost_ratio=0.60, noise_ratio=1.00)
+                    tasks_s1.append((w, strats_d, sd * 13 + 3, fixed_cap))
+                    meta_s1.append((ai, ki))
 
-    tasks_s2, meta_s2 = [], []
-    for ci, cr in enumerate(cost_grid):
-        for ki, kb in enumerate(k_grid):
-            for r in range(n_rep_d):
-                sd = 850000 + ci * 1000 + ki * 100 + r
-                w = _make_disentangled_world(sd, k_bind=kb, alignment_m=4, cost_ratio=cr, noise_ratio=1.00)
-                tasks_s2.append((w, strats_d, sd * 13 + 5, fixed_cap))
-                meta_s2.append((ci, ki))
+        tasks_s2, meta_s2 = [], []
+        for ci, cr in enumerate(cost_grid):
+            for ki, kb in enumerate(k_grid):
+                for r in range(n_rep_d):
+                    sd = 850000 + ci * 1000 + ki * 100 + r
+                    w = _make_disentangled_world(sd, k_bind=kb, alignment_m=4, cost_ratio=cr, noise_ratio=1.00)
+                    tasks_s2.append((w, strats_d, sd * 13 + 5, fixed_cap))
+                    meta_s2.append((ci, ki))
 
-    tasks_s3, meta_s3 = [], []
-    for ni, nr in enumerate(noise_grid):
-        for ki, kb in enumerate(k_grid):
-            for r in range(n_rep_d):
-                sd = 860000 + ni * 1000 + ki * 100 + r
-                w = _make_disentangled_world(sd, k_bind=kb, alignment_m=4, cost_ratio=0.60, noise_ratio=nr)
-                tasks_s3.append((w, strats_d, sd * 13 + 9, fixed_cap))
-                meta_s3.append((ni, ki))
+        tasks_s3, meta_s3 = [], []
+        for ni, nr in enumerate(noise_grid):
+            for ki, kb in enumerate(k_grid):
+                for r in range(n_rep_d):
+                    sd = 860000 + ni * 1000 + ki * 100 + r
+                    w = _make_disentangled_world(sd, k_bind=kb, alignment_m=4, cost_ratio=0.60, noise_ratio=nr)
+                    tasks_s3.append((w, strats_d, sd * 13 + 9, fixed_cap))
+                    meta_s3.append((ni, ki))
 
-    with ProcessPoolExecutor(max_workers=n_workers) as ex:
-        runs_s1 = list(ex.map(_eval_world_with_adaptive, tasks_s1))
-        runs_s2 = list(ex.map(_eval_world_with_adaptive, tasks_s2))
-        runs_s3 = list(ex.map(_eval_world_with_adaptive, tasks_s3))
+        with ProcessPoolExecutor(max_workers=n_workers) as ex:
+            runs_s1 = list(ex.map(_eval_world_with_adaptive, tasks_s1))
+            runs_s2 = list(ex.map(_eval_world_with_adaptive, tasks_s2))
+            runs_s3 = list(ex.map(_eval_world_with_adaptive, tasks_s3))
 
-    def _pack_sweep(runs_list: list[dict[str, Any]], meta_list: list[tuple[int, int]], x_grid: list[Any], name: str) -> dict[str, Any]:
-        mat_mw_vs_sw = np.zeros((len(x_grid), len(k_grid)), dtype=float)
-        mat_ga_vs_sw = np.zeros((len(x_grid), len(k_grid)), dtype=float)
-        mat_ga_vs_mv = np.zeros((len(x_grid), len(k_grid)), dtype=float)
-        mat_ga_mw_frac = np.zeros((len(x_grid), len(k_grid)), dtype=float)
-        mat_ga_cert = np.zeros((len(x_grid), len(k_grid)), dtype=float)
-        fc_max = 0.0
-        for xi in range(len(x_grid)):
-            for ki in range(len(k_grid)):
-                sub = [r for r, m in zip(runs_list, meta_list) if m == (xi, ki)]
-                c_sw = np.mean([r["single_witness"]["cost"] for r in sub])
-                c_mw = np.mean([r["joint_multi_witness"]["cost"] for r in sub])
-                c_ga = np.mean([r["geometry_adaptive"]["cost"] for r in sub])
-                c_mv = np.mean([r["max_var"]["cost"] for r in sub])
-                mat_mw_vs_sw[xi, ki] = round(100.0 * (1.0 - c_mw / max(c_sw, 1e-9)), 2)
-                mat_ga_vs_sw[xi, ki] = round(100.0 * (1.0 - c_ga / max(c_sw, 1e-9)), 2)
-                mat_ga_vs_mv[xi, ki] = round(100.0 * (1.0 - c_ga / max(c_mv, 1e-9)), 2)
-                mat_ga_mw_frac[xi, ki] = round(float(np.mean([r["geometry_adaptive"]["mw_frac"] for r in sub])), 3)
-                mat_ga_cert[xi, ki] = round(float(np.mean([r["geometry_adaptive"]["certified"] for r in sub])), 3)
-                for s in strats_d:
-                    fc_max = max(fc_max, float(np.mean([r[s]["false_cert"] for r in sub])))
-        return {
-            "factor_name": name,
-            "factor_grid": x_grid,
-            "k_bind_grid": k_grid,
-            "n_worlds_per_cell": n_rep_d,
-            "max_false_cert_rate": round(fc_max, 4),
-            "ga_cert_rate": mat_ga_cert.tolist(),
-            "mw_saving_vs_sw_pct": mat_mw_vs_sw.tolist(),
-            "ga_saving_vs_sw_pct": mat_ga_vs_sw.tolist(),
-            "ga_saving_vs_mv_pct": mat_ga_vs_mv.tolist(),
-            "ga_mw_activation_frac": mat_ga_mw_frac.tolist(),
+        def _pack_sweep(runs_list: list[dict[str, Any]], meta_list: list[tuple[int, int]], x_grid: list[Any], name: str) -> dict[str, Any]:
+            mat_mw_vs_sw = np.zeros((len(x_grid), len(k_grid)), dtype=float)
+            mat_ga_vs_sw = np.zeros((len(x_grid), len(k_grid)), dtype=float)
+            mat_ga_vs_mv = np.zeros((len(x_grid), len(k_grid)), dtype=float)
+            mat_ga_mw_frac = np.zeros((len(x_grid), len(k_grid)), dtype=float)
+            mat_ga_cert = np.zeros((len(x_grid), len(k_grid)), dtype=float)
+            fc_max = 0.0
+            for xi in range(len(x_grid)):
+                for ki in range(len(k_grid)):
+                    sub = [r for r, m in zip(runs_list, meta_list) if m == (xi, ki)]
+                    c_sw = np.mean([r["single_witness"]["cost"] for r in sub])
+                    c_mw = np.mean([r["joint_multi_witness"]["cost"] for r in sub])
+                    c_ga = np.mean([r["geometry_adaptive"]["cost"] for r in sub])
+                    c_mv = np.mean([r["max_var"]["cost"] for r in sub])
+                    mat_mw_vs_sw[xi, ki] = round(100.0 * (1.0 - c_mw / max(c_sw, 1e-9)), 2)
+                    mat_ga_vs_sw[xi, ki] = round(100.0 * (1.0 - c_ga / max(c_sw, 1e-9)), 2)
+                    mat_ga_vs_mv[xi, ki] = round(100.0 * (1.0 - c_ga / max(c_mv, 1e-9)), 2)
+                    mat_ga_mw_frac[xi, ki] = round(float(np.mean([r["geometry_adaptive"]["mw_frac"] for r in sub])), 3)
+                    mat_ga_cert[xi, ki] = round(float(np.mean([r["geometry_adaptive"]["certified"] for r in sub])), 3)
+                    for s in strats_d:
+                        fc_max = max(fc_max, float(np.mean([r[s]["false_cert"] for r in sub])))
+            return {
+                "factor_name": name,
+                "factor_grid": x_grid,
+                "k_bind_grid": k_grid,
+                "n_worlds_per_cell": n_rep_d,
+                "max_false_cert_rate": round(fc_max, 4),
+                "ga_cert_rate": mat_ga_cert.tolist(),
+                "mw_saving_vs_sw_pct": mat_mw_vs_sw.tolist(),
+                "ga_saving_vs_sw_pct": mat_ga_vs_sw.tolist(),
+                "ga_saving_vs_mv_pct": mat_ga_vs_mv.tolist(),
+                "ga_mw_activation_frac": mat_ga_mw_frac.tolist(),
+            }
+
+        disentangled = {
+            "sweep1_alignment_fixed_cost0.60_noise1.00": _pack_sweep(runs_s1, meta_s1, align_grid, "alignment_m"),
+            "sweep2_cost_ratio_fixed_align4_noise1.00": _pack_sweep(runs_s2, meta_s2, cost_grid, "cost_ratio"),
+            "sweep3_noise_ratio_fixed_align4_cost0.60": _pack_sweep(runs_s3, meta_s3, noise_grid, "noise_ratio"),
         }
+        n_disentangled = len(runs_s1) + len(runs_s2) + len(runs_s3)
 
     out = {
         "protocol": {
             "stopping_certificate": "anytime_sn_exact_bias_augmented",
             "delta": 0.10,
             "n_heldout_worlds_six_families": len(runs_a),
-            "n_disentangled_worlds": len(runs_s1) + len(runs_s2) + len(runs_s3),
+            "n_disentangled_worlds": n_disentangled,
+            "paired_bootstrap_resamples": 2000,
+            "strict_below_cap_frontier": True,
         },
         "heldout_six_families_360_worlds": {
             "pooled": pooled_360,
             "by_family": by_family,
         },
-        "disentangled_phase_diagrams": {
-            "sweep1_alignment_fixed_cost0.60_noise1.00": _pack_sweep(runs_s1, meta_s1, align_grid, "alignment_m"),
-            "sweep2_cost_ratio_fixed_align4_noise1.00": _pack_sweep(runs_s2, meta_s2, cost_grid, "cost_ratio"),
-            "sweep3_noise_ratio_fixed_align4_cost0.60": _pack_sweep(runs_s3, meta_s3, noise_grid, "noise_ratio"),
-        },
+        "disentangled_phase_diagrams": disentangled,
         "total_runtime_s": round(time.perf_counter() - t0, 2),
     }
 
-    out_path = RESULTS_DIR / "geometry_adaptive.json"
     out_path.write_text(json.dumps(out, indent=2) + "\n")
     return out
 
 
 if __name__ == "__main__":
-    res = run_geometry_adaptive_suite()
-    print("Pooled 360w:", json.dumps(res["heldout_six_families_360_worlds"]["pooled"], indent=2))
-    for k, v in res["disentangled_phase_diagrams"].items():
-        print(k, "\n  MW vs SW:", v["mw_saving_vs_sw_pct"], "\n  GA vs SW:", v["ga_saving_vs_sw_pct"], "\n  GA mw_frac:", v["ga_mw_activation_frac"])
+    import sys
+    reuse_d = "--part-a-only" in sys.argv
+    res = run_geometry_adaptive_suite(reuse_disentangled=reuse_d)
+    print("Pooled 360w paired:", json.dumps(res["heldout_six_families_360_worlds"]["pooled"]["paired_vs_ref"], indent=2))
+    print("Pooled JMW vs SW:", json.dumps(res["heldout_six_families_360_worlds"]["pooled"]["paired_jmw_vs_sw"], indent=2))
+    print("Matched cert:", json.dumps(res["heldout_six_families_360_worlds"]["pooled"]["expenditure_completion_curves"]["matched_certification_comparison"], indent=2))

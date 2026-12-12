@@ -1,9 +1,61 @@
 {
-  "generated_at_utc": "2026-12-12T06:24:22Z",
-  "version": "0.5.0",
-  "n_result_archives": 25,
+  "generated_at_utc": "2026-12-12T19:10:44Z",
+  "version": "0.6.0",
   "status": "all_finite_verified",
+  "n_archives": 26,
   "files": {
+    "adaptive_certification.json": {
+      "bytes": 35889,
+      "sha256": "ec1a8a85e3bce6cd345dbf2abba46497af5c74e9910a8c36eedc07fc3addd887"
+    },
+    "archival_replay.json": {
+      "bytes": 5706,
+      "sha256": "26a9e101d789d649d79460827ac58e29aa0899724ed38f91220b2d893a91a00a"
+    },
+    "archival_sensitivity.json": {
+      "bytes": 142388,
+      "sha256": "954e71be43fd5f7ee9970adabdbc8cdaf2f5809eb56e3f0cce615d8de150b3bd"
+    },
+    "blind_archival_replay.json": {
+      "bytes": 28630,
+      "sha256": "b448e7f81bdd37dc08f89654f4efde93b0effafdbe03bbe7560293bfc93c3449"
+    },
+    "closed_loop_benchmark.json": {
+      "bytes": 217475,
+      "sha256": "f6f4dc83dde8acab92179bd035be66ca26b4f2d1f6bcb51fa59291387dc102f9"
+    },
+    "empirical_108d_acquisition.json": {
+      "bytes": 7189,
+      "sha256": "aef56bd09436e2f1b8dceca4336762e3452d17e1f5367ac3bfe98e632e1f8764"
+    },
+    "external_baselines.json": {
+      "bytes": 8117,
+      "sha256": "85f8376c58c3f6dddfd4f0074d6bb14a2253c92b846bf1e760ec066699a45618"
+    },
+    "factorial_ablation.json": {
+      "bytes": 4768,
+      "sha256": "e491fd530324b38828a2cd779a752fb858baab5e9939939891d92dd0cc187c04"
+    },
+    "frequentist_closed_loop.json": {
+      "bytes": 37300,
+      "sha256": "1c5fce0b7f95e55de7dd79d627845f6ba424b48530467b2d71b0e5bfc8200c29"
+    },
+    "geometry_adaptive.json": {
+      "bytes": 143097,
+      "sha256": "a8e7f9e77be4bcc2c4c5fcc10b4636511230553d7a2d1ab2fe7cee6f751df8ef"
+    },
+    "geometry_phase_diagram.json": {
+      "bytes": 24601,
+      "sha256": "44cb746c0453b1a60e8d6459dc7301235143e3374784b4c4d4bda5c1238ca2c0"
+    },
+    "global_mw_solver.json": {
+      "bytes": 5367,
+      "sha256": "333d268ed3018b327be4f16590d4ec3b59b03d87eda516b33d7b7e22b5858d18"
+    },
+    "measurement_misspecification.json": {
+      "bytes": 13788,
+      "sha256": "ef787bfc72644b5953048540fe89c37f80764f9a39d1919cd84734e989eee277"
+    },
     "pillar1_ppi_design.json": {
       "bytes": 144677,
       "sha256": "bcaae5a49dc0996cb6b1c47fc7935129d5dc08c8081eb5843e11a977756534a8"
@@ -32,77 +84,29 @@
       "bytes": 34883,
       "sha256": "a03150ae35ba44ea1c97ec31af1d93b67b63d24896f6cf949f026e424be2e0ba"
     },
-    "theory_multi_witness.json": {
-      "bytes": 3193,
-      "sha256": "5d4381311e4382f3136272ded4dbf6167038920346d9f7220e170afb822af546"
-    },
     "renewal_acquisition.json": {
       "bytes": 4814,
       "sha256": "77b0a51a0eaf892ceff76bb119071a48da1cbc6f1a50a2c205dc52268f6865fa"
     },
-    "archival_replay.json": {
-      "bytes": 5706,
-      "sha256": "26a9e101d789d649d79460827ac58e29aa0899724ed38f91220b2d893a91a00a"
-    },
-    "closed_loop_benchmark.json": {
-      "bytes": 217475,
-      "sha256": "f6f4dc83dde8acab92179bd035be66ca26b4f2d1f6bcb51fa59291387dc102f9"
+    "rigorous_archival_replay.json": {
+      "bytes": 91597,
+      "sha256": "2737d968b2a0795be312746dff438964bf3dafd438e3d356f07bfe5de581ad45"
     },
     "scalability_benchmark.json": {
       "bytes": 9364,
       "sha256": "a2b09306432f3e3a369ad17237e91a7f88026ba6fb77a76ed5e9777dcaa41ba9"
     },
-    "adaptive_certification.json": {
-      "bytes": 35889,
-      "sha256": "ec1a8a85e3bce6cd345dbf2abba46497af5c74e9910a8c36eedc07fc3addd887"
+    "solver_verification.json": {
+      "bytes": 4769,
+      "sha256": "a87cdadf691b564c0599481c52a5ce8cf387bdec2c2a1d4e37e046febba28d9f"
     },
-    "blind_archival_replay.json": {
-      "bytes": 28630,
-      "sha256": "b448e7f81bdd37dc08f89654f4efde93b0effafdbe03bbe7560293bfc93c3449"
-    },
-    "geometry_phase_diagram.json": {
-      "bytes": 24601,
-      "sha256": "44cb746c0453b1a60e8d6459dc7301235143e3374784b4c4d4bda5c1238ca2c0"
-    },
-    "global_mw_solver.json": {
-      "bytes": 5367,
-      "sha256": "333d268ed3018b327be4f16590d4ec3b59b03d87eda516b33d7b7e22b5858d18"
-    },
-    "empirical_108d_acquisition.json": {
-      "bytes": 7189,
-      "sha256": "aef56bd09436e2f1b8dceca4336762e3452d17e1f5367ac3bfe98e632e1f8764"
-    },
-    "external_baselines.json": {
-      "bytes": 8117,
-      "sha256": "85f8376c58c3f6dddfd4f0074d6bb14a2253c92b846bf1e760ec066699a45618"
-    },
-    "factorial_ablation.json": {
-      "bytes": 4768,
-      "sha256": "e491fd530324b38828a2cd779a752fb858baab5e9939939891d92dd0cc187c04"
-    },
-    "frequentist_closed_loop.json": {
-      "bytes": 37300,
-      "sha256": "1c5fce0b7f95e55de7dd79d627845f6ba424b48530467b2d71b0e5bfc8200c29"
-    },
-    "rigorous_archival_replay.json": {
-      "bytes": 35578,
-      "sha256": "bab8534e5e2485503a1ddbf8e85c3deda85022bd383725acdfa3bd4cbf80d905"
+    "theory_multi_witness.json": {
+      "bytes": 3193,
+      "sha256": "5d4381311e4382f3136272ded4dbf6167038920346d9f7220e170afb822af546"
     },
     "valid_108d_stopping.json": {
       "bytes": 12829,
       "sha256": "765a1359d85ef99fb6ba7175b1133b7ab670e903100935677f46b1af934b337f"
-    },
-    "solver_verification.json": {
-      "bytes": 3974,
-      "sha256": "3a10c763f87726b91e122d21119bb9856ba372b528b2c52d49a874e1e3267a73"
-    },
-    "geometry_adaptive.json": {
-      "bytes": 27819,
-      "sha256": "82ef6e5b3f75443548093d621a32bb862cde671ac2a3ddab1e52a4f5b0d6dfd3"
-    },
-    "measurement_misspecification.json": {
-      "bytes": 13788,
-      "sha256": "ef787bfc72644b5953048540fe89c37f80764f9a39d1919cd84734e989eee277"
     }
   }
 }

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fiscal-nonmarkov"
-version = "0.5.0"
+version = "0.6.0"
 description = "Non-Markovian and decision-directed dynamics for macroeconomic and financial policy: frequentist & prior-independent closed-loop certification, finite-archive sufficient-statistic confidence sequences, rank-nine time-spending 108D stopping, directed numerical solver verification, geometry-adaptive acquisition, and measurement-misspecification robustness."
 readme = "README.md"
 requires-python = ">=3.10"

@@ -495,6 +495,146 @@ def test_misspecification_detector_flags_variance_and_bias() -> None:
     assert float(np.mean(dg_bad["sig_eff"] / sig)) > 1.8
 
 
+def test_finite_archive_loewner_validity_and_unclipped_abstention() -> None:
+    """Verify Check A mathematical corrections (A1-A3):
+      - A1: Valid Loewner upper bound U >= E_U^T M E_U even on worst-case correlated rows
+            (where coordinatewise min of trace & Cauchy-Schwarz fails Loewner order!).
+      - A2: Empty interval enclosure abstains (never fabricates a singleton midpoint!).
+      - A3: Unclipped scalar & Pinelis vector CS detect |Y_s| > 1 and return inf radius.
+    """
+    from fiscal_nonmarkov.rigorous_archival_replay import (
+        _exact_beta_perturbation_enclosure,
+        _pps_wor_eb_scalar_unclipped,
+        _pps_wor_pinelis_vector_unclipped,
+        _select_tightest_valid_loewner_enclosure,
+    )
+
+    # A1: Rank-1 correlated residual matrix E_u with unequal column norms
+    # Column norms^2 s = [0.2, 1.0, 1.0]; trace = 2.2, k*s = [0.6, 3.0, 3.0].
+    # Coordinatewise min diag([0.6, 2.2, 2.2]) FAILS Loewner order vs E_u^T E_u!
+    e_row = np.array([[np.sqrt(0.2), 1.0, 1.0]], dtype=float)
+    E_true_quad = e_row.T @ e_row
+    sum_b2_col = np.array([0.2, 1.0, 1.0], dtype=float)
+    # Demonstrate why coord-min was invalid:
+    bad_coord_min = np.minimum(np.full(3, float(np.sum(sum_b2_col))), 3.0 * sum_b2_col)
+    assert float(np.min(np.linalg.eigvalsh(np.diag(bad_coord_min) - E_true_quad))) < -0.05
+
+    A0 = np.eye(3) * 15.0
+    b0 = np.array([1.0, -0.5, 0.2])
+    U_dag = np.eye(3)
+    supports = {"A": [0, 2], "B": [1, 2]}
+    enc, chosen_u, _ = _select_tightest_valid_loewner_enclosure(
+        A0, b0, np.full(3, 0.1), np.full((3, 3), 0.05), sum_b2_col, U_dag, supports,
+    )
+    assert enc["converged"] is True
+    assert float(np.min(np.linalg.eigvalsh(np.diag(chosen_u) - E_true_quad))) >= -1e-12
+
+    # A2: Empty interval (db_lo > db_hi) MUST abstain, never fabricate midpoint!
+    enc_empty = _exact_beta_perturbation_enclosure(
+        A0, b0, np.array([1.0, 0.0, 0.0]), np.array([0.5, 0.1, 0.1]),
+        np.zeros((3, 3)), np.zeros((3, 3)), np.zeros(3), np.zeros(3), U_dag, supports,
+    )
+    assert enc_empty["converged"] is False
+    assert enc_empty["abstained_empty"] is True
+
+    # A3: Unclipped scalar and vector CS MUST flag range violation instead of clipping!
+    _, hw_bad, rv_bad = _pps_wor_eb_scalar_unclipped(
+        np.array([0.5, 2.5]), np.array([1.0, 1.0]), np.array([0.0, 0.5]), delta_coord=0.05,
+    )
+    assert rv_bad is True and not math.isfinite(hw_bad)
+
+    _, r_vec_bad, rv_vec_bad = _pps_wor_pinelis_vector_unclipped(
+        np.array([[0.3, 0.4], [1.2, 0.8]]), np.array([1.0, 1.0]), np.zeros((2, 2)), delta_vec=0.05,
+    )
+    assert rv_vec_bad is True and not math.isfinite(r_vec_bad)
+
+
+def test_residual_aware_solver_budget_repair_and_unregularized_dual() -> None:
+    """Verify Check B mathematical corrections (B1-B3):
+      - B1: Explicit count floor exceeding budget is rejected; zero-count probes get w_e=0.
+      - B2: Active-support right-inverse repair drives contrast eq. err < 1e-12 with positive fp_pad.
+      - B3: Unregularized Kelley inner dual (eq. unregularized_alt_dual) satisfies 0 <= dual_lb <= primal_ub
+            with dual_eq_err < 1e-11 and strict primal cut margin > 0!
+    """
+    from fiscal_nonmarkov.solver_verification import (
+        _solve_inner_alt_qp_verified,
+        _verified_primal_design_objective,
+    )
+
+    Phi = np.array([[1.0, 0.0], [0.0, 1.0], [0.7, 0.7]], dtype=float)
+    G = np.array([[1.0, 0.0], [0.0, 1.0]], dtype=float)
+    sig = np.ones(3)
+    c = np.array([10.0, 10.0, 10.0])
+    z = np.array([0.0, 0.0, 0.05])
+
+    # B1: Explicit floor exceeding budget MUST fail verification
+    pv_over = _verified_primal_design_objective(
+        Phi, G, sig, c, z, n0=np.zeros(3), dn=np.zeros(3), omega=np.ones(2),
+        budget_increment=5.0, beta=2.0, n_floor=1.0,
+    )
+    assert pv_over["verified_feasible"] is False
+
+    # B1 + B2: Exact zero count on probe 2 (only probes 0, 1 active) -> repaired eq err ~ 1e-16
+    pv_ok = _verified_primal_design_objective(
+        Phi, G, sig, c, z, n0=np.array([1.0, 1.0, 0.0]), dn=np.array([0.5, 0.5, 0.0]),
+        omega=np.ones(2), budget_increment=10.0, beta=2.0, n_floor=0.0,
+    )
+    assert pv_ok["verified_feasible"] is True
+    assert pv_ok["n_active_probes"] == 2
+    assert pv_ok["max_eq_err"] < 1e-12
+    assert pv_ok["max_fp_pad"] > 0.0
+
+    # B3: Unregularized Kelley inner QP with an inactive probe (lam[2] == 0.0!)
+    U = np.array([[1.0, 0.0], [0.0, 1.0], [0.5, 0.5]], dtype=float)
+    qres = _solve_inner_alt_qp_verified(
+        theta_star=np.array([1.2, 0.3]), b_star=np.zeros(3), Phi=Phi, sig2=np.full(3, 0.25),
+        costs=np.ones(3), zetas=np.array([0.0, 0.0, 0.05]), U=U, z_idx=1, S_star=[0, 2],
+        eps_cert=0.10, lam=np.array([0.5, 0.5, 0.0]),
+    )
+    assert qres["status"] == "solved"
+    assert qres["alt_min_margin"] >= 1e-10
+    assert qres["dual_eq_err"] <= 1e-11
+    assert 0.0 <= qres["dual_lb"] <= qres["primal_ub"] + 1e-9
+    assert qres["dual_lb"] > 0.99 * qres["primal_ub"]
+
+
+def test_v06_targeted_checks_invariants() -> None:
+    """Verify key scientific invariants across the updated v0.6.0 archives (Checks A-D)."""
+    p_sv = Path(RESULTS_DIR) / "solver_verification.json"
+    if p_sv.exists():
+        d_sv = json.loads(p_sv.read_text())
+        assert d_sv["verification_protocol"]["unregularized_kelley_dual_eq"] is True
+        assert d_sv["max_primal_eq_err_across_50"] < 1e-12
+        assert d_sv["directed_kelley_lb_audit"]["max_unreg_dual_eq_err"] < 1e-12
+        assert d_sv["directed_kelley_lb_audit"]["min_primal_cut_strict_margin"] > 0.0
+        assert d_sv["directed_kelley_lb_audit"]["n_verified_obs_equiv"] >= 1
+
+    p_rr = Path(RESULTS_DIR) / "rigorous_archival_replay.json"
+    if p_rr.exists():
+        d_rr = json.loads(p_rr.read_text())
+        assert d_rr["protocol"]["mathematical_corrections_verified"]["valid_loewner_enclosure_no_coord_min"] is True
+        assert d_rr["regime1_temporal_afg16"]["envelope_holds_100pct_all_rows"] is True
+        assert d_rr["regime3_cross_region_oecd_to_lac"]["envelope_holds_100pct_all_rows"] is True
+        for mk, mv in d_rr["regime1_temporal_afg16"]["methods"].items():
+            for sv in mv["by_strategy"].values():
+                assert sv["loewner_fail_rate"] == 0.0
+                assert sv["false_cert_rate"] == 0.0
+
+    p_ga = Path(RESULTS_DIR) / "geometry_adaptive.json"
+    if p_ga.exists():
+        d_ga = json.loads(p_ga.read_text())
+        p_sw = d_ga["heldout_six_families_360_worlds"]["pooled"]["paired_vs_ref"]["vs_single_witness"]
+        assert "cert_diff_ci95_lo" in p_sw and "regret_diff_ci95_lo" in p_sw
+        assert "expenditure_completion_curves" in d_ga["heldout_six_families_360_worlds"]["pooled"]
+
+    p_as = Path(RESULTS_DIR) / "archival_sensitivity.json"
+    if p_as.exists():
+        d_as = json.loads(p_as.read_text())
+        for rk in ("temporal_afg16", "unseen_oecd_afg16", "cross_region_adler31"):
+            for row in d_as[rk]["sweep_valid_envelope_width"]:
+                assert row["envelope_holds_100pct"] is True
+
+
 def test_v05_experimental_invariants() -> None:
     """Verify key scientific invariants across the v0.5.0 rigorous-guarantee archives."""
     p_sv = Path(RESULTS_DIR) / "solver_verification.json"
@@ -547,6 +687,7 @@ def test_v05_experimental_invariants() -> None:
         "factorial_ablation.json",
         "frequentist_closed_loop.json",
         "rigorous_archival_replay.json",
+        "archival_sensitivity.json",
         "valid_108d_stopping.json",
         "solver_verification.json",
         "geometry_adaptive.json",
