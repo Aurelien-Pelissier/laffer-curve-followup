@@ -1,0 +1,503 @@
+{
+  "n_worlds_per_scenario": 160,
+  "n_scenarios": 17,
+  "delta": 0.1,
+  "eps_cert": 0.16,
+  "max_budget": 260.0,
+  "by_scenario": {
+    "nominal_well_specified": {
+      "stress_type": "nominal",
+      "stress_param": 1.0,
+      "n_worlds": 160,
+      "standard_anytime_sn": {
+        "cert_rate": 0.7625,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0,
+        "mean_cost": 79.69,
+        "mean_regret": 0.0059
+      },
+      "robust_guarded_cert": {
+        "cert_rate": 0.675,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.075,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0,
+        "mean_cost": 111.74,
+        "mean_regret": 0.0061,
+        "detection_breakdown": {
+          "var_tail": 0.05,
+          "ar1": 0.025,
+          "bias_incons": 0.0,
+          "drift": 0.0
+        }
+      }
+    },
+    "heavy_tail_student_t5": {
+      "stress_type": "heavy_tail_t",
+      "stress_param": 5.0,
+      "n_worlds": 160,
+      "standard_anytime_sn": {
+        "cert_rate": 0.8,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0125,
+        "mean_cost": 69.02,
+        "mean_regret": 0.0082
+      },
+      "robust_guarded_cert": {
+        "cert_rate": 0.4938,
+        "abstention_rate": 0.0563,
+        "detection_rate": 0.5813,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0063,
+        "mean_cost": 132.2,
+        "mean_regret": 0.0045,
+        "detection_breakdown": {
+          "var_tail": 0.525,
+          "ar1": 0.025,
+          "bias_incons": 0.0563,
+          "drift": 0.0
+        }
+      }
+    },
+    "heavy_tail_student_t3": {
+      "stress_type": "heavy_tail_t",
+      "stress_param": 3.0,
+      "n_worlds": 160,
+      "standard_anytime_sn": {
+        "cert_rate": 0.775,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0938,
+        "mean_cost": 68.77,
+        "mean_regret": 0.0063
+      },
+      "robust_guarded_cert": {
+        "cert_rate": 0.3937,
+        "abstention_rate": 0.15,
+        "detection_rate": 0.6562,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0563,
+        "mean_cost": 125.54,
+        "mean_regret": 0.0115,
+        "detection_breakdown": {
+          "var_tail": 0.5062,
+          "ar1": 0.0187,
+          "bias_incons": 0.15,
+          "drift": 0.0
+        }
+      }
+    },
+    "outliers_5pct_8sigma": {
+      "stress_type": "outlier_contamination",
+      "stress_param": 0.05,
+      "n_worlds": 160,
+      "standard_anytime_sn": {
+        "cert_rate": 0.8,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0,
+        "false_cert_rate": 0.0125,
+        "empirical_miscov_rate": 0.2437,
+        "mean_cost": 63.91,
+        "mean_regret": 0.0122
+      },
+      "robust_guarded_cert": {
+        "cert_rate": 0.3063,
+        "abstention_rate": 0.35,
+        "detection_rate": 0.6937,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.075,
+        "mean_cost": 97.57,
+        "mean_regret": 0.0237,
+        "detection_breakdown": {
+          "var_tail": 0.35,
+          "ar1": 0.0125,
+          "bias_incons": 0.35,
+          "drift": 0.0
+        }
+      }
+    },
+    "variance_2x": {
+      "stress_type": "variance_misspec",
+      "stress_param": 2.0,
+      "n_worlds": 160,
+      "standard_anytime_sn": {
+        "cert_rate": 0.75,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0125,
+        "mean_cost": 79.05,
+        "mean_regret": 0.0087
+      },
+      "robust_guarded_cert": {
+        "cert_rate": 0.3438,
+        "abstention_rate": 0.075,
+        "detection_rate": 0.725,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0312,
+        "mean_cost": 153.05,
+        "mean_regret": 0.0047,
+        "detection_breakdown": {
+          "var_tail": 0.65,
+          "ar1": 0.0187,
+          "bias_incons": 0.075,
+          "drift": 0.0
+        }
+      }
+    },
+    "variance_3x": {
+      "stress_type": "variance_misspec",
+      "stress_param": 3.0,
+      "n_worlds": 160,
+      "standard_anytime_sn": {
+        "cert_rate": 0.7812,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.1187,
+        "mean_cost": 71.88,
+        "mean_regret": 0.0038
+      },
+      "robust_guarded_cert": {
+        "cert_rate": 0.2687,
+        "abstention_rate": 0.1938,
+        "detection_rate": 0.7688,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.1062,
+        "mean_cost": 141.13,
+        "mean_regret": 0.0124,
+        "detection_breakdown": {
+          "var_tail": 0.575,
+          "ar1": 0.0375,
+          "bias_incons": 0.1938,
+          "drift": 0.0
+        }
+      }
+    },
+    "variance_4x": {
+      "stress_type": "variance_misspec",
+      "stress_param": 4.0,
+      "n_worlds": 160,
+      "standard_anytime_sn": {
+        "cert_rate": 0.825,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0,
+        "false_cert_rate": 0.0125,
+        "empirical_miscov_rate": 0.1562,
+        "mean_cost": 60.16,
+        "mean_regret": 0.0108
+      },
+      "robust_guarded_cert": {
+        "cert_rate": 0.3,
+        "abstention_rate": 0.2625,
+        "detection_rate": 0.7125,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.225,
+        "mean_cost": 113.46,
+        "mean_regret": 0.0323,
+        "detection_breakdown": {
+          "var_tail": 0.45,
+          "ar1": 0.0063,
+          "bias_incons": 0.2625,
+          "drift": 0.0
+        }
+      }
+    },
+    "bias_exceed_1.5x": {
+      "stress_type": "bias_misspec",
+      "stress_param": 1.5,
+      "n_worlds": 160,
+      "standard_anytime_sn": {
+        "cert_rate": 0.7125,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0,
+        "mean_cost": 88.19,
+        "mean_regret": 0.0132
+      },
+      "robust_guarded_cert": {
+        "cert_rate": 0.575,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0437,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0187,
+        "mean_cost": 122.6,
+        "mean_regret": 0.0097,
+        "detection_breakdown": {
+          "var_tail": 0.025,
+          "ar1": 0.0187,
+          "bias_incons": 0.0,
+          "drift": 0.0
+        }
+      }
+    },
+    "bias_exceed_2.5x": {
+      "stress_type": "bias_misspec",
+      "stress_param": 2.5,
+      "n_worlds": 160,
+      "standard_anytime_sn": {
+        "cert_rate": 0.675,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0,
+        "false_cert_rate": 0.0125,
+        "empirical_miscov_rate": 0.4,
+        "mean_cost": 95.31,
+        "mean_regret": 0.0426
+      },
+      "robust_guarded_cert": {
+        "cert_rate": 0.525,
+        "abstention_rate": 0.025,
+        "detection_rate": 0.0938,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.4688,
+        "mean_cost": 132.38,
+        "mean_regret": 0.0165,
+        "detection_breakdown": {
+          "var_tail": 0.0312,
+          "ar1": 0.0375,
+          "bias_incons": 0.025,
+          "drift": 0.0
+        }
+      }
+    },
+    "bias_exceed_4.0x": {
+      "stress_type": "bias_misspec",
+      "stress_param": 4.0,
+      "n_worlds": 160,
+      "standard_anytime_sn": {
+        "cert_rate": 0.6375,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0,
+        "false_cert_rate": 0.0938,
+        "empirical_miscov_rate": 0.7063,
+        "mean_cost": 105.63,
+        "mean_regret": 0.089
+      },
+      "robust_guarded_cert": {
+        "cert_rate": 0.4313,
+        "abstention_rate": 0.35,
+        "detection_rate": 0.3688,
+        "false_cert_rate": 0.0375,
+        "empirical_miscov_rate": 0.5625,
+        "mean_cost": 95.07,
+        "mean_regret": 0.0577,
+        "detection_breakdown": {
+          "var_tail": 0.0063,
+          "ar1": 0.0125,
+          "bias_incons": 0.35,
+          "drift": 0.0
+        }
+      }
+    },
+    "ar1_rho_0.30": {
+      "stress_type": "ar1_corr",
+      "stress_param": 0.3,
+      "n_worlds": 160,
+      "standard_anytime_sn": {
+        "cert_rate": 0.7375,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0,
+        "mean_cost": 83.83,
+        "mean_regret": 0.0065
+      },
+      "robust_guarded_cert": {
+        "cert_rate": 0.6,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.3438,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0,
+        "mean_cost": 122.99,
+        "mean_regret": 0.0042,
+        "detection_breakdown": {
+          "var_tail": 0.0187,
+          "ar1": 0.3312,
+          "bias_incons": 0.0,
+          "drift": 0.0
+        }
+      }
+    },
+    "ar1_rho_0.60": {
+      "stress_type": "ar1_corr",
+      "stress_param": 0.6,
+      "n_worlds": 160,
+      "standard_anytime_sn": {
+        "cert_rate": 0.7812,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0125,
+        "mean_cost": 81.59,
+        "mean_regret": 0.008
+      },
+      "robust_guarded_cert": {
+        "cert_rate": 0.575,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.4375,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0,
+        "mean_cost": 129.54,
+        "mean_regret": 0.0065,
+        "detection_breakdown": {
+          "var_tail": 0.0,
+          "ar1": 0.4375,
+          "bias_incons": 0.0,
+          "drift": 0.0
+        }
+      }
+    },
+    "ar1_rho_0.85": {
+      "stress_type": "ar1_corr",
+      "stress_param": 0.85,
+      "n_worlds": 160,
+      "standard_anytime_sn": {
+        "cert_rate": 0.8,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0375,
+        "mean_cost": 74.78,
+        "mean_regret": 0.009
+      },
+      "robust_guarded_cert": {
+        "cert_rate": 0.5312,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.4813,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0063,
+        "mean_cost": 133.68,
+        "mean_regret": 0.0075,
+        "detection_breakdown": {
+          "var_tail": 0.0,
+          "ar1": 0.4813,
+          "bias_incons": 0.0,
+          "drift": 0.0
+        }
+      }
+    },
+    "drift_bias_1.5sigma": {
+      "stress_type": "drifting_bias",
+      "stress_param": 1.5,
+      "n_worlds": 160,
+      "standard_anytime_sn": {
+        "cert_rate": 0.825,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0,
+        "mean_cost": 67.34,
+        "mean_regret": 0.0065
+      },
+      "robust_guarded_cert": {
+        "cert_rate": 0.6813,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.1062,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0688,
+        "mean_cost": 113.83,
+        "mean_regret": 0.0031,
+        "detection_breakdown": {
+          "var_tail": 0.0437,
+          "ar1": 0.0813,
+          "bias_incons": 0.0,
+          "drift": 0.0
+        }
+      }
+    },
+    "drift_bias_3.0sigma": {
+      "stress_type": "drifting_bias",
+      "stress_param": 3.0,
+      "n_worlds": 160,
+      "standard_anytime_sn": {
+        "cert_rate": 0.775,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0437,
+        "mean_cost": 75.13,
+        "mean_regret": 0.0109
+      },
+      "robust_guarded_cert": {
+        "cert_rate": 0.5625,
+        "abstention_rate": 0.0063,
+        "detection_rate": 0.3688,
+        "false_cert_rate": 0.0063,
+        "empirical_miscov_rate": 0.225,
+        "mean_cost": 126.0,
+        "mean_regret": 0.0152,
+        "detection_breakdown": {
+          "var_tail": 0.2812,
+          "ar1": 0.3063,
+          "bias_incons": 0.0,
+          "drift": 0.0063
+        }
+      }
+    },
+    "unknown_var_0.5_to_2.0x": {
+      "stress_type": "unknown_variance",
+      "stress_param": 2.0,
+      "n_worlds": 160,
+      "standard_anytime_sn": {
+        "cert_rate": 0.7375,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0312,
+        "mean_cost": 82.35,
+        "mean_regret": 0.0076
+      },
+      "robust_guarded_cert": {
+        "cert_rate": 0.4562,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.5563,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.0063,
+        "mean_cost": 157.03,
+        "mean_regret": 0.0034,
+        "detection_breakdown": {
+          "var_tail": 0.55,
+          "ar1": 0.0375,
+          "bias_incons": 0.0,
+          "drift": 0.0
+        }
+      }
+    },
+    "unknown_var_0.5_to_3.0x": {
+      "stress_type": "unknown_variance",
+      "stress_param": 3.0,
+      "n_worlds": 160,
+      "standard_anytime_sn": {
+        "cert_rate": 0.7875,
+        "abstention_rate": 0.0,
+        "detection_rate": 0.0,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.075,
+        "mean_cost": 74.28,
+        "mean_regret": 0.0088
+      },
+      "robust_guarded_cert": {
+        "cert_rate": 0.3312,
+        "abstention_rate": 0.0375,
+        "detection_rate": 0.7937,
+        "false_cert_rate": 0.0,
+        "empirical_miscov_rate": 0.025,
+        "mean_cost": 174.26,
+        "mean_regret": 0.0072,
+        "detection_breakdown": {
+          "var_tail": 0.75,
+          "ar1": 0.0375,
+          "bias_incons": 0.0375,
+          "drift": 0.0
+        }
+      }
+    }
+  },
+  "total_runtime_s": 574.29
+}

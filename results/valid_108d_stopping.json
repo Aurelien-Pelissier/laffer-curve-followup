@@ -1,0 +1,481 @@
+{
+  "protocol": {
+    "ambient_dim_p": 108,
+    "decision_rank_d": 9,
+    "n_terminals": 45,
+    "n_probes": 36,
+    "delta": 0.1,
+    "eps_cert": 1.15,
+    "max_budget": 260.0,
+    "n_worlds_main_108d": 600
+  },
+  "four_stopping_rules_600_worlds": {
+    "projected_legacy_sn": {
+      "n_worlds": 600,
+      "cert_rate": 1.0,
+      "false_cert_rate": 0.0,
+      "trajectory_9d_miscov_rate": 0.8517,
+      "mean_cost": 0.0,
+      "se_cost": 0.0,
+      "mean_true_regret": 0.008,
+      "mean_ms_per_step": 42.25,
+      "mean_cert_ms": 38.53
+    },
+    "full_108d_sn": {
+      "n_worlds": 600,
+      "cert_rate": 0.9833,
+      "false_cert_rate": 0.0,
+      "trajectory_9d_miscov_rate": 0.0,
+      "mean_cost": 24.93,
+      "se_cost": 1.65,
+      "mean_true_regret": 0.0084,
+      "mean_ms_per_step": 207.6,
+      "mean_cert_ms": 181.56
+    },
+    "projected_from_full_108d": {
+      "n_worlds": 600,
+      "cert_rate": 0.9833,
+      "false_cert_rate": 0.0,
+      "trajectory_9d_miscov_rate": 0.0,
+      "mean_cost": 24.93,
+      "se_cost": 1.65,
+      "mean_true_regret": 0.0084,
+      "mean_ms_per_step": 87.74,
+      "mean_cert_ms": 73.05
+    },
+    "rank9_gaussian_timespending": {
+      "n_worlds": 600,
+      "cert_rate": 0.99,
+      "false_cert_rate": 0.0,
+      "trajectory_9d_miscov_rate": 0.0583,
+      "mean_cost": 9.76,
+      "se_cost": 1.11,
+      "mean_true_regret": 0.006,
+      "mean_ms_per_step": 143.84,
+      "mean_cert_ms": 103.52
+    }
+  },
+  "six_strategies_under_valid_rules_600_worlds": {
+    "rank9_gaussian_timespending": {
+      "by_strategy": {
+        "equal": {
+          "n_worlds": 600,
+          "cert_rate": 0.9967,
+          "false_cert_rate": 0.0,
+          "trajectory_9d_miscov_rate": 0.06,
+          "mean_cost": 47.97,
+          "se_cost": 0.74,
+          "mean_true_regret": 0.0054,
+          "mean_ms_per_step": 293.03
+        },
+        "max_var": {
+          "n_worlds": 600,
+          "cert_rate": 0.965,
+          "false_cert_rate": 0.0,
+          "trajectory_9d_miscov_rate": 0.06,
+          "mean_cost": 30.96,
+          "se_cost": 2.04,
+          "mean_true_regret": 0.0073,
+          "mean_ms_per_step": 111.03
+        },
+        "g_optimal_design": {
+          "n_worlds": 600,
+          "cert_rate": 0.985,
+          "false_cert_rate": 0.0,
+          "trajectory_9d_miscov_rate": 0.0617,
+          "mean_cost": 16.24,
+          "se_cost": 1.38,
+          "mean_true_regret": 0.0066,
+          "mean_ms_per_step": 114.18
+        },
+        "single_witness": {
+          "n_worlds": 600,
+          "cert_rate": 0.9883,
+          "false_cert_rate": 0.0,
+          "trajectory_9d_miscov_rate": 0.0583,
+          "mean_cost": 10.58,
+          "se_cost": 1.19,
+          "mean_true_regret": 0.0075,
+          "mean_ms_per_step": 146.94
+        },
+        "joint_multi_witness": {
+          "n_worlds": 600,
+          "cert_rate": 0.99,
+          "false_cert_rate": 0.0,
+          "trajectory_9d_miscov_rate": 0.0583,
+          "mean_cost": 9.76,
+          "se_cost": 1.11,
+          "mean_true_regret": 0.006,
+          "mean_ms_per_step": 159.34
+        },
+        "geometry_adaptive": {
+          "n_worlds": 600,
+          "cert_rate": 0.99,
+          "false_cert_rate": 0.0,
+          "trajectory_9d_miscov_rate": 0.0583,
+          "mean_cost": 10.34,
+          "se_cost": 1.13,
+          "mean_true_regret": 0.0087,
+          "mean_ms_per_step": 149.06
+        }
+      },
+      "paired_vs_jmw": {
+        "vs_equal": {
+          "cost_saving_pct": 79.66,
+          "ci95_lo": 75.1,
+          "ci95_hi": 83.47,
+          "cert_diff_pp": -0.67
+        },
+        "vs_max_var": {
+          "cost_saving_pct": 68.48,
+          "ci95_lo": 61.56,
+          "ci95_hi": 74.4,
+          "cert_diff_pp": 2.5
+        },
+        "vs_g_optimal_design": {
+          "cost_saving_pct": 39.94,
+          "ci95_lo": 26.11,
+          "ci95_hi": 51.14,
+          "cert_diff_pp": 0.5
+        },
+        "vs_single_witness": {
+          "cost_saving_pct": 7.75,
+          "ci95_lo": -15.47,
+          "ci95_hi": 25.78,
+          "cert_diff_pp": 0.17
+        },
+        "vs_geometry_adaptive": {
+          "cost_saving_pct": 5.69,
+          "ci95_lo": -16.71,
+          "ci95_hi": 23.13,
+          "cert_diff_pp": 0.0
+        }
+      }
+    },
+    "projected_from_full_108d": {
+      "by_strategy": {
+        "equal": {
+          "n_worlds": 600,
+          "cert_rate": 0.9817,
+          "false_cert_rate": 0.0,
+          "trajectory_9d_miscov_rate": 0.0,
+          "mean_cost": 90.45,
+          "se_cost": 2.25,
+          "mean_true_regret": 0.0054,
+          "mean_ms_per_step": 303.39
+        },
+        "max_var": {
+          "n_worlds": 600,
+          "cert_rate": 0.86,
+          "false_cert_rate": 0.0,
+          "trajectory_9d_miscov_rate": 0.0,
+          "mean_cost": 85.32,
+          "se_cost": 3.1,
+          "mean_true_regret": 0.0072,
+          "mean_ms_per_step": 67.77
+        },
+        "g_optimal_design": {
+          "n_worlds": 600,
+          "cert_rate": 0.9467,
+          "false_cert_rate": 0.0,
+          "trajectory_9d_miscov_rate": 0.0,
+          "mean_cost": 40.71,
+          "se_cost": 2.31,
+          "mean_true_regret": 0.0083,
+          "mean_ms_per_step": 66.36
+        },
+        "single_witness": {
+          "n_worlds": 600,
+          "cert_rate": 0.9733,
+          "false_cert_rate": 0.0,
+          "trajectory_9d_miscov_rate": 0.0,
+          "mean_cost": 42.31,
+          "se_cost": 2.21,
+          "mean_true_regret": 0.008,
+          "mean_ms_per_step": 98.9
+        },
+        "joint_multi_witness": {
+          "n_worlds": 600,
+          "cert_rate": 0.9833,
+          "false_cert_rate": 0.0,
+          "trajectory_9d_miscov_rate": 0.0,
+          "mean_cost": 24.93,
+          "se_cost": 1.65,
+          "mean_true_regret": 0.0084,
+          "mean_ms_per_step": 96.25
+        },
+        "geometry_adaptive": {
+          "n_worlds": 600,
+          "cert_rate": 0.9783,
+          "false_cert_rate": 0.0,
+          "trajectory_9d_miscov_rate": 0.0,
+          "mean_cost": 31.52,
+          "se_cost": 1.99,
+          "mean_true_regret": 0.008,
+          "mean_ms_per_step": 98.61
+        }
+      },
+      "paired_vs_jmw": {
+        "vs_equal": {
+          "cost_saving_pct": 72.43,
+          "ci95_lo": 69.46,
+          "ci95_hi": 75.16,
+          "cert_diff_pp": 0.17
+        },
+        "vs_max_var": {
+          "cost_saving_pct": 70.77,
+          "ci95_lo": 67.64,
+          "ci95_hi": 73.51,
+          "cert_diff_pp": 12.33
+        },
+        "vs_g_optimal_design": {
+          "cost_saving_pct": 38.75,
+          "ci95_lo": 32.04,
+          "ci95_hi": 44.9,
+          "cert_diff_pp": 3.67
+        },
+        "vs_single_witness": {
+          "cost_saving_pct": 41.07,
+          "ci95_lo": 36.38,
+          "ci95_hi": 45.68,
+          "cert_diff_pp": 1.0
+        },
+        "vs_geometry_adaptive": {
+          "cost_saving_pct": 20.89,
+          "ci95_lo": 15.85,
+          "ci95_hi": 26.02,
+          "cert_diff_pp": 0.5
+        }
+      }
+    }
+  },
+  "dimensionality_scaling_sweeps": {
+    "ambient_p": [
+      {
+        "p": 18,
+        "d": 9,
+        "E": 36,
+        "n_worlds": 40,
+        "projected_from_full_108d": {
+          "cert_rate": 0.075,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.0,
+          "mean_cost": 252.31,
+          "mean_ms_per_step": 59.03
+        },
+        "rank9_gaussian_timespending": {
+          "cert_rate": 0.05,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.1,
+          "mean_cost": 254.44,
+          "mean_ms_per_step": 49.66
+        }
+      },
+      {
+        "p": 54,
+        "d": 9,
+        "E": 36,
+        "n_worlds": 40,
+        "projected_from_full_108d": {
+          "cert_rate": 0.025,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.0,
+          "mean_cost": 259.66,
+          "mean_ms_per_step": 133.43
+        },
+        "rank9_gaussian_timespending": {
+          "cert_rate": 0.0,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.025,
+          "mean_cost": 260.0,
+          "mean_ms_per_step": 63.1
+        }
+      },
+      {
+        "p": 108,
+        "d": 9,
+        "E": 36,
+        "n_worlds": 40,
+        "projected_from_full_108d": {
+          "cert_rate": 0.1,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.0,
+          "mean_cost": 253.56,
+          "mean_ms_per_step": 204.57
+        },
+        "rank9_gaussian_timespending": {
+          "cert_rate": 0.125,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.05,
+          "mean_cost": 249.54,
+          "mean_ms_per_step": 64.22
+        }
+      },
+      {
+        "p": 216,
+        "d": 9,
+        "E": 36,
+        "n_worlds": 40,
+        "projected_from_full_108d": {
+          "cert_rate": 0.15,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.0,
+          "mean_cost": 245.84,
+          "mean_ms_per_step": 390.84
+        },
+        "rank9_gaussian_timespending": {
+          "cert_rate": 0.225,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.125,
+          "mean_cost": 231.68,
+          "mean_ms_per_step": 88.06
+        }
+      }
+    ],
+    "decision_rank_d": [
+      {
+        "p": 108,
+        "d": 3,
+        "E": 36,
+        "n_worlds": 40,
+        "projected_from_full_108d": {
+          "cert_rate": 0.825,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.0,
+          "mean_cost": 116.12,
+          "mean_ms_per_step": 701.62
+        },
+        "rank9_gaussian_timespending": {
+          "cert_rate": 0.875,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.1,
+          "mean_cost": 75.84,
+          "mean_ms_per_step": 158.57
+        }
+      },
+      {
+        "p": 108,
+        "d": 6,
+        "E": 36,
+        "n_worlds": 40,
+        "projected_from_full_108d": {
+          "cert_rate": 0.3,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.0,
+          "mean_cost": 224.55,
+          "mean_ms_per_step": 226.67
+        },
+        "rank9_gaussian_timespending": {
+          "cert_rate": 0.25,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.1,
+          "mean_cost": 222.53,
+          "mean_ms_per_step": 63.81
+        }
+      },
+      {
+        "p": 108,
+        "d": 9,
+        "E": 36,
+        "n_worlds": 40,
+        "projected_from_full_108d": {
+          "cert_rate": 0.125,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.0,
+          "mean_cost": 248.26,
+          "mean_ms_per_step": 186.11
+        },
+        "rank9_gaussian_timespending": {
+          "cert_rate": 0.15,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.075,
+          "mean_cost": 242.5,
+          "mean_ms_per_step": 55.94
+        }
+      },
+      {
+        "p": 108,
+        "d": 15,
+        "E": 36,
+        "n_worlds": 40,
+        "projected_from_full_108d": {
+          "cert_rate": 0.025,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.0,
+          "mean_cost": 257.02,
+          "mean_ms_per_step": 166.55
+        },
+        "rank9_gaussian_timespending": {
+          "cert_rate": 0.025,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.1,
+          "mean_cost": 257.59,
+          "mean_ms_per_step": 81.02
+        }
+      }
+    ],
+    "probe_menu_E": [
+      {
+        "p": 108,
+        "d": 9,
+        "E": 20,
+        "n_worlds": 40,
+        "projected_from_full_108d": {
+          "cert_rate": 0.05,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.0,
+          "mean_cost": 257.48,
+          "mean_ms_per_step": 198.44
+        },
+        "rank9_gaussian_timespending": {
+          "cert_rate": 0.05,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.175,
+          "mean_cost": 255.41,
+          "mean_ms_per_step": 55.51
+        }
+      },
+      {
+        "p": 108,
+        "d": 9,
+        "E": 40,
+        "n_worlds": 40,
+        "projected_from_full_108d": {
+          "cert_rate": 0.225,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.0,
+          "mean_cost": 234.78,
+          "mean_ms_per_step": 173.57
+        },
+        "rank9_gaussian_timespending": {
+          "cert_rate": 0.275,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.125,
+          "mean_cost": 231.89,
+          "mean_ms_per_step": 60.42
+        }
+      },
+      {
+        "p": 108,
+        "d": 9,
+        "E": 80,
+        "n_worlds": 40,
+        "projected_from_full_108d": {
+          "cert_rate": 0.225,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.0,
+          "mean_cost": 227.73,
+          "mean_ms_per_step": 202.14
+        },
+        "rank9_gaussian_timespending": {
+          "cert_rate": 0.225,
+          "false_cert_rate": 0.0,
+          "miscov_rate": 0.1,
+          "mean_cost": 225.11,
+          "mean_ms_per_step": 65.31
+        }
+      }
+    ]
+  },
+  "total_runtime_s": 1438.82
+}

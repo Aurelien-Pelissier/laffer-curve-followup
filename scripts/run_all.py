@@ -64,6 +64,12 @@ def main() -> None:
         ("emp108d", "empirical_108d_acquisition.json", "fiscal_nonmarkov.empirical_108d_acquisition", "run_empirical_108d_acquisition"),
         ("external", "external_baselines.json", "fiscal_nonmarkov.external_baselines", "run_external_baselines_benchmark"),
         ("ablation", "factorial_ablation.json", "fiscal_nonmarkov.factorial_ablation", "run_factorial_ablation"),
+        ("freq", "frequentist_closed_loop.json", "fiscal_nonmarkov.frequentist_closed_loop", "run_frequentist_closed_loop_benchmark"),
+        ("rigorous_replay", "rigorous_archival_replay.json", "fiscal_nonmarkov.rigorous_archival_replay", "run_rigorous_archival_replay"),
+        ("valid_108d", "valid_108d_stopping.json", "fiscal_nonmarkov.valid_108d_stopping", "run_valid_108d_stopping_benchmark"),
+        ("solver_verif", "solver_verification.json", "fiscal_nonmarkov.solver_verification", "run_solver_verification_suite"),
+        ("geom_adapt", "geometry_adaptive.json", "fiscal_nonmarkov.geometry_adaptive", "run_geometry_adaptive_suite"),
+        ("misspec", "measurement_misspecification.json", "fiscal_nonmarkov.measurement_misspecification", "run_measurement_misspecification_suite"),
     ]
     all_keys = {spec[0] for spec in runner_specs}
     selected = set(sys.argv[1:]) if len(sys.argv) > 1 else all_keys

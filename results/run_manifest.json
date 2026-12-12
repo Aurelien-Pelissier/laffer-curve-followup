@@ -1,9 +1,7 @@
 {
-  "generated_at_utc": "2026-12-12T03:55:33Z",
-  "last_run_seconds": 56.78,
-  "last_run_timings_seconds": {
-    "empirical_108d_acquisition.json": 56.78
-  },
+  "generated_at_utc": "2026-12-12T06:24:22Z",
+  "version": "0.5.0",
+  "n_result_archives": 25,
   "status": "all_finite_verified",
   "files": {
     "pillar1_ppi_design.json": {
@@ -81,6 +79,30 @@
     "factorial_ablation.json": {
       "bytes": 4768,
       "sha256": "e491fd530324b38828a2cd779a752fb858baab5e9939939891d92dd0cc187c04"
+    },
+    "frequentist_closed_loop.json": {
+      "bytes": 37300,
+      "sha256": "1c5fce0b7f95e55de7dd79d627845f6ba424b48530467b2d71b0e5bfc8200c29"
+    },
+    "rigorous_archival_replay.json": {
+      "bytes": 35578,
+      "sha256": "bab8534e5e2485503a1ddbf8e85c3deda85022bd383725acdfa3bd4cbf80d905"
+    },
+    "valid_108d_stopping.json": {
+      "bytes": 12829,
+      "sha256": "765a1359d85ef99fb6ba7175b1133b7ab670e903100935677f46b1af934b337f"
+    },
+    "solver_verification.json": {
+      "bytes": 3974,
+      "sha256": "3a10c763f87726b91e122d21119bb9856ba372b528b2c52d49a874e1e3267a73"
+    },
+    "geometry_adaptive.json": {
+      "bytes": 27819,
+      "sha256": "82ef6e5b3f75443548093d621a32bb862cde671ac2a3ddab1e52a4f5b0d6dfd3"
+    },
+    "measurement_misspecification.json": {
+      "bytes": 13788,
+      "sha256": "ef787bfc72644b5953048540fe89c37f80764f9a39d1919cd84734e989eee277"
     }
   }
 }

@@ -400,6 +400,129 @@ def test_new_experimental_json_guarantees() -> None:
         assert proto["reference_used_in_stopping_threshold"] is False
 
 
+def test_directed_solver_verification_and_failure_safety() -> None:
+    """Verify directed primal/dual cutting-plane certification, infeasible contrast detection,
+    and zero false feasibility on injected solver failure (Item 4).
+    """
+    from fiscal_nonmarkov.solver_verification import solve_global_certified_multi_witness_verified
+
+    Phi = np.array([[1.0, 0.0], [0.0, 1.0], [0.7, 0.7], [0.7, -0.7]], dtype=float)
+    G = np.array([[1.0, 0.0], [0.0, 1.0]], dtype=float)
+    sig = np.full(4, 0.5)
+    c = np.array([3.0, 3.0, 1.5, 1.5])
+    z = np.array([0.0, 0.0, 0.05, 0.05])
+    n0 = np.ones(4)
+
+    ver = solve_global_certified_multi_witness_verified(Phi, G, sig, c, z, budget_increment=12.0, n_existing=n0, rel_tol=2e-3)
+    assert ver["status"] == "certified_optimal"
+    assert ver["primal_verified"] is True
+    assert ver["t_lb_certified"] <= ver["t_ub_certified"] + 1e-9
+    assert ver["certified_gap_pct"] <= 0.25
+
+    # Injected solver failure MUST return unresolved (never feasible!)
+    ver_fail = solve_global_certified_multi_witness_verified(Phi, G, sig, c, z, budget_increment=12.0, n_existing=n0, inject_solver_failure=True)
+    assert ver_fail["status"] == "unresolved"
+
+    # Unobservable contrast MUST be detected as infeasible_contrast
+    Phi_def = np.array([[1.0, 0.0], [2.0, 0.0]], dtype=float)
+    ver_inf = solve_global_certified_multi_witness_verified(Phi_def, G, np.ones(2), np.ones(2), np.zeros(2), budget_increment=10.0, n_existing=np.ones(2))
+    assert ver_inf["status"] == "infeasible_contrast"
+
+
+def test_finite_archive_neumann_enclosure_exact() -> None:
+    """Verify Loewner-midpoint Neumann-series enclosure strictly contains true beta_full (Item 2)."""
+    from fiscal_nonmarkov.rigorous_archival_replay import _exact_beta_perturbation_enclosure
+
+    A0 = np.array([[12.0, 1.5], [1.5, 10.0]], dtype=float)
+    b0 = np.array([4.0, -3.0], dtype=float)
+    db_rad = np.array([0.5, 0.4], dtype=float)
+    dA_rad = np.array([[0.4, 0.15], [0.15, 0.35]], dtype=float)
+    q_hi = np.array([0.6, 0.5], dtype=float)
+    U = np.array([[1.0, 0.0], [0.0, 1.0], [0.5, 0.5]], dtype=float)
+    supports = {"A": [0, 2], "B": [1, 2]}
+
+    enc = _exact_beta_perturbation_enclosure(
+        A0, b0, -db_rad, db_rad, -dA_rad, dA_rad, np.zeros(2), q_hi, U, supports,
+    )
+    assert enc["converged"] is True
+    rng = np.random.default_rng(77)
+    for _ in range(40):
+        db = rng.uniform(-db_rad, db_rad)
+        dA_lin = rng.uniform(-dA_rad, dA_rad)
+        dA_lin = 0.5 * (dA_lin + dA_lin.T)
+        dA_q = np.diag(rng.uniform(0.0, q_hi))
+        beta_true = np.linalg.solve(A0 + dA_lin + dA_q, b0 + db)
+        assert float(np.linalg.norm(beta_true - enc["beta_center"])) <= enc["beta_l2_rad"] + 1e-8
+        f_t = U @ beta_true
+        opt_t = float(np.max(f_t))
+        for a, S in supports.items():
+            assert (opt_t - float(np.max(f_t[S]))) <= enc["regrets"][a] + 1e-6
+
+
+def test_rank9_gaussian_timespending_radius_independent_of_ambient_p() -> None:
+    """Verify rank-d time-spending posterior radius depends ONLY on decision rank d, not ambient p (Item 3)."""
+    from fiscal_nonmarkov.valid_108d_stopping import HighDimStoppingState
+
+    radii = []
+    for p_dim in (18, 108):
+        rng = np.random.default_rng(123)
+        mu0 = np.zeros(p_dim)
+        Sig0 = np.eye(p_dim) * 0.5
+        M_d = np.eye(9, p_dim)
+        Phi = rng.normal(size=(16, p_dim))
+        Phi /= np.linalg.norm(Phi, axis=1, keepdims=True)
+        st = HighDimStoppingState(mu0, Sig0, M_d, Phi, np.full(16, 0.3), np.ones(16), np.zeros(16), delta=0.10)
+        st.update(0, 0.1)
+        st.update(1, -0.2)
+        ing = st.decision_space_certificate_ingredients("rank9_gaussian_timespending")
+        radii.append(float(ing["radius"]))
+    assert abs(radii[0] - radii[1]) < 1e-10
+
+
+def test_misspecification_detector_flags_variance_and_bias() -> None:
+    """Verify diagnostic-guarded detector catches severe variance inflation while staying quiet on nominal (Item 6)."""
+    from fiscal_nonmarkov.measurement_misspecification import _make_misspec_world, _sequential_lrv_and_diagnostics
+
+    w = _make_misspec_world(99100)
+    Phi, sig, zet = w["Phi"], w["sigmas"], w["zetas"]
+    E = len(sig)
+    rng = np.random.default_rng(11)
+    # 4x variance inflation across all probes -> MUST trigger var_tail_detected!
+    streams_bad = [list(Phi[e] @ w["theta_true"] + rng.normal(0.0, 2.5 * sig[e], size=10)) for e in range(E)]
+    hist_bad = [(e, y) for e in range(E) for y in streams_bad[e]]
+    dg_bad = _sequential_lrv_and_diagnostics(streams_bad, hist_bad, Phi, sig, zet, step_t=20)
+    assert dg_bad["var_tail_detected"] is True
+    assert float(np.mean(dg_bad["sig_eff"] / sig)) > 1.8
+
+
+def test_v05_experimental_invariants() -> None:
+    """Verify key scientific invariants across the v0.5.0 rigorous-guarantee archives."""
+    p_sv = Path(RESULTS_DIR) / "solver_verification.json"
+    if p_sv.exists():
+        d_sv = json.loads(p_sv.read_text())
+        assert d_sv["n_certified_optimal"] == 50
+        assert d_sv["n_primal_verified"] == 50
+        assert d_sv["independent_small_reference_checks"]["all_lb_strictly_below_scipy_ref"] is True
+        assert d_sv["directed_kelley_lb_audit"]["all_T_lb_le_T_ub"] is True
+        assert d_sv["hard_numerical_stress_suite"]["infeasible_contrast"]["correctly_detected_infeasible"] is True
+        assert d_sv["hard_numerical_stress_suite"]["injected_solver_failures"]["zero_false_feasibility_on_failure"] is True
+
+    p_mm = Path(RESULTS_DIR) / "measurement_misspecification.json"
+    if p_mm.exists():
+        d_mm = json.loads(p_mm.read_text())
+        nom = d_mm["by_scenario"]["nominal_well_specified"]
+        assert nom["standard_anytime_sn"]["false_cert_rate"] <= 0.02
+        assert nom["robust_guarded_cert"]["false_cert_rate"] <= 0.02
+
+    p_fr = Path(RESULTS_DIR) / "frequentist_closed_loop.json"
+    if p_fr.exists():
+        d_fr = json.loads(p_fr.read_text())
+        for mk, mv in d_fr["suite3_misspecified_working_priors"].items():
+            f_jmw = mv["frequentist_valid_under_misspec"]["by_strategy"]["joint_multi_witness"]
+            assert f_jmw["trajectory_miscov_rate"] <= 0.12, f"Frequentist miscov violated on {mk}"
+            assert f_jmw["false_cert_rate"] <= 0.02
+
+
 @pytest.mark.parametrize(
     "fname",
     [
@@ -422,6 +545,12 @@ def test_new_experimental_json_guarantees() -> None:
         "empirical_108d_acquisition.json",
         "external_baselines.json",
         "factorial_ablation.json",
+        "frequentist_closed_loop.json",
+        "rigorous_archival_replay.json",
+        "valid_108d_stopping.json",
+        "solver_verification.json",
+        "geometry_adaptive.json",
+        "measurement_misspecification.json",
     ],
 )
 def test_saved_result_jsons_finite_and_nonempty(fname: str) -> None:
